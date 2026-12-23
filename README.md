@@ -1,5 +1,10 @@
 # FinSage · 中文财报智能问答
 
+[![CI](https://github.com/baishaoying/FinSage/actions/workflows/ci.yml/badge.svg)](https://github.com/baishaoying/FinSage/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
+[![Version](https://img.shields.io/badge/version-1.0.0-informational.svg)](https://github.com/baishaoying/FinSage/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
 面向中文上市公司年报/公告的 RAG 问答系统，聚焦四个工程亮点：**表格数值精准、单元格级引用溯源、真实年报可复现评测、轻量自包含**。
 
 > 一句话：普通 RAG 会"算错数、编出处"，FinSage 把财报里的数字交给确定性计算而非 LLM 心算，并把答案里每个数字回溯到「文件 / 页码 / 表名 / 行列」。
