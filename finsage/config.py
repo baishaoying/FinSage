@@ -38,11 +38,17 @@ def _int(name: str, default: int) -> int:
         return default
 
 
+DEFAULT_LLM_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+
 @dataclass
 class Settings:
-    openai_api_key: str = field(default_factory=lambda: os.getenv("OPENAI_API_KEY", ""))
-    openai_api_base: str = field(default_factory=lambda: os.getenv("OPENAI_API_BASE", "https://dashscope.aliyuncs.com/compatible-mode/v1"))
+    # LLM（OpenAI 兼容端点）：优先读 LLM_API_KEY / LLM_BASE_URL，兼容旧的 OPENAI_API_KEY / OPENAI_API_BASE
+    llm_api_key: str = field(default_factory=lambda: (os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY") or "").strip())
+    llm_base_url: str = field(default_factory=lambda: (os.getenv("LLM_BASE_URL") or os.getenv("OPENAI_API_BASE") or DEFAULT_LLM_BASE_URL).strip())
     llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "qwen-plus"))
+    llm_temperature: float = field(default_factory=lambda: _float("LLM_TEMPERATURE", 0.0))
+    llm_timeout: float = field(default_factory=lambda: _float("LLM_TIMEOUT", 60.0))
     embedding_model: str = field(default_factory=lambda: os.getenv("EMBEDDING_MODEL", "text-embedding-v3"))
 
     # 向量通道：auto（有 Key 走 api，否则 hash）/ hash / bge（本地中文语义模型）/ api
@@ -70,7 +76,40 @@ class Settings:
 
     @property
     def llm_enabled(self) -> bool:
-        return bool(self.openai_api_key.strip())
+        return bool(self.llm_api_key)
+
+    # 兼容旧字段名
+    @property
+    def openai_api_key(self) -> str:
+        return self.llm_api_key
+
+    @property
+    def openai_api_base(self) -> str:
+        return self.llm_base_url
+
+
+@dataclass
+class LLMConfig:
+    """LLM 连接配置；字段为 None 时跟随 settings（即环境变量 / .env）。"""
+
+    api_key: str | None = None      # 对应 LLM_API_KEY
+    base_url: str | None = None     # 对应 LLM_BASE_URL（OpenAI 兼容端点）
+    model: str | None = None        # 对应 LLM_MODEL
+    temperature: float | None = None
+    timeout: float | None = None
+
+    def resolved(self) -> "LLMConfig":
+        return LLMConfig(
+            api_key=(self.api_key if self.api_key is not None else settings.llm_api_key).strip(),
+            base_url=(self.base_url or settings.llm_base_url).strip(),
+            model=self.model or settings.llm_model,
+            temperature=settings.llm_temperature if self.temperature is None else self.temperature,
+            timeout=settings.llm_timeout if self.timeout is None else self.timeout,
+        )
+
+    @property
+    def enabled(self) -> bool:
+        return bool(self.resolved().api_key)
 
 
 @dataclass

@@ -1,30 +1,95 @@
-"""LLM 客户端（可选增强）：OpenAI 兼容端点；无 Key 时返回 None 走抽取式问答。"""
+"""LLM 客户端（OpenAI 兼容端点）：LLM_API_KEY / LLM_BASE_URL / LLM_MODEL 可配。
+
+未配置 Key 或调用失败时返回 None，由引擎自动降级为抽取式问答，保证无 Key 也能跑通。
+"""
 from __future__ import annotations
 
-from .config import settings
+import logging
+from typing import Any
 
-SYSTEM_PROMPT = """你是中文财报问答助手。严格依据提供的【资料】回答问题，禁止编造任何数字或事实。
+from .config import LLMConfig
+
+logger = logging.getLogger(__name__)
+
+ABSTAIN_PHRASE = "资料中未找到相关信息"
+
+SYSTEM_PROMPT = f"""你是中文财报问答助手。严格依据提供的【资料】回答问题，禁止编造任何数字或事实。
 规则：
-1. 所有数值必须来自资料或由资料中的数值经明确算式计算得出，并在答案中列出算式。
-2. 若资料不足以回答，直接回答"资料中未找到相关信息"，不要猜测。
-3. 回答简洁，中文作答，末尾用 [来源N] 标注引用的资料编号。"""
+1. 所有数值必须来自【资料】，或由【资料】中的数值经明确算式计算得出，并在答案中列出算式。
+2. 若提供了【确定性计算结果】，必须直接采用该结果与算式，不要自行重算或改写数字。
+3. 若资料不足以回答，只回答"{ABSTAIN_PHRASE}"，不要猜测或补充。
+4. 回答简洁，中文作答，结尾用 [来源N] 标注引用的资料编号。"""
 
 
-def ask_llm(question: str, context: str) -> str | None:
-    """调用 LLM；未配置 Key 或调用失败时返回 None，由上层降级为抽取式。"""
-    if not settings.llm_enabled:
-        return None
-    try:
-        from openai import OpenAI
-        client = OpenAI(api_key=settings.openai_api_key, base_url=settings.openai_api_base)
-        resp = client.chat.completions.create(
-            model=settings.llm_model,
-            temperature=0.0,
-            messages=[
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": f"【资料】\n{context}\n\n【问题】\n{question}"},
-            ],
+def build_user_prompt(question: str, context: str, calc_text: str = "") -> str:
+    """拼接用户消息：【资料】+【确定性计算结果】(可选) +【问题】。"""
+    parts = [f"【资料】\n{context}"]
+    if calc_text:
+        parts.append(f"【确定性计算结果】\n{calc_text}")
+    parts.append(f"【问题】\n{question}")
+    return "\n\n".join(parts)
+
+
+class LLMClient:
+    """OpenAI 兼容 Chat Completions 客户端（懒加载 openai 包）。"""
+
+    def __init__(self, config: LLMConfig | None = None):
+        self.config = (config or LLMConfig()).resolved()
+        self._client: Any = None
+        self._client_error: str | None = None
+
+    @property
+    def enabled(self) -> bool:
+        return bool(self.config.api_key)
+
+    @property
+    def model(self) -> str:
+        return self.config.model or ""
+
+    def _get_client(self):
+        if self._client is not None:
+            return self._client
+        if self._client_error:
+            raise RuntimeError(self._client_error)
+        try:
+            from openai import OpenAI
+        except ImportError as exc:  # pragma: no cover - 取决于本地依赖
+            self._client_error = "未安装 openai 包：pip install -e '.[llm]'"
+            raise RuntimeError(self._client_error) from exc
+        self._client = OpenAI(
+            api_key=self.config.api_key,
+            base_url=self.config.base_url,
+            timeout=self.config.timeout,
+            max_retries=0,
         )
-        return resp.choices[0].message.content.strip()
-    except Exception:
-        return None
+        return self._client
+
+    def chat(self, messages: list[dict[str, str]], temperature: float | None = None) -> str | None:
+        """返回模型回复文本；未配置 Key 或调用失败返回 None（由上层降级）。"""
+        if not self.enabled:
+            return None
+        try:
+            client = self._get_client()
+            resp = client.chat.completions.create(
+                model=self.config.model,
+                temperature=self.config.temperature if temperature is None else temperature,
+                messages=messages,
+            )
+            content = (resp.choices[0].message.content or "").strip()
+            return content or None
+        except Exception as exc:  # 网络 / 鉴权 / 超时 / 限流统一降级
+            logger.warning("LLM 调用失败，降级为抽取式：%s", exc)
+            return None
+
+    def ask(self, question: str, context: str, calc_text: str = "") -> str | None:
+        """带财报问答系统提示词的单轮问答。"""
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": build_user_prompt(question, context, calc_text)},
+        ]
+        return self.chat(messages)
+
+
+def ask_llm(question: str, context: str, calc_text: str = "") -> str | None:
+    """兼容旧接口：使用环境变量配置的默认 LLM。"""
+    return LLMClient().ask(question, context, calc_text)

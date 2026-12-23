@@ -47,7 +47,7 @@ def run(doc: str, dataset: str, configs: list | None = None) -> dict:
     rows = []
     for key, label, cfg in configs or CONFIGS:
         try:
-            engine = FinSageEngine(chunks=copy.deepcopy(chunks), retrieval=cfg)
+            engine = FinSageEngine(chunks=copy.deepcopy(chunks), retrieval=cfg, use_llm=False)
             summary = evaluate(doc, dataset, engine=engine, quiet=True)
         except Exception as exc:  # 后端不可用（缺依赖 / 模型未下载）时跳过
             rows.append({"config": key, "label": label, "skipped": True, "reason": f"{type(exc).__name__}: {exc}"})

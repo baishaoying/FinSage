@@ -13,7 +13,7 @@
 | **双路召回 + 精排（可插拔）** | BM25（字符 bigram）+ 向量检索 → RRF 融合 → 精排；向量后端可切 `hash / bge / api`，精排可切 `rule / bge / none`，方便做消融 |
 | **拒答** | 问题内容词（IDF 加权）在召回切片中的覆盖率低于阈值时拒答，不硬编数字；无答案题单独评测 |
 | **真实年报评测** | 贵州茅台 2025 年报摘要 45 题（查表 / 计算 / 事实 / 拒答四类）+ 美的集团 2025 年报摘要 24 题留出集；引用标注精确到行列，判定口径严格 |
-| **轻量自包含** | 核心仅依赖标准库 + pdfplumber，**不填任何 API Key 就能跑通全流程**；配置 Key 后自动启用 LLM 生成与语义嵌入 |
+| **轻量自包含** | 核心仅依赖标准库 + pdfplumber，**不填任何 API Key 就能跑通全流程**；配置 `LLM_API_KEY / LLM_BASE_URL` 后自动启用 LLM 生成（拒答识别 + 数字 grounding 校验 + 失败降级） |
 
 ## 架构
 
@@ -40,18 +40,38 @@ PDF / Markdown 公告
 # 1. 安装核心依赖（可选 dev / local / api / llm 增强）
 pip install -e .
 # 或全量：pip install -e ".[all]"
+# 需要 LLM 生成（openai 包）：pip install -e ".[llm]"
 # 需要本地 BGE 向量 / BGE 精排：pip install -e ".[local]"（transformers + torch）
 
 # 2. （可选）配置 LLM，不配置也能跑
 cp .env.example .env
-# 编辑 .env 填入 OPENAI_API_KEY（兼容 DashScope / DeepSeek / OpenAI）
+# 编辑 .env 填入 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL（OpenAI 兼容端点，兼容 DashScope / DeepSeek / OpenAI）
 
 # 3. 用示例财报跑评测（虚构数据，零依赖）
 python eval/evaluate.py --doc sample_data/demo_report.md --dataset eval/dataset.json
+# 配置了 LLM_API_KEY 后会自动走 LLM 生成；也可显式开关 / 临时传参：
+python eval/evaluate.py --doc sample_data/demo_report.md --dataset eval/dataset.json \
+  --api-key sk-xxx --base-url https://api.deepseek.com/v1 --model deepseek-chat
+python eval/evaluate.py --doc sample_data/demo_report.md --dataset eval/dataset.json --no-llm
 
 # 4. 跑单元测试
 python -m pytest -q
 ```
+
+### 启用 LLM（可选，OpenAI 兼容端点）
+
+在 `.env` 或环境变量里配置三个变量即可，不配置时自动降级为抽取式问答：
+
+| 变量 | 示例 | 说明 |
+| --- | --- | --- |
+| `LLM_API_KEY` | `sk-xxx` | API Key；兼容旧变量 `OPENAI_API_KEY` |
+| `LLM_BASE_URL` | `https://dashscope.aliyuncs.com/compatible-mode/v1` / `https://api.deepseek.com/v1` / `https://api.openai.com/v1` | 端点地址；兼容旧变量 `OPENAI_API_BASE` |
+| `LLM_MODEL` | `qwen-plus` / `deepseek-chat` / `gpt-4o-mini` | 模型名 |
+| `LLM_TEMPERATURE` / `LLM_TIMEOUT` | `0.0` / `60` | 温度与超时（秒） |
+
+也可在代码里显式传参：`FinSageEngine(llm=LLMConfig(api_key="sk-xxx", base_url="...", model="..."))`；评测脚本对应 `--api-key / --base-url / --model`。
+
+启用 LLM 后 `answer()` 的链路：确定性查表/计算 → 把召回切片（`[来源N]`）+ `【确定性计算结果】` 一起交给 LLM 生成 → **拒答识别**（LLM 回复"资料中未找到相关信息"→ `mode=abstain`）→ **数字 grounding 校验**（答案里每个数字必须能在资料/计算结果中找到出处，否则降级为抽取式）→ 调用失败/超时自动降级。计算题无论是否走 LLM，`answer_value` 与单元格引用都来自确定性计算。
 
 ### 用真实财报（复现论文级评测）
 
@@ -118,7 +138,7 @@ API 接口：
 
 - 这是**单文档摘要级**评测（7 页、20~25 个切片），检索难度不高；100% 说明的是"数值查表/计算 → 单元格引用 → 拒答"这条确定性链路在真实年报上可用，不代表开放域多文档场景。
 - 拒答阈值（0.35 / 0.55）是在茅台 45 题上校准的启发式；美的 24 题留出集未参与校准，结果同样 100%，但样本仍小，阈值可通过环境变量调整。
-- 评测集由项目作者基于公开年报手工构造并标注，规模有限；LLM 生成模式需 API Key，未纳入离线评测。
+- 评测集由项目作者基于公开年报手工构造并标注，规模有限；上表是**无 LLM（抽取式 + 确定性计算）**的离线结果。LLM 生成链路（拒答识别 / 数字 grounding 校验 / 失败降级）已通过本地 mock OpenAI 兼容服务端的单元测试覆盖，真实模型效果需配置自己的 `LLM_API_KEY` 后运行 `eval/evaluate.py` 验证。
 
 ### 消融实验
 
@@ -159,7 +179,11 @@ API 接口：
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `OPENAI_API_KEY` / `OPENAI_API_BASE` / `LLM_MODEL` | 空 / DashScope 兼容端点 / `qwen-plus` | 配置后启用 LLM 生成与 api 向量 |
+| `LLM_API_KEY` | 空 | 配置后启用 LLM 生成（未配置则走抽取式）；兼容旧变量 `OPENAI_API_KEY` |
+| `LLM_BASE_URL` | DashScope 兼容端点 | OpenAI 兼容端点地址（DashScope / DeepSeek / OpenAI 等）；兼容旧变量 `OPENAI_API_BASE` |
+| `LLM_MODEL` | `qwen-plus` | 对话模型名 |
+| `LLM_TEMPERATURE` / `LLM_TIMEOUT` | `0.0` / `60` | 采样温度与请求超时（秒） |
+| `EMBEDDING_MODEL` | `text-embedding-v3` | api 向量后端使用的 embedding 模型 |
 | `EMBEDDING_BACKEND` | `auto` | `auto`（有 Key 走 api，否则 hash）/ `hash` / `bge` / `api` |
 | `BGE_EMBEDDING_MODEL` | `BAAI/bge-small-zh-v1.5` | 本地语义向量模型（需 `[local]`） |
 | `RERANKER` | `rule` | `rule` / `bge` / `none` |
@@ -173,17 +197,17 @@ API 接口：
 ```
 FinSage/
 ├── finsage/
-│   ├── config.py / models.py / llm.py      配置（含 RetrievalConfig）、数据结构、可选 LLM
+│   ├── config.py / models.py / llm.py      配置（LLMConfig / RetrievalConfig）、数据结构、LLM 客户端
 │   ├── ingestion/      PDF/Markdown 解析、表格结构化（单位识别）、切片
 │   ├── numeric/        中文数值解析、同比/占比/差额精确计算
 │   ├── retrieval/      BM25、可插拔向量（hash/bge/api）、RRF、可插拔精排（rule/bge/none）
 │   ├── citation/       答案数字的单元格级引用溯源
-│   ├── graph/          FinSageEngine（查表/计算/拒答/抽取式）与可选 LangGraph 双图
+│   ├── graph/          FinSageEngine（查表/计算/拒答/抽取式/LLM 生成 + grounding 校验）与可选 LangGraph 双图
 │   └── api.py          FastAPI + SSE
 ├── scripts/            巨潮语料获取、建索引
 ├── eval/               示例集 / 真实年报集 / 留出集 + 严格评测脚本 + 消融脚本
 ├── sample_data/        虚构示例财报
-├── tests/              单元测试（核心 + 评测判定/检索配置回归）
+├── tests/              单元测试（核心 + 评测判定/检索配置 + LLM mock 服务端）
 └── .env.example / .gitignore / LICENSE
 ```
 
@@ -191,7 +215,7 @@ FinSage/
 
 - 多文档、多公司语料下的来源过滤与跨表比较（当前按 chunk 检索，无 metadata filter）。
 - 表格按行组切分、文本按标题层级切分（当前整表一个切片，超大表会被稀释）。
-- LLM 工具调用（Function Calling）与 LangGraph 状态机编排、答案 grounding 校验。
+- LLM 工具调用（Function Calling）与 LangGraph 状态机编排（把关键词路由升级为 LLM 规划）。
 - 真实年报评测扩展到多公司、多年度、多文档场景；表格 bbox 与"单位："就近匹配（当前按整页首个"单位："识别）。
 - 可观测性：记录每路召回分数与耗时；API 真 token 级流式输出。
 

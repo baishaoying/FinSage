@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from finsage.config import RetrievalConfig
+from finsage.config import LLMConfig, RetrievalConfig
 from finsage.graph import FinSageEngine
 from finsage.models import Answer, Citation, QAGold
 from finsage.numeric.parser import extract_numbers
@@ -121,13 +121,17 @@ def evaluate(
     dataset: str,
     engine: FinSageEngine | None = None,
     retrieval: RetrievalConfig | None = None,
+    llm: LLMConfig | None = None,
+    use_llm: bool | None = None,
     verbose: bool = True,
     quiet: bool = False,
 ) -> dict:
     if engine is None:
-        engine = FinSageEngine(retrieval=retrieval or RetrievalConfig())
+        engine = FinSageEngine(retrieval=retrieval or RetrievalConfig(), llm=llm, use_llm=use_llm)
         if doc:
             engine.ingest_file(doc)
+    if use_llm is True and engine.llm is None and not quiet:
+        print("[warn] 未配置 LLM_API_KEY / --api-key，LLM 未启用，仍走抽取式问答。")
     data = json.loads(Path(dataset).read_text(encoding="utf-8"))
     golds = [QAGold(**item) for item in data["items"]]
 
@@ -184,6 +188,7 @@ def evaluate(
             round(sum(1 for r in cell_rows if r["citation_cell_ok"]) / len(cell_rows), 4)
             if cell_rows else None
         ),
+        "modes": dict(Counter(r["mode"] for r in results)),
         "results": results,
     }
 
@@ -196,6 +201,8 @@ def evaluate(
         print(f"分类准确率：{cat_txt}")
         print(f"引用溯源：页/表级 {summary['citation_accuracy']:.1%} | "
               f"单元格级(row/col) {summary['citation_cell_accuracy']:.1%}")
+        mode_txt = " | ".join(f"{k} {v}" for k, v in sorted(summary["modes"].items()))
+        print(f"回答模式：{mode_txt}")
         print("-" * 88)
     if verbose and not quiet:
         for r in results:
@@ -217,8 +224,17 @@ def main() -> None:
     ap.add_argument("--dataset", default="eval/dataset.json", help="评测集 JSON")
     ap.add_argument("--out", default=None, help="输出报告 JSON 路径")
     ap.add_argument("--brief", action="store_true", help="只打印汇总指标，不打印逐题明细")
+    ap.add_argument("--llm", dest="use_llm", action="store_true", default=None,
+                    help="启用 LLM 生成（默认：配置了 LLM_API_KEY 就启用）")
+    ap.add_argument("--no-llm", dest="use_llm", action="store_false", help="强制关闭 LLM，走纯抽取式")
+    ap.add_argument("--api-key", default=None, help="临时覆盖 LLM_API_KEY（也可用环境变量）")
+    ap.add_argument("--base-url", default=None, help="临时覆盖 LLM_BASE_URL（OpenAI 兼容端点）")
+    ap.add_argument("--model", default=None, help="临时覆盖 LLM_MODEL")
     args = ap.parse_args()
-    summary = evaluate(args.doc, args.dataset, verbose=not args.brief)
+    llm_cfg = None
+    if any(x is not None for x in (args.api_key, args.base_url, args.model)):
+        llm_cfg = LLMConfig(api_key=args.api_key, base_url=args.base_url, model=args.model)
+    summary = evaluate(args.doc, args.dataset, llm=llm_cfg, use_llm=args.use_llm, verbose=not args.brief)
     if args.out:
         Path(args.out).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"报告已写入 {args.out}")

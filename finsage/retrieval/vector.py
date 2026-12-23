@@ -96,7 +96,7 @@ class ApiEmbedder:
         if self._client is None:
             from openai import OpenAI
 
-            self._client = OpenAI(api_key=settings.openai_api_key, base_url=settings.openai_api_base)
+            self._client = OpenAI(api_key=settings.llm_api_key, base_url=settings.llm_base_url)
         return self._client
 
     def __call__(self, texts: list[str]) -> list[list[float]]:

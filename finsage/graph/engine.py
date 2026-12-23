@@ -6,20 +6,26 @@
 from __future__ import annotations
 
 import json
+import logging
 import math
 import re
 from pathlib import Path
 
 from ..citation import locate_citations
-from ..config import RetrievalConfig, settings
+from ..config import LLMConfig, RetrievalConfig, settings
 from ..ingestion import build_chunks, parse_markdown, parse_pdf, structure_table
 from ..ingestion.table_extractor import find_row_by_label
-from ..llm import ask_llm
+from ..llm import ABSTAIN_PHRASE, LLMClient
 from ..models import Answer, Chunk, Citation
 from ..numeric import compute_delta, compute_ratio, compute_yoy, parse_number
+from ..numeric.parser import extract_numbers
 from ..retrieval import BM25Index, VectorIndex, rerank, rrf_fuse, tokenize
 
+logger = logging.getLogger(__name__)
+
 _ABSTAIN_TEXT = "资料中未找到相关信息，无法回答该问题。"
+_CITATION_MARK = re.compile(r"[\[【]\s*(?:来源|资料)?\s*\d+\s*[\]】]")
+_ABSTAIN_HINTS = (ABSTAIN_PHRASE, "未找到相关", "未披露", "未提及", "没有披露", "无法回答", "无法确定", "资料不足", "没有找到")
 _YOY_WORDS = ("同比", "增长率", "增长", "增长了多少")
 _DELTA_WORDS = ("差额", "增加", "减少", "变化")
 _LOOKUP_HINTS = ("多少", "是多少", "为多少", "金额", "数值", "几")
@@ -65,12 +71,34 @@ def _lcs_len(a: str, b: str) -> int:
     return best
 
 
+def _num_close(a: float, b: float, rel: float = 0.01) -> bool:
+    """数值近似相等（相对误差），并允许万元/亿元/千元等量纲换算与百分比-小数互换。"""
+    if abs(a - b) <= max(abs(b) * rel, 1e-6):
+        return True
+    for scale in (1e-2, 1e2, 1e-3, 1e3, 1e-4, 1e4, 1e-5, 1e5, 1e-8, 1e8):
+        if abs(a - b * scale) <= max(abs(b * scale) * rel, 1e-6):
+            return True
+    return False
+
+
 class FinSageEngine:
-    def __init__(self, chunks: list[Chunk] | None = None, retrieval: RetrievalConfig | None = None):
+    def __init__(
+        self,
+        chunks: list[Chunk] | None = None,
+        retrieval: RetrievalConfig | None = None,
+        llm: LLMConfig | None = None,
+        use_llm: bool | None = None,
+    ):
         self.chunks: list[Chunk] = chunks or []
         self.retrieval = retrieval or RetrievalConfig()
         self.bm25 = BM25Index()
         self.vector = VectorIndex(backend=self.retrieval.embedding_backend)
+        # LLM 生成：默认跟随环境变量（LLM_API_KEY / LLM_BASE_URL）；use_llm=False 强制关闭
+        if use_llm is False:
+            self.llm: LLMClient | None = None
+        else:
+            client = LLMClient(llm)
+            self.llm = client if client.enabled else None
         if self.chunks:
             self._build_index()
 
@@ -153,8 +181,28 @@ class FinSageEngine:
             return True
         return "占" in question and ("比" in question or "比例" in question)
 
+    @staticmethod
+    def _looks_like_abstain(text: str) -> bool:
+        """识别 LLM 的拒答回复（要求简短且含固定拒答话术）。"""
+        t = (text or "").strip()
+        if not t or len(t) > 120:
+            return False
+        return any(k in t for k in _ABSTAIN_HINTS)
+
+    @staticmethod
+    def _numbers_grounded(text: str, context: str, calc_text: str, question: str) -> bool:
+        """LLM 答案里的每个数字都必须能在【资料】/【确定性计算结果】/问题中找到出处。"""
+        clean = _CITATION_MARK.sub("", text)
+        nums = extract_numbers(clean)
+        if not nums:
+            return True
+        allowed = extract_numbers(context) + extract_numbers(calc_text) + extract_numbers(question)
+        if not allowed:
+            return False
+        return all(any(_num_close(n, a) for a in allowed) for n in nums)
+
     def answer(self, question: str) -> Answer:
-        """端到端问答：召回 → 拒答判定 → 数值计算/生成 → 引用溯源。"""
+        """端到端问答：召回 → 拒答判定 → 数值计算 → LLM 生成 / 抽取式 → 引用溯源。"""
         items = self.retrieve(question)
         if not items:
             return Answer(text=_ABSTAIN_TEXT, mode="abstain")
@@ -173,11 +221,26 @@ class FinSageEngine:
             calc_text, calc_exprs, calc_cits, value, unit = calc
 
         context = "\n\n".join(f"[{i+1}] {it.chunk.text}" for i, it in enumerate(items))
-        llm_text = ask_llm(question, (context + ("\n\n" + calc_text if calc_text else "")))
 
-        if llm_text:
-            text, mode = llm_text, "llm"
-        elif calc_text:
+        # LLM 生成（配置了 LLM_API_KEY 才启用）：拒答识别 + 数字 grounding 校验，任一不通过则降级
+        if self.llm is not None:
+            llm_text = self.llm.ask(question, context, calc_text)
+            if llm_text:
+                if self._looks_like_abstain(llm_text):
+                    return Answer(text=llm_text, mode="abstain")
+                if self._numbers_grounded(llm_text, context, calc_text, question):
+                    citations = calc_cits or locate_citations(llm_text, items)
+                    return Answer(
+                        text=llm_text,
+                        citations=citations,
+                        calculations=calc_exprs,
+                        mode="llm",
+                        answer_value=value,
+                        answer_unit=unit,
+                    )
+                logger.warning("LLM 答案含无法溯源的数字，降级为抽取式：%s", llm_text[:80])
+
+        if calc_text:
             text, mode = self._extractive_with_calc(items, calc_text, calc_cits), "extractive"
         else:
             text, mode = self._extractive(question, items), "extractive"
