@@ -97,15 +97,6 @@ FinSage/
 └── .env.example / .gitignore / LICENSE
 ```
 
-## 上传 GitHub 检查清单
-
-- [x] `.gitignore` 忽略 `.env`、`corpus/`、`index/`、`*.pdf`
-- [x] 仅提交 `.env.example`，无硬编码密钥
-- [x] 语料只放获取脚本，不放数据文件（无版权风险）
-- [x] `LICENSE`（MIT）
-- [x] README 含架构、一键运行、评测结果
-- [ ] 按需要补一张 Demo 截图 / GIF 到 README
-
 ## 免责声明
 
 本项目仅用于技术学习与研究。财报数据请以官方公告为准，问答结果不构成任何投资建议。公开公告版权归各上市公司及披露平台所有，请遵守其使用条款。
