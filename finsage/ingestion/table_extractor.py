@@ -7,23 +7,58 @@ from ..models import TableBlock
 from ..numeric.parser import parse_number
 
 _UNIT_HINTS = [
-    ("亿元", "亿元"), ("万元", "万元"), ("元", "元"),
-    ("百万", "百万"), ("千元", "千元"), ("%", "%"),
+    ("百万元", "百万元"), ("千万元", "千万元"), ("十亿元", "十亿元"),
+    ("亿元", "亿元"), ("万元", "万元"), ("千元", "千元"),
+    ("百万", "百万"), ("元", "元"), ("万", "万"), ("%", "%"),
 ]
+_UNIT_EXPLICIT = re.compile(r"单位\s*[：:]\s*([^\s，,。；;（(]+)")
 
 
 def detect_unit(text: str) -> str:
-    """从标题或表头中识别金额单位。"""
+    """从标题或表头中识别金额单位（优先「单位：X」显式说明，长单位优先）。"""
+    text = text or ""
+    m = _UNIT_EXPLICIT.search(text)
+    if m:
+        token = m.group(1)
+        for kw, unit in _UNIT_HINTS:
+            if kw in token:
+                return unit
+        return ""
     for kw, unit in _UNIT_HINTS:
         if kw in text:
             return unit
     return ""
 
 
+def _explicit_unit(text: str) -> str | None:
+    """解析「单位：千元」这类显式说明；未出现「单位：」返回 None。"""
+    m = _UNIT_EXPLICIT.search(text or "")
+    if not m:
+        return None
+    token = m.group(1)
+    for kw, unit in _UNIT_HINTS:
+        if kw in token:
+            return unit
+    return ""
+
+
 def structure_table(table: TableBlock, title_hint: str = "") -> TableBlock:
     """规范化表头、补充单位信息。"""
-    hint = title_hint or table.name
-    table.unit = detect_unit(" ".join(table.headers) + " " + hint)
+    unit = _explicit_unit(title_hint)
+    if unit is None:
+        unit = detect_unit(" ".join(table.headers) + " " + (table.name or ""))
+    if not unit:
+        # 兼容表内「单位」列（如示例 Markdown 表格的最后一列）
+        for i, h in enumerate(table.headers):
+            if h.replace(" ", "") in ("单位", "币种", "计量单位"):
+                for row in table.rows:
+                    if i < len(row):
+                        unit = detect_unit(row[i])
+                        if unit:
+                            break
+                if unit:
+                    break
+    table.unit = unit
     table.headers = [re.sub(r"\s+", "", h) for h in table.headers]
     return table
 

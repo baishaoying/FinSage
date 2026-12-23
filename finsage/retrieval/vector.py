@@ -1,15 +1,25 @@
-"""可插拔向量检索：默认零依赖哈希向量，配置 API Key 后自动切换 OpenAI 兼容嵌入。"""
+"""可插拔向量检索。
+
+后端（EMBEDDING_BACKEND）：
+- hash : 零依赖 256 维哈希向量（字符 n-gram 投影），clone 下来即可跑通
+- bge  : 本地中文语义模型（默认 BAAI/bge-small-zh-v1.5，需安装 [local] 依赖）
+- api  : OpenAI 兼容 embedding 接口（配置 OPENAI_API_KEY 后可用）
+- auto : 有 Key 走 api，否则走 hash
+"""
 from __future__ import annotations
 
 import hashlib
 import math
-import re
+import threading
 
 from ..config import settings
 from ..models import Chunk
 from .bm25 import tokenize
 
 _DIM = 256
+
+_MODEL_CACHE: dict[str, tuple] = {}
+_MODEL_LOCK = threading.Lock()
 
 
 def hash_embed(text: str, dim: int = _DIM) -> list[float]:
@@ -28,28 +38,94 @@ def _cosine(a: list[float], b: list[float]) -> float:
     return sum(x * y for x, y in zip(a, b))
 
 
-class VectorIndex:
-    def __init__(self, embed_fn=None):
-        self.embed_fn = embed_fn or self._default_embed
-        self.chunks: list[Chunk] = []
+def _normalize(v: list[float]) -> list[float]:
+    norm = math.sqrt(sum(x * x for x in v)) or 1.0
+    return [x / norm for x in v]
 
-    @staticmethod
-    def _default_embed(texts: list[str]) -> list[list[float]]:
-        if not settings.llm_enabled:
-            return [hash_embed(t) for t in texts]
-        try:
+
+def _load_bge(model_name: str):
+    """延迟加载本地 BGE 模型（transformers + torch）。"""
+    if model_name in _MODEL_CACHE:
+        return _MODEL_CACHE[model_name]
+    try:
+        from transformers import AutoModel, AutoTokenizer
+    except ImportError as exc:  # pragma: no cover - 取决于本地依赖
+        raise RuntimeError(
+            "EMBEDDING_BACKEND=bge 需要本地依赖：pip install -e '.[local]'（transformers + torch）"
+        ) from exc
+    with _MODEL_LOCK:
+        if model_name not in _MODEL_CACHE:
+            tokenizer = AutoTokenizer.from_pretrained(model_name)
+            model = AutoModel.from_pretrained(model_name)
+            model.eval()
+            _MODEL_CACHE[model_name] = (tokenizer, model)
+    return _MODEL_CACHE[model_name]
+
+
+class BgeEmbedder:
+    """本地 BGE 中文向量：mean pooling + L2 归一化。"""
+
+    def __init__(self, model_name: str | None = None, batch_size: int = 32):
+        self.model_name = model_name or settings.bge_embedding_model
+        self.batch_size = batch_size
+
+    def __call__(self, texts: list[str]) -> list[list[float]]:
+        tokenizer, model = _load_bge(self.model_name)
+        import torch
+
+        out: list[list[float]] = []
+        for i in range(0, len(texts), self.batch_size):
+            batch = texts[i : i + self.batch_size]
+            enc = tokenizer(batch, padding=True, truncation=True, max_length=512, return_tensors="pt")
+            with torch.no_grad():
+                hidden = model(**enc).last_hidden_state
+            mask = enc["attention_mask"].unsqueeze(-1).float()
+            pooled = (hidden * mask).sum(dim=1) / mask.sum(dim=1).clamp(min=1e-9)
+            pooled = torch.nn.functional.normalize(pooled, p=2, dim=1)
+            out.extend(pooled.cpu().tolist())
+        return out
+
+
+class ApiEmbedder:
+    """OpenAI 兼容 embedding 接口；调用失败时回退哈希向量，保证流程不中断。"""
+
+    def __init__(self):
+        self._client = None
+
+    def _get_client(self):
+        if self._client is None:
             from openai import OpenAI
-            client = OpenAI(api_key=settings.openai_api_key, base_url=settings.openai_api_base)
+
+            self._client = OpenAI(api_key=settings.openai_api_key, base_url=settings.openai_api_base)
+        return self._client
+
+    def __call__(self, texts: list[str]) -> list[list[float]]:
+        try:
+            client = self._get_client()
             resp = client.embeddings.create(model=settings.embedding_model, input=texts)
-            vecs = [d.embedding for d in resp.data]
-            return [VectorIndex._normalize(v) for v in vecs]
+            return [_normalize(d.embedding) for d in resp.data]
         except Exception:
             return [hash_embed(t) for t in texts]
 
-    @staticmethod
-    def _normalize(v: list[float]) -> list[float]:
-        norm = math.sqrt(sum(x * x for x in v)) or 1.0
-        return [x / norm for x in v]
+
+def make_embedder(backend: str | None = None):
+    """按后端名返回嵌入函数：texts -> vectors。"""
+    name = (backend or settings.embedding_backend or "auto").lower()
+    if name == "auto":
+        name = "api" if settings.llm_enabled else "hash"
+    if name == "hash":
+        return lambda texts: [hash_embed(t) for t in texts]
+    if name == "bge":
+        return BgeEmbedder(settings.bge_embedding_model)
+    if name == "api":
+        return ApiEmbedder()
+    raise ValueError(f"未知 EMBEDDING_BACKEND: {backend!r}（可选 auto/hash/bge/api）")
+
+
+class VectorIndex:
+    def __init__(self, embed_fn=None, backend: str | None = None):
+        self.embed_fn = embed_fn or make_embedder(backend)
+        self.chunks: list[Chunk] = []
 
     def build(self, chunks: list[Chunk]) -> "VectorIndex":
         self.chunks = list(chunks)

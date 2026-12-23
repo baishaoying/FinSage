@@ -102,12 +102,18 @@ class RetrievedItem:
 
 @dataclass
 class Answer:
-    """最终答案：文本 + 计算过程 + 引用列表。"""
+    """最终答案：文本 + 结构化答案值 + 计算过程 + 引用列表。"""
 
     text: str
     citations: list[Citation] = field(default_factory=list)
     calculations: list[str] = field(default_factory=list)
-    mode: str = "extractive"    # extractive | llm
+    mode: str = "extractive"    # extractive | llm | abstain
+    answer_value: float | None = None   # 数值/计算题的精确答案值（比率类为小数，如 25% -> 0.25）
+    answer_unit: str = ""               # 答案单位：% / 元 / 元/股 ...
+
+    @property
+    def abstained(self) -> bool:
+        return self.mode == "abstain"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -115,6 +121,8 @@ class Answer:
             "citations": [c.to_dict() for c in self.citations],
             "calculations": self.calculations,
             "mode": self.mode,
+            "answer_value": self.answer_value,
+            "answer_unit": self.answer_unit,
         }
 
 
@@ -128,5 +136,6 @@ class QAGold:
     answer_value: float | None = None   # 若为核心数值题，给出可比对的数字
     unit: str = ""
     citations: list[dict[str, Any]] = field(default_factory=list)
-    category: str = "numeric"   # numeric | factual | comparison
+    category: str = "numeric"   # numeric（查表）| calc（计算）| factual（事实）| unanswerable（拒答）
     tolerance: float = 0.01     # 数值相对误差容忍度
+    aliases: list[str] = field(default_factory=list)   # 事实题可接受的等价答案

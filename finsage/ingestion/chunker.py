@@ -23,8 +23,10 @@ def build_chunks(parsed: dict[str, Any], max_chars: int = 500) -> list[Chunk]:
     chunks: list[Chunk] = []
     for page in parsed["pages"]:
         page_no = page["page"]
+        page_text = (page.get("text") or "").strip()
         for tb in page["tables"]:
-            table: TableBlock = structure_table(tb)
+            # 用本页正文（常含“单位：元/千元”等说明）辅助识别表格单位
+            table: TableBlock = structure_table(tb, title_hint=page_text)
             text = table_to_text(table)
             chunks.append(
                 Chunk(

@@ -6,30 +6,78 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 from pathlib import Path
 
 from ..citation import locate_citations
-from ..config import settings
+from ..config import RetrievalConfig, settings
 from ..ingestion import build_chunks, parse_markdown, parse_pdf, structure_table
-from ..ingestion.table_extractor import find_column_by_header, find_row_by_label
+from ..ingestion.table_extractor import find_row_by_label
 from ..llm import ask_llm
-from ..models import Answer, Chunk
+from ..models import Answer, Chunk, Citation
 from ..numeric import compute_delta, compute_ratio, compute_yoy, parse_number
-from ..retrieval import BM25Index, VectorIndex, rerank, rrf_fuse
+from ..retrieval import BM25Index, VectorIndex, rerank, rrf_fuse, tokenize
+
+_ABSTAIN_TEXT = "资料中未找到相关信息，无法回答该问题。"
+_YOY_WORDS = ("同比", "增长率", "增长", "增长了多少")
+_DELTA_WORDS = ("差额", "增加", "减少", "变化")
+_LOOKUP_HINTS = ("多少", "是多少", "为多少", "金额", "数值", "几")
+_QUARTER_WORDS = ("第一季度", "第二季度", "第三季度", "第四季度", "一季度", "二季度", "三季度", "四季度", "q1", "q2", "q3", "q4")
+# 疑问词/虚词字符：含这些字符的 bigram 视为问句噪声，不计入覆盖率
+_QUESTION_CHARS = set("吗呢吧啊呀哪谁什怎几多时候请问您你")
+# 常见财报口语 -> 报表行标签（按长度倒序替换，避免「归母净利润」误伤「扣非归母净利润」）
+_ROW_SYNONYMS = {
+    "扣非归母净利润": "归属于上市公司股东的扣除非经常性损益的净利润",
+    "扣非净利润": "归属于上市公司股东的扣除非经常性损益的净利润",
+    "归母净利润": "归属于上市公司股东的净利润",
+    "归母净资产": "归属于上市公司股东的净资产",
+    "经营现金流": "经营活动产生的现金流量净额",
+    "净资产收益率": "加权平均净资产收益率",
+    "每股收益": "基本每股收益",
+    "营收": "营业收入",
+}
+
+
+def _norm(text: str) -> str:
+    """去掉所有空白并转小写，便于中英文混排标签匹配。"""
+    return re.sub(r"\s+", "", text or "").lower()
+
+
+def _strip_paren(text: str) -> str:
+    """去掉括号补充说明，如「基本每股收益（元／股）」-> 「基本每股收益」。"""
+    return re.sub(r"[（(][^（()）]*[)）]", "", text)
+
+
+def _lcs_len(a: str, b: str) -> int:
+    """最长公共子串长度（标签很短，直接 DP）。"""
+    if not a or not b:
+        return 0
+    best = 0
+    prev = [0] * (len(b) + 1)
+    for ca in a:
+        cur = [0] * (len(b) + 1)
+        for j, cb in enumerate(b, start=1):
+            if ca == cb:
+                cur[j] = prev[j - 1] + 1
+                best = max(best, cur[j])
+        prev = cur
+    return best
 
 
 class FinSageEngine:
-    def __init__(self, chunks: list[Chunk] | None = None):
+    def __init__(self, chunks: list[Chunk] | None = None, retrieval: RetrievalConfig | None = None):
         self.chunks: list[Chunk] = chunks or []
+        self.retrieval = retrieval or RetrievalConfig()
         self.bm25 = BM25Index()
-        self.vector = VectorIndex()
+        self.vector = VectorIndex(backend=self.retrieval.embedding_backend)
         if self.chunks:
             self._build_index()
 
     def _build_index(self) -> None:
         self.bm25.build(self.chunks)
-        self.vector.build(self.chunks)
+        if self.retrieval.use_vector:
+            self.vector.build(self.chunks)
 
     # ---------- 导入流程 ----------
     def ingest_file(self, path: str | Path) -> list[Chunk]:
@@ -68,61 +116,118 @@ class FinSageEngine:
 
     # ---------- 检索流程 ----------
     def retrieve(self, question: str, top_k: int | None = None) -> list:
-        top_k = top_k or settings.top_k
-        bm25_hits = self.bm25.search(question, top_k=top_k * 2)
-        vector_hits = self.vector.search(question, top_k=top_k * 2)
-        fused = rrf_fuse({"bm25": bm25_hits, "vector": vector_hits})
-        return rerank(question, fused, top_k=top_k)
+        cfg = self.retrieval
+        k = top_k or cfg.top_k or settings.top_k
+        ranked: dict[str, list] = {}
+        if cfg.use_bm25:
+            ranked["bm25"] = self.bm25.search(question, top_k=k * 2)
+        if cfg.use_vector:
+            ranked["vector"] = self.vector.search(question, top_k=k * 2)
+        if not ranked:
+            return []
+        fused = rrf_fuse(ranked, k=cfg.rrf_k)
+        return rerank(question, fused, top_k=k, backend=cfg.reranker)
+
+    def coverage(self, question: str, items: list) -> float:
+        """问题内容词（按 IDF 加权）在 top 召回切片中的覆盖率，用于拒答判定。"""
+        q_terms = {t for t in tokenize(question) if not (set(t) & _QUESTION_CHARS)}
+        if not q_terms:
+            return 1.0
+        ctx: set[str] = set()
+        for it in items[:3]:
+            ctx.update(tokenize(it.chunk.text))
+        n = max(1, len(self.chunks))
+        total = covered = 0.0
+        for t in q_terms:
+            df = self.bm25.df.get(t, 0)
+            idf = math.log(1 + (n - df + 0.5) / (df + 0.5))
+            total += idf
+            if t in ctx:
+                covered += idf
+        return covered / total if total else 1.0
+
+    @staticmethod
+    def _numeric_intent(question: str) -> bool:
+        """问题是否在问数值（多少/占比/增长率/差额等）。"""
+        if any(k in question for k in _LOOKUP_HINTS + _YOY_WORDS + _DELTA_WORDS):
+            return True
+        return "占" in question and ("比" in question or "比例" in question)
 
     def answer(self, question: str) -> Answer:
-        """端到端问答：召回 → 数值计算 → 生成 → 引用溯源。"""
+        """端到端问答：召回 → 拒答判定 → 数值计算/生成 → 引用溯源。"""
         items = self.retrieve(question)
         if not items:
-            return Answer(text="资料中未找到相关信息，请先导入财报文档。")
+            return Answer(text=_ABSTAIN_TEXT, mode="abstain")
 
-        calc_text, calc_exprs, calc_citations = self._try_calculation(question, items)
+        calc = self._try_calculation(question, items)
+        if calc is None:
+            threshold = (
+                settings.abstain_min_coverage_numeric
+                if self._numeric_intent(question)
+                else settings.abstain_min_coverage
+            )
+            if self.coverage(question, items) < threshold:
+                return Answer(text=_ABSTAIN_TEXT, mode="abstain")
+            calc_text, calc_exprs, calc_cits, value, unit = "", [], [], None, ""
+        else:
+            calc_text, calc_exprs, calc_cits, value, unit = calc
+
         context = "\n\n".join(f"[{i+1}] {it.chunk.text}" for i, it in enumerate(items))
         llm_text = ask_llm(question, (context + ("\n\n" + calc_text if calc_text else "")))
 
         if llm_text:
             text, mode = llm_text, "llm"
         elif calc_text:
-            text, mode = self._extractive_with_calc(question, items, calc_text), "extractive"
+            text, mode = self._extractive_with_calc(items, calc_text, calc_cits), "extractive"
         else:
             text, mode = self._extractive(question, items), "extractive"
 
-        citations = calc_citations or locate_citations(text, items)
-        return Answer(text=text, citations=citations, calculations=calc_exprs, mode=mode)
+        citations = calc_cits or locate_citations(text, items)
+        return Answer(
+            text=text,
+            citations=citations,
+            calculations=calc_exprs,
+            mode=mode,
+            answer_value=value,
+            answer_unit=unit,
+        )
 
     # ---------- 数值精准计算 ----------
-    def _try_calculation(self, question: str, items: list) -> tuple[str, list[str], list]:
-        """识别同比/占比/差额类问题，用表格单元格精确计算，杜绝 LLM 心算。
+    def _try_calculation(self, question: str, items: list):
+        """识别查表 / 同比 / 占比 / 差额类问题，用表格单元格精确作答。
 
-        返回 (算式和结论, 计算表达式列表, 参与计算的原始单元格引用列表)。
+        返回 (结论文本, 表达式列表, 引用列表, answer_value, answer_unit)；无法计算时返回 None。
         """
-        from ..models import Citation
-
         table_items = [it for it in items if it.chunk.kind == "table"]
         if not table_items:
-            return "", [], []
+            return None
 
-        op = "yoy" if any(k in question for k in ("同比", "增长率", "增长", "增长了多少")) else (
-            "ratio" if "占" in question and ("比" in question or "比例" in question) else (
-                "delta" if any(k in question for k in ("差额", "增加多少", "减少多少", "变化")) else None
-            )
-        )
-        if op is None:
-            return "", [], []
+        if any(k in question for k in _YOY_WORDS):
+            op = "yoy"
+        elif "占" in question and ("比" in question or "比例" in question):
+            op = "ratio"
+        elif any(k in question for k in _DELTA_WORDS):
+            op = "delta"
+        elif any(k in question for k in _LOOKUP_HINTS):
+            op = "lookup"
+        else:
+            return None
 
-        exprs: list[str] = []
-        for it in table_items[:3]:
+        for it in table_items[:4]:
             tb = structure_table(_chunk_to_table(it.chunk))
+            tb.unit = it.chunk.meta.get("unit") or tb.unit
+
+            if op == "lookup":
+                res = self._lookup_cell(tb, question)
+                if res is not None:
+                    return res
+                continue
+
             # 按年份升序排列时间列，保证 [上期, 本期] 顺序正确
             time_cols = self._time_columns(tb.headers)
             if len(time_cols) < 2:
                 continue
             prev_col, curr_col = time_cols[-2], time_cols[-1]
-            used: list[tuple[int, str]] = []
 
             if op == "ratio":
                 # 占比：跨行取「分子指标 / 分母指标」，在同一本期列
@@ -130,9 +235,7 @@ class FinSageEngine:
                 if pair is None:
                     continue
                 num_row, den_row = pair
-                val, expr = compute_ratio(
-                    tb.get_cell(num_row, curr_col), tb.get_cell(den_row, curr_col)
-                )
+                val, expr = compute_ratio(tb.get_cell(num_row, curr_col), tb.get_cell(den_row, curr_col))
                 label = "占比"
                 used = [(num_row, curr_col), (den_row, curr_col)]
             else:
@@ -148,15 +251,54 @@ class FinSageEngine:
                     label = "差额"
                 used = [(row_idx, prev_col), (row_idx, curr_col)]
 
-            if val is not None:
-                exprs.append(f"{label}：{expr}")
-                cits = [
-                    Citation(source=tb.source, page=tb.page, table_name=tb.name,
-                             row=r + 1, col=c, snippet=tb.get_cell(r, c) or "")
-                    for r, c in used
-                ]
-                return f"{label}为 {val:.4f}（{expr}）", exprs, cits
-        return "", [], []
+            if val is None:
+                continue
+            exprs = [f"{label}：{expr}"]
+            cits = [
+                Citation(source=tb.source, page=tb.page, table_name=tb.name,
+                         row=r + 1, col=c, snippet=tb.get_cell(r, c) or "")
+                for r, c in used
+            ]
+            if op == "delta":
+                unit = tb.unit
+                text = f"{label}为 {val:,.2f}{(' ' + unit) if unit else ''}（{expr}）"
+            else:
+                unit = "%"
+                text = f"{label}为 {val * 100:.2f}%（{expr}）"
+            return text, exprs, cits, val, unit
+        return None
+
+    def _lookup_cell(self, tb, question: str):
+        """单单元格查表：问题命中某行标签 + 某列（年份/季度），直接返回该单元格数值。"""
+        q = _norm(question)
+        wants_quarter = any(k in q for k in _QUARTER_WORDS)
+        row_idx = self._match_row(tb, question)
+        if row_idx is None:
+            return None
+        col = self._match_column(tb, question)
+        if wants_quarter and (col is None or not any(k in _norm(col) for k in ("季", "q"))):
+            return None
+        if col is None:
+            time_cols = self._time_columns(tb.headers)
+            if not time_cols:
+                return None
+            col = time_cols[-1]
+        cell = tb.get_cell(row_idx, col)
+        val = parse_number(cell)
+        if val is None:
+            return None
+        label = re.sub(r"\s+", "", tb.rows[row_idx][0]) if tb.rows[row_idx] else ""
+        raw = cell or ""
+        if "%" in raw or "%" in label:
+            unit_out, shown = "%", f"{val:,.2f}%"
+        elif "元" in label:
+            unit_out, shown = "", f"{val:,.2f}"
+        else:
+            unit_out = tb.unit
+            shown = f"{val:,.2f}{(' ' + unit_out) if unit_out else ''}"
+        text = f"{col}{label}为 {shown}（来源：{tb.name}）"
+        cit = Citation(source=tb.source, page=tb.page, table_name=tb.name, row=row_idx + 1, col=col, snippet=raw)
+        return text, [f"查表：{label} @ {col}"], [cit], val, unit_out
 
     @staticmethod
     def _time_columns(headers: list[str]) -> list[str]:
@@ -170,13 +312,46 @@ class FinSageEngine:
         return [h for _, h in year_cols]
 
     @staticmethod
+    def _match_column(tb, question: str) -> str | None:
+        """按表头匹配列：取表头核心词（去括号）出现在问题里的最长一列。"""
+        q = _norm(question)
+        best: tuple[int, str] | None = None
+        for h in tb.headers:
+            core = _strip_paren(_norm(h))
+            if not core:
+                continue
+            if core in q and (best is None or len(core) > best[0]):
+                best = (len(core), h)
+        return best[1] if best else None
+
+    @staticmethod
     def _match_row(tb, question: str) -> int | None:
-        for kw in ("归母净利润", "营业收入", "营业成本", "研发费用", "销售费用", "总资产", "总负债", "货币资金", "净利润"):
-            if kw in question:
-                idx = find_row_by_label(tb, kw)
-                if idx is not None:
-                    return idx
-        return None
+        """匹配行标签：口语同义词归一 → 完整标签包含 → 最长公共子串（≥4 字）。"""
+        q = _norm(question)
+        q_syn = q
+        for alias in sorted(_ROW_SYNONYMS, key=len, reverse=True):
+            canonical = _ROW_SYNONYMS[alias]
+            if alias in q_syn and canonical not in q_syn:
+                q_syn = q_syn.replace(alias, canonical)
+        variants = (q, q_syn)
+        best: tuple[int, int] | None = None
+        for idx, row in enumerate(tb.rows):
+            if not row:
+                continue
+            label = _strip_paren(_norm(row[0]))
+            if label and any(label in v for v in variants) and (best is None or len(label) > best[0]):
+                best = (len(label), idx)
+        if best is not None:
+            return best[1]
+        best_lcs = (0, None)
+        for idx, row in enumerate(tb.rows):
+            if not row:
+                continue
+            label = _strip_paren(_norm(row[0]))
+            n = max(_lcs_len(label, v) for v in variants)
+            if n >= 4 and n > best_lcs[0]:
+                best_lcs = (n, idx)
+        return best_lcs[1]
 
     @staticmethod
     def _match_ratio_rows(tb, question: str) -> tuple[int, int] | None:
@@ -197,15 +372,56 @@ class FinSageEngine:
         return (num_row, den_row) if num_row is not None and den_row is not None else None
 
     @staticmethod
-    def _extractive(question: str, items: list) -> str:
-        top = items[0].chunk
-        first_line = top.text.splitlines()[0] if top.text else ""
-        return f"根据《{top.source}》{('第' + str(top.page) + '页') if top.page else ''}的相关内容：\n{top.text[:400]}"
+    def _best_snippet(question: str, chunk: Chunk, max_chars: int = 300) -> str:
+        """从切片里挑与问题词元重叠最高的句子/表格行，而不是整段截断。"""
+        q_terms = set(tokenize(question))
+        if chunk.kind == "table":
+            lines = [ln for ln in chunk.text.splitlines() if ln.strip()]
+            if len(lines) <= 2:
+                return "\n".join(lines)[:max_chars]
+            title, header, body = lines[0], lines[1], lines[2:]
+            scored = []
+            for i, ln in enumerate(body):
+                scored.append((len(q_terms & set(tokenize(ln))), -i, ln))
+            scored.sort(reverse=True)
+            picked = [title, header] + [ln for _, _, ln in scored[:2]]
+            return "\n".join(picked)[:max_chars]
+        text = chunk.text.replace("\n", "")
+        # 去掉 PDF 每页重复的页眉（如「XX公司2025年年度报告摘要」）
+        text = re.sub(r"^[^。；！？]{0,40}年度报告摘要", "", text)
+        sentences = [s.strip() for s in re.split(r"(?<=[。；！？])", text) if s.strip()]
+        if not sentences:
+            return text[:max_chars]
+        scored = []
+        for i, s in enumerate(sentences):
+            scored.append((len(q_terms & set(tokenize(s))), -i, s))
+        scored.sort(reverse=True)
+        picked: list[str] = []
+        total = 0
+        for _, _, s in scored[:2]:
+            if picked and total + len(s) > max_chars:
+                break
+            picked.append(s)
+            total += len(s)
+        picked.sort(key=sentences.index)
+        return "".join(picked)[:max_chars]
 
     @staticmethod
-    def _extractive_with_calc(question: str, items: list, calc_text: str) -> str:
+    def _extractive(question: str, items: list) -> str:
         top = items[0].chunk
-        return f"{calc_text}\n\n依据：《{top.source}》{('第' + str(top.page) + '页') if top.page else ''} · {top.table_name or '正文'}。"
+        snippet = FinSageEngine._best_snippet(question, top)
+        loc = f"《{top.source}》" + (f"第{top.page}页" if top.page else "")
+        return f"根据{loc}的相关内容：\n{snippet}"
+
+    @staticmethod
+    def _extractive_with_calc(items: list, calc_text: str, calc_cits: list) -> str:
+        ref = calc_cits[0] if calc_cits else None
+        if ref is not None:
+            loc = f"《{ref.source}》" + (f"第{ref.page}页" if ref.page else "") + (f" · {ref.table_name}" if ref.table_name else "")
+        else:
+            top = items[0].chunk
+            loc = f"《{top.source}》" + (f"第{top.page}页" if top.page else "")
+        return f"{calc_text}\n\n依据：{loc}。"
 
     # ---------- LangGraph 可视化双图（可选依赖）----------
     def build_graphs(self):
