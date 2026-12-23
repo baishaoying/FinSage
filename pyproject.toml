@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finsage"
-version = "0.4.0"
+version = "0.5.0"
 description = "中文财报/公告智能问答：表格数值精准、引用溯源、可复现的真实年报评测"
 readme = "README.md"
 requires-python = ">=3.10"

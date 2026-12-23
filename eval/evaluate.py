@@ -34,7 +34,9 @@ CATEGORIES = ("numeric", "calc", "factual", "unanswerable")
 
 
 def _normalize(text: str) -> str:
-    return re.sub(r"[\s，。、；：:,.;!?！？\"'“”‘’（）()《》\[\]【】%]", "", text or "").lower()
+    s = re.sub(r"[\s，。、；：:,.;!?！？\"'“”‘’（）()《》\[\]【】%]", "", text or "").lower()
+    # LLM 回答常带 Markdown 强调标记，不应影响事实题匹配
+    return re.sub(r"[*#`~|]", "", s)
 
 
 def _bigrams(text: str) -> Counter:
@@ -134,6 +136,7 @@ def evaluate(
     llm: LLMConfig | None = None,
     use_llm: bool | None = None,
     agent: bool = False,
+    max_rounds: int | None = None,
     verbose: bool = True,
     quiet: bool = False,
 ) -> dict:
@@ -145,7 +148,7 @@ def evaluate(
         print("[warn] 未配置 LLM_API_KEY / --api-key，LLM 未启用，仍走抽取式问答。")
     runner: FinSageAgent | None = None
     if agent:
-        runner = FinSageAgent(engine)
+        runner = FinSageAgent(engine, max_rounds=max_rounds)
     data = json.loads(Path(dataset).read_text(encoding="utf-8"))
     golds = [QAGold(**item) for item in data["items"]]
 
@@ -264,7 +267,8 @@ def main() -> None:
     ap.add_argument("--llm", dest="use_llm", action="store_true", default=None,
                     help="启用 LLM 生成（默认：配置了 LLM_API_KEY 就启用）")
     ap.add_argument("--no-llm", dest="use_llm", action="store_false", help="强制关闭 LLM，走纯抽取式")
-    ap.add_argument("--agent", action="store_true", help="启用 Agentic RAG（LLM function calling + LangGraph 状态机）")
+    ap.add_argument("--agent", action="store_true", help="启用 Agentic RAG（LLM function calling + 多轮/并行工具 + LangGraph 状态机）")
+    ap.add_argument("--max-rounds", type=int, default=None, help="Agent 最多执行几轮工具调用（默认 AGENT_MAX_ROUNDS=3；1 = 单轮）")
     ap.add_argument("--repeat", type=int, default=1, help="重复评测 N 次（统计多次运行的准确率与延迟稳定性）")
     ap.add_argument("--api-key", default=None, help="临时覆盖 LLM_API_KEY（也可用环境变量）")
     ap.add_argument("--base-url", default=None, help="临时覆盖 LLM_BASE_URL（OpenAI 兼容端点）")
@@ -278,7 +282,7 @@ def main() -> None:
         runs = []
         for i in range(args.repeat):
             summary = evaluate(args.doc, args.dataset, llm=llm_cfg, use_llm=args.use_llm,
-                               agent=args.agent, quiet=True)
+                               agent=args.agent, max_rounds=args.max_rounds, quiet=True)
             runs.append(summary)
             print(f"run {i + 1}/{args.repeat}: 总准确率 {summary['overall_accuracy']:.1%} | "
                   f"平均耗时 {summary['latency_ms']['mean'] / 1000:.2f}s/题 | tokens {summary['llm_usage'].get('total_tokens', 0):,}")
@@ -298,7 +302,7 @@ def main() -> None:
 
     try:
         summary = evaluate(args.doc, args.dataset, llm=llm_cfg, use_llm=args.use_llm,
-                           agent=args.agent, verbose=not args.brief)
+                           agent=args.agent, max_rounds=args.max_rounds, verbose=not args.brief)
     except ValueError as exc:  # 例如 --agent 但未配置 LLM
         raise SystemExit(f"[error] {exc}")
     if args.out:

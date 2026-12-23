@@ -36,6 +36,19 @@ class TestNumberParser(unittest.TestCase):
         # 数学减号 U+2212 按负号处理
         self.assertEqual(parse_number("−3.2万"), -32000.0)
 
+    def test_scientific_notation(self):
+        # 旧算式里的科学计数法不能再被拆成 "2" 和 "9"
+        self.assertEqual(parse_number("4.56452e+08"), 456452000.0)
+        self.assertEqual(parse_number("1.6e+09"), 1.6e9)
+        self.assertEqual(parse_number("(1.6e+09)"), -1.6e9)
+
+    def test_calc_expression_is_readable(self):
+        _, expr = compute_yoy("1250000000", "1000000000")
+        self.assertIn("1,250,000,000", expr)
+        self.assertNotIn("e+0", expr)
+        _, d_expr = compute_delta("608791766", "604351853")
+        self.assertIn("4,439,913", d_expr)
+
 
 class TestRetrieval(unittest.TestCase):
     def test_bm25_and_rrf(self):

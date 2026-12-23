@@ -58,6 +58,10 @@ class TestStrictJudges(unittest.TestCase):
         self.assertFalse(judge_factual(Answer(text="公司主要业务是白酒销售"), gold))
         self.assertFalse(judge_factual(Answer(text="资料中未找到相关信息，无法回答该问题。", mode="abstain"), gold))
 
+    def test_factual_ignores_markdown_emphasis(self):
+        gold = _gold(answer="直销和批发代理渠道", category="factual")
+        self.assertTrue(judge_factual(Answer(text="销售模式为通过**直销**和**批发代理**渠道进行销售 [来源1]：\n- **直销渠道**"), gold))
+
     def test_unanswerable_requires_abstain(self):
         gold = _gold(answer="未披露", category="unanswerable")
         self.assertTrue(judge_abstention(Answer(text="资料中未找到相关信息", mode="abstain"), gold))

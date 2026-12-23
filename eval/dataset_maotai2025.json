@@ -540,6 +540,11 @@
       "id": "F03",
       "question": "公司的销售模式包括哪些渠道？",
       "answer": "直销和批发代理渠道",
+      "aliases": [
+        "直销和批发代理",
+        "直销渠道和批发代理渠道",
+        "直销、批发代理"
+      ],
       "answer_value": null,
       "unit": "",
       "category": "factual",

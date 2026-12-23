@@ -67,6 +67,11 @@ class Settings:
     # 数值类问题查表/计算失败后按更严格的阈值判定；事实类问题用一般阈值。
     abstain_min_coverage: float = field(default_factory=lambda: _float("ABSTAIN_MIN_COVERAGE", 0.35))
     abstain_min_coverage_numeric: float = field(default_factory=lambda: _float("ABSTAIN_MIN_COVERAGE_NUMERIC", 0.55))
+    # Agentic RAG：最多执行几轮工具调用（达到上限后再让模型做一次无工具总结）；是否并行执行同轮多个工具调用
+    agent_max_rounds: int = field(default_factory=lambda: _int("AGENT_MAX_ROUNDS", 3))
+    agent_parallel_tools: bool = field(
+        default_factory=lambda: os.getenv("AGENT_PARALLEL_TOOLS", "1").strip().lower() not in ("0", "false", "no", "off")
+    )
 
     api_host: str = field(default_factory=lambda: os.getenv("API_HOST", "127.0.0.1"))
     api_port: int = field(default_factory=lambda: _int("API_PORT", 8000))
