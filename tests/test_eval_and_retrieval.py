@@ -132,6 +132,29 @@ class TestRetrievalConfig(unittest.TestCase):
         self.assertEqual(hits[0][0].chunk_id, "a")
 
 
+class TestCitationMarker(unittest.TestCase):
+    def test_source_marker_is_not_treated_as_number(self):
+        from finsage.citation import locate_citations
+        from finsage.models import Chunk
+
+        c0 = Chunk(chunk_id="c0", text="公司销售模式为直销和批发代理渠道", source="t.pdf", page=3)
+        c1 = Chunk(chunk_id="c1", text="表1 2025年 数据 1", source="t.pdf", page=6)
+        items = [RetrievedItem(chunk=c0), RetrievedItem(chunk=c1)]
+        cits = locate_citations("公司销售模式为直销和批发代理渠道 [来源1]。", items)
+        self.assertEqual([c.page for c in cits], [3])
+
+    def test_number_match_still_works_with_marker(self):
+        from finsage.citation import locate_citations
+        from finsage.models import Chunk
+
+        table_text = "[表1] 单位：元\n | 2025年 |\n营业收入 | 1,250,000,000 |"
+        c0 = Chunk(chunk_id="t", text=table_text, source="t.pdf", page=4, table_name="表1", kind="table")
+        items = [RetrievedItem(chunk=c0)]
+        cits = locate_citations("2025年营业收入为 1,250,000,000 元 [来源1]。", items)
+        self.assertEqual(cits[0].page, 4)
+        self.assertEqual(cits[0].table_name, "表1")
+
+
 def engine_chunk(cid: str = "c1"):
     from finsage.models import Chunk
 

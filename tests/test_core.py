@@ -27,6 +27,15 @@ class TestNumberParser(unittest.TestCase):
         self.assertAlmostEqual(compute_ratio("187500000", "1250000000")[0], 0.15)
         self.assertAlmostEqual(compute_delta("1250000000", "1000000000")[0], 250000000)
 
+    def test_parentheses_negative_requires_pair(self):
+        # 会计负数必须成对括号；算式里的 "(1,250 − 1,000)" 不能被误判成两个负数
+        self.assertEqual(parse_number("(1,234.56)"), -1234.56)
+        self.assertEqual(parse_number("（1,234.56）"), -1234.56)
+        self.assertEqual(parse_number("(1,234.56"), 1234.56)
+        self.assertEqual(parse_number("1,234.56)"), 1234.56)
+        # 数学减号 U+2212 按负号处理
+        self.assertEqual(parse_number("−3.2万"), -32000.0)
+
 
 class TestRetrieval(unittest.TestCase):
     def test_bm25_and_rrf(self):

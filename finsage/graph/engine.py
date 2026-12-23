@@ -191,7 +191,10 @@ class FinSageEngine:
 
     @staticmethod
     def _numbers_grounded(text: str, context: str, calc_text: str, question: str) -> bool:
-        """LLM 答案里的每个数字都必须能在【资料】/【确定性计算结果】/问题中找到出处。"""
+        """LLM 答案里的每个数字都必须能在【资料】/【确定性计算结果】/问题中找到出处。
+
+        按绝对值比对：算式里的项可能带负号（如 1,250,000,000 − 1,000,000,000）。
+        """
         clean = _CITATION_MARK.sub("", text)
         nums = extract_numbers(clean)
         if not nums:
@@ -199,7 +202,7 @@ class FinSageEngine:
         allowed = extract_numbers(context) + extract_numbers(calc_text) + extract_numbers(question)
         if not allowed:
             return False
-        return all(any(_num_close(n, a) for a in allowed) for n in nums)
+        return all(any(_num_close(abs(n), abs(a)) for a in allowed) for n in nums)
 
     def answer(self, question: str) -> Answer:
         """端到端问答：召回 → 拒答判定 → 数值计算 → LLM 生成 / 抽取式 → 引用溯源。"""

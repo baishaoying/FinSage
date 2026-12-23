@@ -172,6 +172,12 @@ class TestLLMEngine(unittest.TestCase):
         bad = FinSageEngine._numbers_grounded("营业收入约 999 亿元 [来源1]", "营业收入 12,500,000,000 元", "", "2025年营业收入是多少？")
         self.assertFalse(bad)
 
+    def test_grounding_accepts_parenthesized_subtraction(self):
+        # 真实模型常见写法：(1,250,000,000 − 1,000,000,000) / |1,000,000,000| = 25.00%
+        text = "同比增长率为 25.00%，算式：(1,250,000,000 − 1,000,000,000) / |1,000,000,000| = 25.00%。[来源1]"
+        context = "营业收入 1,250,000,000 元；上年 1,000,000,000 元"
+        self.assertTrue(FinSageEngine._numbers_grounded(text, context, "同比增长率为 25.00%", "2025年营业收入同比增长率是多少？"))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

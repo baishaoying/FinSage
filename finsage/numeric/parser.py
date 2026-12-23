@@ -20,7 +20,7 @@ _EMPTY_TOKENS = {"", "-", "—", "--", "－", "N/A", "n/a", "无", "/", "不适�
 
 _NUM_RE = re.compile(
     r"(?P<neg1>\(|（)?\s*"
-    r"(?P<sign>[+\-＋－])?\s*"
+    r"(?P<sign>[+\-＋－−])?\s*"
     r"(?P<digits>\d[\d,]*(?:\.\d+)?)"
     r"\s*(?P<unit>十亿|亿|百万|万|千|百)?"
     r"\s*(?P<pct>%)?"
@@ -29,8 +29,8 @@ _NUM_RE = re.compile(
 
 
 def normalize_number_text(text: str) -> str:
-    """全角转半角、去空格与千分位逗号。"""
-    table = str.maketrans("０１２３４５６７８９．，＋－（）％", "0123456789.,+-()%")
+    """全角转半角、去空格与千分位逗号（含数学减号 U+2212）。"""
+    table = str.maketrans("０１２３４５６７８９．，＋－（）％−", "0123456789.,+-()%-")
     s = text.translate(table).replace(",", "").replace(" ", "")
     return s
 
@@ -62,7 +62,8 @@ def parse_number(text: str | float | int | None) -> float | None:
         val = float(digits)
     except ValueError:
         return None
-    if m.group("sign") in ("-", "－") or m.group("neg1") or m.group("neg2"):
+    if m.group("sign") in ("-", "－", "−") or (m.group("neg1") and m.group("neg2")):
+        # 会计负数必须成对括号包裹，如 "(1,234.56)"；避免把 "(1,250 − 1,000)" 里的数字误判为负
         val = -val
     unit = m.group("unit")
     if unit and not m.group("pct"):

@@ -9,6 +9,9 @@ import re
 from ..models import Chunk, Citation, RetrievedItem
 from ..numeric.parser import parse_number
 
+# LLM 答案里的引用标注：[来源1] / 【来源1】 / [1] —— 不应被当成数字参与数值匹配
+_MARK_RE = re.compile(r"[\[【]\s*(?:来源|资料)?\s*(\d+)\s*[\]】]")
+
 
 def extract_numeric_values(text: str) -> list[float]:
     """抽取答案文本中的数值（保留一定精度用于匹配）。"""
@@ -27,11 +30,27 @@ def locate_citations(
 ) -> list[Citation]:
     """在召回切片中查找答案数字对应的原始出处。
 
-    优先匹配表格单元格（可精确到行列），其次回退到切片级引用。
+    1. LLM 显式标注的 [来源N] 直接映射到对应切片；
+    2. 其余数字优先匹配表格单元格（可精确到行列），其次回退到切片级引用；
+    3. 答案既无标注也无数字时，回退到 top-1 召回出处。
     """
-    answer_nums = extract_numeric_values(answer_text)
     citations: list[Citation] = []
     seen: set[tuple] = set()
+
+    def _add(cit: Citation, key: tuple) -> None:
+        if key not in seen:
+            seen.add(key)
+            citations.append(cit)
+
+    # 1) 显式 [来源N] 标注
+    for m in _MARK_RE.finditer(answer_text or ""):
+        idx = int(m.group(1)) - 1
+        if 0 <= idx < len(items):
+            ch = items[idx].chunk
+            _add(ch.citation, (ch.source, ch.page, ch.table_name, "mark", idx))
+
+    # 2) 数值匹配（先剥掉引用标注，避免 "[来源1]" 里的 1 被当成数字）
+    answer_nums = extract_numeric_values(_MARK_RE.sub("", answer_text or ""))
 
     for item in items:
         ch: Chunk = item.chunk
@@ -57,19 +76,13 @@ def locate_citations(
                             col=col,
                             snippet=cell,
                         )
-                        key = (cit.source, cit.page, cit.table_name, cit.row, cit.col)
-                        if key not in seen:
-                            seen.add(key)
-                            citations.append(cit)
+                        _add(cit, (cit.source, cit.page, cit.table_name, cit.row, cit.col))
         else:
             if any(_close(val, a, tol) for val in extract_numeric_values(ch.text) for a in answer_nums):
                 cit = ch.citation
-                key = (cit.source, cit.page, cit.table_name, "text")
-                if key not in seen:
-                    seen.add(key)
-                    citations.append(cit)
+                _add(cit, (cit.source, cit.page, cit.table_name, "text"))
 
-    # 若答案无数字或只涉及文字事实，回退到 top-1 召回出处
+    # 3) 若答案无标注、无数字或只涉及文字事实，回退到 top-1 召回出处
     if not citations and items:
         citations.append(items[0].chunk.citation)
     return citations[:8]
