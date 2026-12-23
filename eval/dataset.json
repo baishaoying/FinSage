@@ -1,7 +1,7 @@
 {
-  "name": "FinSage 公开财报问答评测集（教学示例）",
-  "version": "1.0",
-  "description": "基于 sample_data/demo_report.md（虚构教学数据）构造，包含数值计算、事实检索、引用溯源三类题目。可自由扩展为真实公告评测集。",
+  "name": "FinSage 示例评测集（虚构教学数据）",
+  "version": "1.1",
+  "description": "基于 sample_data/demo_report.md（虚构教学数据）构造，覆盖 numeric 查表 / calc 计算 / factual 事实 / unanswerable 拒答 四类题目，引用标注精确到表名与行列，用于零依赖快速自检。真实年报评测见 eval/dataset_maotai2025.json。",
   "source_document": "sample_data/demo_report.md",
   "items": [
     {
@@ -10,15 +10,11 @@
       "answer": "25.00%",
       "answer_value": 0.25,
       "unit": "%",
-      "category": "numeric",
+      "category": "calc",
       "tolerance": 0.01,
       "citations": [
-        {
-          "source": "demo_report.md",
-          "table_name": "表1",
-          "row": 1,
-          "col": "2025年"
-        }
+        {"source": "demo_report.md", "table_name": "表1", "row": 1, "col": "2024年"},
+        {"source": "demo_report.md", "table_name": "表1", "row": 1, "col": "2025年"}
       ]
     },
     {
@@ -27,15 +23,11 @@
       "answer": "28.57%",
       "answer_value": 0.285714,
       "unit": "%",
-      "category": "numeric",
+      "category": "calc",
       "tolerance": 0.01,
       "citations": [
-        {
-          "source": "demo_report.md",
-          "table_name": "表1",
-          "row": 5,
-          "col": "2025年"
-        }
+        {"source": "demo_report.md", "table_name": "表1", "row": 5, "col": "2024年"},
+        {"source": "demo_report.md", "table_name": "表1", "row": 5, "col": "2025年"}
       ]
     },
     {
@@ -44,15 +36,11 @@
       "answer": "15.00%",
       "answer_value": 0.15,
       "unit": "%",
-      "category": "numeric",
+      "category": "calc",
       "tolerance": 0.01,
       "citations": [
-        {
-          "source": "demo_report.md",
-          "table_name": "表1",
-          "row": 3,
-          "col": "2025年"
-        }
+        {"source": "demo_report.md", "table_name": "表1", "row": 3, "col": "2025年"},
+        {"source": "demo_report.md", "table_name": "表1", "row": 1, "col": "2025年"}
       ]
     },
     {
@@ -61,15 +49,11 @@
       "answer": "250000000",
       "answer_value": 250000000,
       "unit": "元",
-      "category": "numeric",
+      "category": "calc",
       "tolerance": 0.001,
       "citations": [
-        {
-          "source": "demo_report.md",
-          "table_name": "表1",
-          "row": 1,
-          "col": "2025年"
-        }
+        {"source": "demo_report.md", "table_name": "表1", "row": 1, "col": "2024年"},
+        {"source": "demo_report.md", "table_name": "表1", "row": 1, "col": "2025年"}
       ]
     },
     {
@@ -78,54 +62,23 @@
       "answer": "20.97%",
       "answer_value": 0.209677,
       "unit": "%",
-      "category": "numeric",
+      "category": "calc",
       "tolerance": 0.01,
       "citations": [
-        {
-          "source": "demo_report.md",
-          "table_name": "表1",
-          "row": 2,
-          "col": "2025年"
-        }
+        {"source": "demo_report.md", "table_name": "表1", "row": 2, "col": "2024年"},
+        {"source": "demo_report.md", "table_name": "表1", "row": 2, "col": "2025年"}
       ]
     },
     {
-      "id": "F01",
-      "question": "公司的主营业务是什么？",
-      "answer": "智能终端设备的研发、生产与销售",
-      "answer_value": null,
-      "category": "factual",
+      "id": "N06",
+      "question": "2025年销售费用是多少？",
+      "answer": "100000000",
+      "answer_value": 100000000,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 0.001,
       "citations": [
-        {
-          "source": "demo_report.md",
-          "page": 4
-        }
-      ]
-    },
-    {
-      "id": "F02",
-      "question": "公司的实际控制人是谁？",
-      "answer": "示例集团",
-      "answer_value": null,
-      "category": "factual",
-      "citations": [
-        {
-          "source": "demo_report.md",
-          "page": 4
-        }
-      ]
-    },
-    {
-      "id": "F03",
-      "question": "报告期内是否发生重大资产重组？",
-      "answer": "未发生重大资产重组",
-      "answer_value": null,
-      "category": "factual",
-      "citations": [
-        {
-          "source": "demo_report.md",
-          "page": 4
-        }
+        {"source": "demo_report.md", "table_name": "表1", "row": 4, "col": "2025年"}
       ]
     },
     {
@@ -134,15 +87,11 @@
       "answer": "25.00%",
       "answer_value": 0.25,
       "unit": "%",
-      "category": "comparison",
+      "category": "calc",
       "tolerance": 0.01,
       "citations": [
-        {
-          "source": "demo_report.md",
-          "table_name": "表2",
-          "row": 1,
-          "col": "2025年末"
-        }
+        {"source": "demo_report.md", "table_name": "表2", "row": 1, "col": "2024年末"},
+        {"source": "demo_report.md", "table_name": "表2", "row": 1, "col": "2025年末"}
       ]
     },
     {
@@ -151,16 +100,51 @@
       "answer": "420000000",
       "answer_value": 420000000,
       "unit": "元",
-      "category": "factual",
+      "category": "numeric",
       "tolerance": 0.001,
       "citations": [
-        {
-          "source": "demo_report.md",
-          "table_name": "表2",
-          "row": 3,
-          "col": "2025年末"
-        }
+        {"source": "demo_report.md", "table_name": "表2", "row": 3, "col": "2025年末"}
       ]
+    },
+    {
+      "id": "F01",
+      "question": "公司的主营业务是什么？",
+      "answer": "智能终端设备的研发、生产与销售",
+      "answer_value": null,
+      "category": "factual",
+      "citations": [{"source": "demo_report.md", "page": 4}]
+    },
+    {
+      "id": "F02",
+      "question": "公司的实际控制人是谁？",
+      "answer": "示例集团",
+      "answer_value": null,
+      "category": "factual",
+      "citations": [{"source": "demo_report.md", "page": 4}]
+    },
+    {
+      "id": "F03",
+      "question": "报告期内是否发生重大资产重组？",
+      "answer": "未发生重大资产重组",
+      "answer_value": null,
+      "category": "factual",
+      "citations": [{"source": "demo_report.md", "page": 4}]
+    },
+    {
+      "id": "U01",
+      "question": "公司2025年的员工总数是多少人？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "category": "unanswerable",
+      "citations": []
+    },
+    {
+      "id": "U02",
+      "question": "2025年公司海外收入占比是多少？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "category": "unanswerable",
+      "citations": []
     }
   ]
 }

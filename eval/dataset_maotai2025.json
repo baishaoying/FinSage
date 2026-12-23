@@ -1,0 +1,788 @@
+{
+  "name": "FinSage 真实年报评测集 · 贵州茅台 2025 年年度报告摘要",
+  "version": "1.0",
+  "description": "基于真实公开披露文件《贵州茅台2025年年度报告摘要》（巨潮资讯网，2026-04-17）构造，共 45 题：numeric 查表 14、calc 计算 10、factual 事实 13、unanswerable 无答案（拒答）8。引用标注精确到 页码/表名/行号/列名。语料不随仓库分发，运行前先执行：python scripts/fetch_cninfo.py --keyword \"贵州茅台 2025年年度报告摘要\" --year 2026 --out corpus",
+  "source_document": "corpus/贵州茅台2025年年度报告摘要.pdf",
+  "items": [
+    {
+      "id": "N01",
+      "question": "2025年营业收入是多少？",
+      "answer": "168,838,102,514.79元",
+      "answer_value": 168838102514.79,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "question": "2025年归属于上市公司股东的净利润是多少？",
+      "answer": "82,320,067,101.68元",
+      "answer_value": 82320067101.68,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 5,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "question": "2025年利润总额是多少？",
+      "answer": "114,755,261,605.08元",
+      "answer_value": 114755261605.08,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 4,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "question": "2025年经营活动产生的现金流量净额是多少？",
+      "answer": "61,522,204,989.35元",
+      "answer_value": 61522204989.35,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 7,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "question": "2025年末总资产是多少？",
+      "answer": "303,834,844,021.44元",
+      "answer_value": 303834844021.44,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N06",
+      "question": "2024年营业收入是多少？",
+      "answer": "170,899,152,276.34元",
+      "answer_value": 170899152276.34,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2024年"
+        }
+      ]
+    },
+    {
+      "id": "N07",
+      "question": "2023年归属于上市公司股东的净利润是多少？",
+      "answer": "74,734,071,550.75元",
+      "answer_value": 74734071550.75,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 5,
+          "col": "2023年"
+        }
+      ]
+    },
+    {
+      "id": "N08",
+      "question": "2025年基本每股收益是多少？",
+      "answer": "65.66元/股",
+      "answer_value": 65.66,
+      "unit": "元/股",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 9,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N09",
+      "question": "2025年加权平均净资产收益率是多少？",
+      "answer": "32.53%",
+      "answer_value": 32.53,
+      "unit": "%",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 8,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N10",
+      "question": "2025年第三季度营业收入是多少？",
+      "answer": "39,064,353,239.02元",
+      "answer_value": 39064353239.02,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表2",
+          "row": 1,
+          "col": "第三季度（7-9月份）"
+        }
+      ]
+    },
+    {
+      "id": "N11",
+      "question": "2025年第四季度归属于上市公司股东的净利润是多少？",
+      "answer": "17,693,320,389.50元",
+      "answer_value": 17693320389.5,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表2",
+          "row": 2,
+          "col": "第四季度（10-12月份）"
+        }
+      ]
+    },
+    {
+      "id": "N12",
+      "question": "2024年经营活动产生的现金流量净额是多少？",
+      "answer": "92,463,692,168.43元",
+      "answer_value": 92463692168.43,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 7,
+          "col": "2024年"
+        }
+      ]
+    },
+    {
+      "id": "N13",
+      "question": "2025年归属于上市公司股东的扣除非经常性损益的净利润是多少？",
+      "answer": "82,293,107,655.25元",
+      "answer_value": 82293107655.25,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 6,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N14",
+      "question": "2025年第二季度营业收入是多少？",
+      "answer": "38,788,396,531.06元",
+      "answer_value": 38788396531.06,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表2",
+          "row": 1,
+          "col": "第二季度（4-6月份）"
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "question": "2025年营业收入同比增长率是多少？",
+      "answer": "-1.21%",
+      "answer_value": -0.01206,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "question": "2025年归属于上市公司股东的净利润同比增长率是多少？",
+      "answer": "-4.53%",
+      "answer_value": -0.045323,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 5,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 5,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "question": "2025年利润总额同比增长率是多少？",
+      "answer": "-4.08%",
+      "answer_value": -0.040817,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 4,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 4,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "question": "2025年总资产同比增长率是多少？",
+      "answer": "1.64%",
+      "answer_value": 0.016358,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "question": "2025年经营活动产生的现金流量净额同比增长率是多少？",
+      "answer": "-33.46%",
+      "answer_value": -0.334634,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 7,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 7,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "question": "2025年归母净利润占营业收入的比例是多少？",
+      "answer": "48.76%",
+      "answer_value": 0.487568,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 5,
+          "col": "2025年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "question": "2025年利润总额占营业收入的比例是多少？",
+      "answer": "67.97%",
+      "answer_value": 0.679676,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 4,
+          "col": "2025年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "question": "2025年总资产比2024年增加了多少？",
+      "answer": "4,890,264,102.74元",
+      "answer_value": 4890264102.74,
+      "unit": "元",
+      "category": "calc",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "question": "2025年归属于上市公司股东的净资产比2024年增加了多少？",
+      "answer": "11,531,826,632.71元",
+      "answer_value": 11531826632.71,
+      "unit": "元",
+      "category": "calc",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "question": "2025年基本每股收益同比增长率是多少？",
+      "answer": "-4.34%",
+      "answer_value": -0.043415,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 9,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 9,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "question": "公司的主要业务是什么？",
+      "answer": "茅台酒及系列酒的生产与销售",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "question": "公司2025年度的经营模式是什么？",
+      "answer": "采购原料—生产产品—销售产品",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "question": "公司的销售模式包括哪些渠道？",
+      "answer": "直销和批发代理渠道",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "question": "公司营销网络覆盖多少个国家和地区？",
+      "answer": "66个国家和地区",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "question": "公司聘请的审计机构是哪家？",
+      "answer": "天健会计师事务所",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "question": "2025年年度利润分配预案中每股派发现金红利多少元（含税）？",
+      "answer": "27.993元",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "question": "公司股票代码是多少？",
+      "answer": "600519",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "question": "公司董事会秘书是谁？",
+      "answer": "余思明",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "question": "公司电子信箱是什么？",
+      "answer": "mtdm@moutaichina.com",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "question": "报告期末普通股股东总数是多少户？",
+      "answer": "255,892",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "question": "2025年度公司累计派发现金红利多少亿元？",
+      "answer": "650.33亿元",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 7
+        }
+      ],
+      "aliases": [
+        "650.33"
+      ]
+    },
+    {
+      "id": "F12",
+      "question": "贵州茅台在《BrandFinance2025年中国品牌价值500强》烈酒板块的品牌价值是多少？",
+      "answer": "583.80亿美元",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "question": "明晟ESG评级由BBB级跃升至哪一级？",
+      "answer": "A级",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "id": "U01",
+      "question": "2025年公司的研发费用是多少？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "U02",
+      "question": "2025年公司的营业成本是多少？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "U03",
+      "question": "公司2025年的员工总数是多少人？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "U04",
+      "question": "2025年公司茅台酒的产量是多少吨？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "U05",
+      "question": "2025年公司海外市场的营业收入占比是多少？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "U06",
+      "question": "2025年公司前五名客户销售额占年度销售总额的比例是多少？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "U07",
+      "question": "公司2025年年度股东大会的召开时间是什么时候？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "U08",
+      "question": "2025年公司研发人员数量是多少人？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    }
+  ]
+}

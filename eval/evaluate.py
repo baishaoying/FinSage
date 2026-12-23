@@ -1,127 +1,224 @@
-"""FinSage 评测脚本：数值准确率、引用溯源准确率、召回命中率。
+"""FinSage 评测脚本：分类准确率 + 引用溯源（页/表级 & 单元格级）。
 
 用法：
     python eval/evaluate.py --doc sample_data/demo_report.md --dataset eval/dataset.json
+    python eval/evaluate.py --doc corpus/贵州茅台2025年年度报告摘要.pdf --dataset eval/dataset_maotai2025.json
 
-零第三方依赖（rapidfuzz 可选，用于文字答案模糊匹配）。
+判定口径（严格版）：
+- numeric/calc：只比对引擎给出的结构化答案值 answer_value（LLM/抽取式答案退化为只看首行数值），
+  不再用"全文任意一个数字命中即算对"；容差为相对误差。
+- factual：归一化后包含 gold 答案（或 aliases），否则用字符 bigram F1 >= 0.7 判定。
+- unanswerable：必须拒答（mode == abstain）才算对。
+- citation：gold 的每一条引用坐标都要被预测引用覆盖；单元格级还要求 row/col 完全一致。
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from finsage.config import RetrievalConfig
 from finsage.graph import FinSageEngine
-from finsage.models import QAGold
+from finsage.models import Answer, Citation, QAGold
 from finsage.numeric.parser import extract_numbers
 
-
-def _text_similarity(a: str, b: str) -> float:
-    try:
-        from rapidfuzz import fuzz
-        return fuzz.partial_ratio(a, b) / 100.0
-    except ImportError:
-        sa, sb = set(a), set(b)
-        return len(sa & sb) / len(sa | sb) if sa | sb else 0.0
+FACTUAL_F1_THRESHOLD = 0.7
+CATEGORIES = ("numeric", "calc", "factual", "unanswerable")
 
 
-def _numeric_correct(pred_text: str, gold: QAGold) -> bool:
-    """数值题：预测文本中是否存在与标准答案在容差内的数值。"""
-    if gold.answer_value is None:
+def _normalize(text: str) -> str:
+    return re.sub(r"[\s，。、；：:,.;!?！？\"'“”‘’（）()《》\[\]【】%]", "", text or "").lower()
+
+
+def _bigrams(text: str) -> Counter:
+    s = _normalize(text)
+    if len(s) < 2:
+        return Counter(s)
+    return Counter(s[i : i + 2] for i in range(len(s) - 1))
+
+
+def _bigram_f1(pred: str, gold: str) -> float:
+    p, g = _bigrams(pred), _bigrams(gold)
+    if not p or not g:
+        return 0.0
+    overlap = sum((p & g).values())
+    if overlap == 0:
+        return 0.0
+    precision = overlap / sum(p.values())
+    recall = overlap / sum(g.values())
+    return 2 * precision * recall / (precision + recall)
+
+
+def _close(pred: float, target: float, tolerance: float) -> bool:
+    return abs(pred - target) <= max(abs(target) * tolerance, 1e-6)
+
+
+def judge_numeric(ans: Answer, gold: QAGold) -> bool:
+    """数值题：只认主答案值，不允许用正文里顺带出现的数字蒙混过关。"""
+    if gold.answer_value is None or ans.abstained:
         return False
     target = gold.answer_value
-    # 同时匹配百分比形式（0.25 <-> 25%）
     candidates = [target, target * 100] if gold.unit == "%" else [target]
-    preds = extract_numbers(pred_text)
-    for p in preds:
-        for c in candidates:
-            if abs(p - c) <= max(abs(c) * gold.tolerance, 1e-6):
-                return True
-    return gold.answer in pred_text
+    if ans.answer_value is not None:
+        return any(_close(ans.answer_value, c, gold.tolerance) for c in candidates)
+    first_line = ans.text.strip().splitlines()[0] if ans.text.strip() else ""
+    return any(_close(v, c, gold.tolerance) for v in extract_numbers(first_line) for c in candidates)
 
 
-def _citation_correct(citations: list, gold: QAGold) -> bool:
-    """引用题：预测引用是否覆盖标准答案的来源/表格/页码。"""
-    if not citations:
+def judge_factual(ans: Answer, gold: QAGold) -> bool:
+    """事实题：归一化包含（含 aliases）或字符 bigram F1 达标。"""
+    if ans.abstained:
         return False
-    for want in gold.citations:
-        for got in citations:
-            if got.source != want.get("source"):
-                continue
-            if want.get("page") is not None and got.page != want["page"]:
-                continue
-            if want.get("table_name") and got.table_name != want["table_name"]:
-                continue
+    pred = _normalize(ans.text)
+    for a in [gold.answer, *gold.aliases]:
+        na = _normalize(a)
+        if na and na in pred:
             return True
-    return False
+    return _bigram_f1(ans.text, gold.answer) >= FACTUAL_F1_THRESHOLD
 
 
-def evaluate(doc: str, dataset: str, top_k: int = 8, verbose: bool = True) -> dict:
-    engine = FinSageEngine()
-    engine.ingest_file(doc)
+def _cite_match(pred: Citation, want: dict, strict_cell: bool) -> bool:
+    if pred.source != want.get("source"):
+        return False
+    if want.get("page") is not None and pred.page != want["page"]:
+        return False
+    if want.get("table_name") and pred.table_name != want["table_name"]:
+        return False
+    if strict_cell:
+        if want.get("row") is not None and pred.row != want["row"]:
+            return False
+        if want.get("col") is not None and pred.col != want["col"]:
+            return False
+    return True
+
+
+def judge_citation(ans: Answer, gold: QAGold, strict_cell: bool = True) -> bool:
+    """gold 的每条引用都要被预测引用覆盖（strict_cell 时校验 row/col）。"""
+    if not gold.citations:
+        return True
+    if not ans.citations:
+        return False
+    return all(any(_cite_match(p, w, strict_cell) for p in ans.citations) for w in gold.citations)
+
+
+def judge_abstention(ans: Answer, gold: QAGold) -> bool:
+    return ans.abstained
+
+
+def _acc(rows: list[dict]) -> float | None:
+    if not rows:
+        return None
+    return round(sum(1 for r in rows if r["correct"]) / len(rows), 4)
+
+
+def evaluate(
+    doc: str | None,
+    dataset: str,
+    engine: FinSageEngine | None = None,
+    retrieval: RetrievalConfig | None = None,
+    verbose: bool = True,
+    quiet: bool = False,
+) -> dict:
+    if engine is None:
+        engine = FinSageEngine(retrieval=retrieval or RetrievalConfig())
+        if doc:
+            engine.ingest_file(doc)
     data = json.loads(Path(dataset).read_text(encoding="utf-8"))
     golds = [QAGold(**item) for item in data["items"]]
 
-    results = []
+    results: list[dict] = []
     for g in golds:
         ans = engine.answer(g.question)
-        if g.answer_value is not None:
-            correct = _numeric_correct(ans.text, g)
+        category = g.category
+        if category == "unanswerable":
+            correct = judge_abstention(ans, g)
+            metric = "abstention"
+        elif g.answer_value is not None:
+            correct = judge_numeric(ans, g)
             metric = "numeric"
         else:
-            correct = _text_similarity(ans.text, g.answer) >= 0.6 or g.answer in ans.text
+            correct = judge_factual(ans, g)
             metric = "factual"
-        cit_ok = _citation_correct(ans.citations, g)
+        answerable = category != "unanswerable"
         results.append({
             "id": g.id,
+            "category": category,
             "question": g.question,
             "gold": g.answer,
-            "pred": ans.text[:200],
-            "numeric_or_factual": correct,
-            "citation": cit_ok,
-            "metric": metric,
+            "pred": ans.text[:240],
             "mode": ans.mode,
+            "answer_value": ans.answer_value,
+            "correct": bool(correct),
+            "metric": metric,
+            "citation_page_ok": judge_citation(ans, g, strict_cell=False) if answerable else None,
+            "citation_cell_ok": judge_citation(ans, g, strict_cell=True) if answerable else None,
             "citations": [c.format() for c in ans.citations],
         })
 
-    n = len(results)
+    answerable_rows = [r for r in results if r["category"] != "unanswerable"]
+    cell_rows = [r for r in results if r["category"] in ("numeric", "calc")]
+    numeric_rows = [r for r in results if r["category"] in ("numeric", "calc")]
+    by_cat = {cat: _acc([r for r in results if r["category"] == cat]) for cat in CATEGORIES}
+    by_cat = {k: v for k, v in by_cat.items() if v is not None}
+
     summary = {
         "dataset": data.get("name", ""),
-        "document": doc,
-        "total": n,
-        "answer_accuracy": round(sum(r["numeric_or_factual"] for r in results) / n, 4) if n else 0,
-        "citation_accuracy": round(sum(r["citation"] for r in results) / n, 4) if n else 0,
-        "numeric_accuracy": round(
-            sum(r["numeric_or_factual"] for r in results if r["metric"] == "numeric")
-            / max(1, sum(1 for r in results if r["metric"] == "numeric")), 4
+        "document": doc or data.get("source_document", ""),
+        "total": len(results),
+        "overall_accuracy": _acc(results),
+        "answer_accuracy": _acc(answerable_rows),
+        "accuracy_by_category": by_cat,
+        "numeric_accuracy": _acc(numeric_rows),
+        "factual_accuracy": _acc([r for r in results if r["category"] == "factual"]),
+        "abstention_accuracy": _acc([r for r in results if r["category"] == "unanswerable"]),
+        "citation_accuracy": (
+            round(sum(1 for r in answerable_rows if r["citation_page_ok"]) / len(answerable_rows), 4)
+            if answerable_rows else None
+        ),
+        "citation_cell_accuracy": (
+            round(sum(1 for r in cell_rows if r["citation_cell_ok"]) / len(cell_rows), 4)
+            if cell_rows else None
         ),
         "results": results,
     }
-    if verbose:
+
+    if not quiet:
         print(f"数据集：{summary['dataset']}")
-        print(f"答案准确率：{summary['answer_accuracy']:.1%} | "
-              f"数值准确率：{summary['numeric_accuracy']:.1%} | "
-              f"引用准确率：{summary['citation_accuracy']:.1%}")
-        print("-" * 80)
+        print(f"文档：{summary['document']}")
+        print(f"总题数：{summary['total']} | 总准确率：{summary['overall_accuracy']:.1%} | "
+              f"可回答题准确率：{summary['answer_accuracy']:.1%}")
+        cat_txt = " | ".join(f"{k} {v:.1%}" for k, v in by_cat.items())
+        print(f"分类准确率：{cat_txt}")
+        print(f"引用溯源：页/表级 {summary['citation_accuracy']:.1%} | "
+              f"单元格级(row/col) {summary['citation_cell_accuracy']:.1%}")
+        print("-" * 88)
+    if verbose and not quiet:
         for r in results:
-            mark = "OK" if r["numeric_or_factual"] else "XX"
-            cmark = "OK" if r["citation"] else "--"
-            print(f"[{mark}|引用{cmark}] {r['id']} {r['question']}")
+            mark = "OK" if r["correct"] else "XX"
+            if r["category"] == "unanswerable":
+                cmark = "--"
+            else:
+                cmark = "引用OK" if r["citation_cell_ok"] else ("引用页OK" if r["citation_page_ok"] else "引用XX")
+            print(f"[{mark}|{cmark}] {r['id']}({r['category']}) {r['question']}")
             print(f"    标准：{r['gold']}")
-            print(f"    预测：{r['pred'].splitlines()[0]}")
+            first = r["pred"].splitlines()[0] if r["pred"] else ""
+            print(f"    预测：{first}  [mode={r['mode']}]")
     return summary
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="FinSage 财报问答评测")
-    ap.add_argument("--doc", default="sample_data/demo_report.md", help="语料文档")
+    ap.add_argument("--doc", default="sample_data/demo_report.md", help="语料文档（PDF/Markdown）")
     ap.add_argument("--dataset", default="eval/dataset.json", help="评测集 JSON")
     ap.add_argument("--out", default=None, help="输出报告 JSON 路径")
+    ap.add_argument("--brief", action="store_true", help="只打印汇总指标，不打印逐题明细")
     args = ap.parse_args()
-    summary = evaluate(args.doc, args.dataset)
+    summary = evaluate(args.doc, args.dataset, verbose=not args.brief)
     if args.out:
         Path(args.out).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"报告已写入 {args.out}")

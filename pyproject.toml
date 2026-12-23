@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finsage"
-version = "0.1.0"
-description = "中文财报/公告智能问答：表格数值精准、引用溯源、公开评测集"
+version = "0.2.0"
+description = "中文财报/公告智能问答：表格数值精准、引用溯源、可复现的真实年报评测"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -17,7 +17,6 @@ classifiers = [
 ]
 dependencies = [
     "pdfplumber>=0.11",
-    "numpy>=1.24",
 ]
 
 [project.optional-dependencies]
@@ -29,9 +28,16 @@ llm = [
 api = [
     "fastapi>=0.110",
     "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.9",
 ]
 eval = [
     "rapidfuzz>=3.0",
+]
+# 本地语义向量 / 语义精排（EMBEDDING_BACKEND=bge、RERANKER=bge）
+local = [
+    "transformers>=4.40",
+    "torch>=2.0",
+    "safetensors>=0.4",
 ]
 all = [
     "openai>=1.0",
@@ -39,7 +45,11 @@ all = [
     "langchain-openai>=0.2",
     "fastapi>=0.110",
     "uvicorn[standard]>=0.29",
+    "python-multipart>=0.0.9",
     "rapidfuzz>=3.0",
+    "transformers>=4.40",
+    "torch>=2.0",
+    "safetensors>=0.4",
 ]
 dev = [
     "pytest>=8.0",

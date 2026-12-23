@@ -1,0 +1,414 @@
+{
+  "name": "FinSage 留出评测集 · 美的集团 2025 年年度报告摘要（未参与阈值校准）",
+  "version": "1.0",
+  "description": "基于真实公开披露文件《美的集团2025年年度报告摘要》（巨潮资讯网，2026-03-31）构造，共 24 题：numeric 7、calc 5、factual 7、unanswerable 5。用于检验在另一家公司、另一份文档上的泛化表现。语料获取：python scripts/fetch_cninfo.py --keyword \"美的集团 2025年年度报告摘要\" --year 2026 --out corpus",
+  "source_document": "corpus/美的集团2025年年度报告摘要.pdf",
+  "items": [
+    {
+      "id": "H01",
+      "question": "2025年营业收入是多少？",
+      "answer": "456,451,731千元",
+      "answer_value": 456451731.0,
+      "unit": "千元",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "question": "2025年归属于上市公司股东的净利润是多少？",
+      "answer": "43,945,411千元",
+      "answer_value": 43945411.0,
+      "unit": "千元",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "question": "2025年末总资产是多少？",
+      "answer": "608,791,766千元",
+      "answer_value": 608791766.0,
+      "unit": "千元",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年末"
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "question": "2024年经营活动产生的现金流量净额是多少？",
+      "answer": "60,511,572千元",
+      "answer_value": 60511572.0,
+      "unit": "千元",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 4,
+          "col": "2024年"
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "question": "2025年第三季度营业收入是多少？",
+      "answer": "111,933,037千元",
+      "answer_value": 111933037.0,
+      "unit": "千元",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表2",
+          "row": 1,
+          "col": "第三季度"
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "question": "2025年基本每股收益是多少？",
+      "answer": "5.80元/股",
+      "answer_value": 5.8,
+      "unit": "元/股",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 5,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "question": "2025年第四季度归属于上市公司股东的净利润是多少？",
+      "answer": "6,062,028千元",
+      "answer_value": 6062028.0,
+      "unit": "千元",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表2",
+          "row": 2,
+          "col": "第四季度"
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "question": "2025年营业收入同比增长率是多少？",
+      "answer": "12.11%",
+      "answer_value": 0.121091,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2024年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "question": "2025年归属于上市公司股东的净利润同比增长率是多少？",
+      "answer": "14.03%",
+      "answer_value": 0.140336,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2024年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "question": "2025年归母净利润占营业收入的比例是多少？",
+      "answer": "9.63%",
+      "answer_value": 0.096276,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2025年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "question": "2025年总资产比2024年末增加了多少？",
+      "answer": "4,439,913千元",
+      "answer_value": 4439913,
+      "unit": "千元",
+      "category": "calc",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2024年末"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年末"
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "question": "2025年经营活动产生的现金流量净额同比增长率是多少？",
+      "answer": "-11.84%",
+      "answer_value": -0.118418,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 4,
+          "col": "2024年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 4,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "H13",
+      "question": "美的集团的主要业务覆盖哪些领域？",
+      "answer": "智能家居、工业技术、楼宇科技、机器人与自动化、新能源、健康医疗、智慧物流",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "H14",
+      "question": "美的集团的董事会秘书是谁？",
+      "answer": "高书",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "H15",
+      "question": "美的集团的电子信箱是什么？",
+      "answer": "IR@midea.com",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "H16",
+      "question": "2025年《财富》世界500强榜单中美的集团位居第几位？",
+      "answer": "第246位",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "H17",
+      "question": "美的集团在2025年《财富》中国ESG影响力榜中连续第几年入选？",
+      "answer": "连续第三年",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "H18",
+      "question": "美的集团在全球拥有多少个研发中心？",
+      "answer": "41个研发中心",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "H19",
+      "question": "美的集团的办公地址在哪里？",
+      "answer": "广东省佛山市顺德区北滘镇美的大道6号美的总部大楼",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "H20",
+      "question": "2025年美的集团的研发费用是多少？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "H21",
+      "question": "2025年美的集团的营业成本是多少？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "H22",
+      "question": "2025年美的集团海外收入占比是多少？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "H23",
+      "question": "美的集团2025年年度股东大会的召开时间是什么时候？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "H24",
+      "question": "2025年美的集团空调产品的销量是多少万台？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    }
+  ]
+}
