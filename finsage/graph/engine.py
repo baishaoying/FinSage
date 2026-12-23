@@ -279,12 +279,23 @@ class FinSageEngine:
         else:
             return None
 
+        tables = []
         for it in table_items[:4]:
             tb = structure_table(_chunk_to_table(it.chunk))
             tb.unit = it.chunk.meta.get("unit") or tb.unit
+            tables.append(tb)
+        # 先按「行标签完整包含」在所有表里找，全部落空再启用最长公共子串模糊匹配，
+        # 避免「归属于上市公司股东的净利润」被同前缀的「…净资产」抢走。
+        for allow_lcs in (False, True):
+            res = self._calc_from_tables(tables, question, op, allow_lcs)
+            if res is not None:
+                return res
+        return None
 
+    def _calc_from_tables(self, tables: list, question: str, op: str, allow_lcs: bool):
+        for tb in tables:
             if op == "lookup":
-                res = self._lookup_cell(tb, question)
+                res = self._lookup_cell(tb, question, allow_lcs=allow_lcs)
                 if res is not None:
                     return res
                 continue
@@ -297,7 +308,7 @@ class FinSageEngine:
 
             if op == "ratio":
                 # 占比：跨行取「分子指标 / 分母指标」，在同一本期列
-                pair = self._match_ratio_rows(tb, question)
+                pair = self._match_ratio_rows(tb, question, allow_lcs=allow_lcs)
                 if pair is None:
                     continue
                 num_row, den_row = pair
@@ -305,7 +316,7 @@ class FinSageEngine:
                 label = "占比"
                 used = [(num_row, curr_col), (den_row, curr_col)]
             else:
-                row_idx = self._match_row(tb, question)
+                row_idx = self._match_row(tb, question, allow_lcs=allow_lcs)
                 if row_idx is None:
                     continue
                 v_prev, v_curr = tb.get_cell(row_idx, prev_col), tb.get_cell(row_idx, curr_col)
@@ -334,17 +345,19 @@ class FinSageEngine:
             return text, exprs, cits, val, unit
         return None
 
-    def _lookup_cell(self, tb, question: str):
+    def _lookup_cell(self, tb, question: str, require_period: bool = False, allow_lcs: bool = True):
         """单单元格查表：问题命中某行标签 + 某列（年份/季度），直接返回该单元格数值。"""
         q = _norm(question)
         wants_quarter = any(k in q for k in _QUARTER_WORDS)
-        row_idx = self._match_row(tb, question)
+        row_idx = self._match_row(tb, question, allow_lcs=allow_lcs)
         if row_idx is None:
             return None
         col = self._match_column(tb, question)
         if wants_quarter and (col is None or not any(k in _norm(col) for k in ("季", "q"))):
             return None
         if col is None:
+            if require_period:
+                return None
             time_cols = self._time_columns(tb.headers)
             if not time_cols:
                 return None
@@ -366,6 +379,131 @@ class FinSageEngine:
         cit = Citation(source=tb.source, page=tb.page, table_name=tb.name, row=row_idx + 1, col=col, snippet=raw)
         return text, [f"查表：{label} @ {col}"], [cit], val, unit_out
 
+    # ---------- 结构化工具（供 Agent 调用）----------
+    def _table_blocks(self):
+        """按文档顺序遍历所有表格切片，还原为结构化 TableBlock。"""
+        for ch in self.chunks:
+            if ch.kind != "table":
+                continue
+            tb = structure_table(_chunk_to_table(ch))
+            tb.unit = ch.meta.get("unit") or tb.unit
+            yield tb
+
+    def lookup_metric(self, metric: str, period: str | None = None) -> dict | None:
+        """查表工具：返回指定指标在指定期间（年度/季度）的精确单元格值 + 单元格级引用。"""
+        metric = (metric or "").strip()
+        if not metric:
+            return None
+        q = f"{metric} {period or ''}".strip()
+        for allow_lcs in (False, True):
+            for tb in self._table_blocks():
+                res = self._lookup_cell(tb, q, require_period=bool(period), allow_lcs=allow_lcs)
+                if res is None:
+                    continue
+                text, exprs, cits, val, unit = res
+                return {
+                    "kind": "value",
+                    "text": text,
+                    "expressions": exprs,
+                    "citations": cits,
+                    "value": val,
+                    "unit": unit,
+                }
+        return None
+
+    def compute_metric(
+        self,
+        op: str,
+        metric: str,
+        period: str | None = None,
+        denominator: str | None = None,
+    ) -> dict | None:
+        """计算工具：op ∈ {yoy, ratio, delta}，返回精确值、算式与参与计算的原始单元格引用。"""
+        op = (op or "").strip().lower()
+        metric = (metric or "").strip()
+        if op not in ("yoy", "ratio", "delta") or not metric:
+            return None
+        if op == "ratio" and (not denominator or _norm(metric) == _norm(denominator)):
+            # 分子分母同义时占比恒为 100%，通常是规划器把带限定词的指标（如「海外营业收入」）
+            # 退化成标准行标签，直接判定未命中。
+            return None
+        tables = list(self._table_blocks())
+        # 先精确行标签包含，全部落空再模糊匹配
+        for allow_lcs in (False, True):
+            res = self._compute_from_tables(tables, op, metric, period, denominator, allow_lcs)
+            if res is not None:
+                return res
+        return None
+
+    def _compute_from_tables(self, tables, op: str, metric: str, period: str | None,
+                             denominator: str | None, allow_lcs: bool):
+        for tb in tables:
+            time_cols = self._time_columns(tb.headers)
+            if len(time_cols) < 2:
+                continue
+            if period:
+                col = self._match_column(tb, period) or self._year_col(time_cols, period)
+                if col not in time_cols or time_cols.index(col) == 0:
+                    continue
+                curr_col, prev_col = col, time_cols[time_cols.index(col) - 1]
+            else:
+                prev_col, curr_col = time_cols[-2], time_cols[-1]
+
+            if op == "ratio":
+                num_row = self._match_row(tb, metric, allow_lcs=allow_lcs)
+                den_row = self._match_row(tb, denominator or "", allow_lcs=allow_lcs)
+                if num_row is None or den_row is None or num_row == den_row:
+                    continue
+                val, expr = compute_ratio(tb.get_cell(num_row, curr_col), tb.get_cell(den_row, curr_col))
+                label, used = "占比", [(num_row, curr_col), (den_row, curr_col)]
+            else:
+                row_idx = self._match_row(tb, metric, allow_lcs=allow_lcs)
+                if row_idx is None:
+                    continue
+                v_prev, v_curr = tb.get_cell(row_idx, prev_col), tb.get_cell(row_idx, curr_col)
+                if op == "yoy":
+                    val, expr = compute_yoy(v_curr, v_prev)
+                    label = "同比增长率"
+                else:
+                    val, expr = compute_delta(v_curr, v_prev)
+                    label = "差额"
+                used = [(row_idx, prev_col), (row_idx, curr_col)]
+            if val is None:
+                continue
+            exprs = [f"{label}：{expr}"]
+            cits = [
+                Citation(source=tb.source, page=tb.page, table_name=tb.name,
+                         row=r + 1, col=c, snippet=tb.get_cell(r, c) or "")
+                for r, c in used
+            ]
+            if op == "delta":
+                unit = tb.unit
+                text = f"{label}为 {val:,.2f}{(' ' + unit) if unit else ''}（{expr}）"
+            else:
+                unit = "%"
+                text = f"{label}为 {val * 100:.2f}%（{expr}）"
+            return {
+                "kind": "value",
+                "text": text,
+                "expressions": exprs,
+                "citations": cits,
+                "value": val,
+                "unit": unit,
+            }
+        return None
+
+    @staticmethod
+    def _year_col(time_cols: list[str], period: str) -> str | None:
+        """期间写法与列名不一致时按年份对齐，如「2025年末」↔「2025年」。"""
+        m = re.search(r"(20\d{2})", period or "")
+        if not m:
+            return None
+        year = m.group(1)
+        for c in time_cols:
+            if year in c:
+                return c
+        return None
+
     @staticmethod
     def _time_columns(headers: list[str]) -> list[str]:
         """从表头中提取年份列并按年份升序排列。"""
@@ -379,7 +517,7 @@ class FinSageEngine:
 
     @staticmethod
     def _match_column(tb, question: str) -> str | None:
-        """按表头匹配列：取表头核心词（去括号）出现在问题里的最长一列。"""
+        """按表头匹配列：表头核心词（去括号）出现在问题里取最长；否则按年份对齐。"""
         q = _norm(question)
         best: tuple[int, str] | None = None
         for h in tb.headers:
@@ -388,10 +526,18 @@ class FinSageEngine:
                 continue
             if core in q and (best is None or len(core) > best[0]):
                 best = (len(core), h)
-        return best[1] if best else None
+        if best is not None:
+            return best[1]
+        m = re.search(r"(20\d{2})", q)
+        if m:
+            year = m.group(1)
+            for h in tb.headers:
+                if year in h:
+                    return h
+        return None
 
     @staticmethod
-    def _match_row(tb, question: str) -> int | None:
+    def _match_row(tb, question: str, allow_lcs: bool = True) -> int | None:
         """匹配行标签：口语同义词归一 → 完整标签包含 → 最长公共子串（≥4 字）。"""
         q = _norm(question)
         q_syn = q
@@ -407,8 +553,8 @@ class FinSageEngine:
             label = _strip_paren(_norm(row[0]))
             if label and any(label in v for v in variants) and (best is None or len(label) > best[0]):
                 best = (len(label), idx)
-        if best is not None:
-            return best[1]
+        if best is not None or not allow_lcs:
+            return best[1] if best is not None else None
         best_lcs = (0, None)
         for idx, row in enumerate(tb.rows):
             if not row:
@@ -420,7 +566,7 @@ class FinSageEngine:
         return best_lcs[1]
 
     @staticmethod
-    def _match_ratio_rows(tb, question: str) -> tuple[int, int] | None:
+    def _match_ratio_rows(tb, question: str, allow_lcs: bool = True) -> tuple[int, int] | None:
         """识别「A 占 B 的比例」中的分子行与分母行。"""
         m = re.search(r"(.+?)\s*占\s*(.+?)\s*的?(?:比例|比)", question)
         if not m:
@@ -432,9 +578,9 @@ class FinSageEngine:
         num_row = find_row_by_label(tb, num_kw) if num_kw else None
         den_row = find_row_by_label(tb, den_kw) if den_kw else None
         if num_row is None:
-            num_row = FinSageEngine._match_row(tb, num_kw)
+            num_row = FinSageEngine._match_row(tb, num_kw, allow_lcs=allow_lcs)
         if den_row is None:
-            den_row = FinSageEngine._match_row(tb, den_kw)
+            den_row = FinSageEngine._match_row(tb, den_kw, allow_lcs=allow_lcs)
         return (num_row, den_row) if num_row is not None and den_row is not None else None
 
     @staticmethod

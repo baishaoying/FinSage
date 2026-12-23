@@ -17,11 +17,13 @@ import argparse
 import json
 import re
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from finsage.agent import FinSageAgent
 from finsage.config import LLMConfig, RetrievalConfig
 from finsage.graph import FinSageEngine
 from finsage.models import Answer, Citation, QAGold
@@ -116,6 +118,14 @@ def _acc(rows: list[dict]) -> float | None:
     return round(sum(1 for r in rows if r["correct"]) / len(rows), 4)
 
 
+def _percentile(values: list[float], q: float) -> float:
+    if not values:
+        return 0.0
+    ordered = sorted(values)
+    idx = min(len(ordered) - 1, max(0, int(round(q * (len(ordered) - 1)))))
+    return ordered[idx]
+
+
 def evaluate(
     doc: str | None,
     dataset: str,
@@ -123,6 +133,7 @@ def evaluate(
     retrieval: RetrievalConfig | None = None,
     llm: LLMConfig | None = None,
     use_llm: bool | None = None,
+    agent: bool = False,
     verbose: bool = True,
     quiet: bool = False,
 ) -> dict:
@@ -132,12 +143,18 @@ def evaluate(
             engine.ingest_file(doc)
     if use_llm is True and engine.llm is None and not quiet:
         print("[warn] 未配置 LLM_API_KEY / --api-key，LLM 未启用，仍走抽取式问答。")
+    runner: FinSageAgent | None = None
+    if agent:
+        runner = FinSageAgent(engine)
     data = json.loads(Path(dataset).read_text(encoding="utf-8"))
     golds = [QAGold(**item) for item in data["items"]]
 
+    usage_before = dict(engine.llm.usage) if engine.llm is not None else None
     results: list[dict] = []
     for g in golds:
-        ans = engine.answer(g.question)
+        t0 = time.perf_counter()
+        ans = runner.run(g.question) if runner is not None else engine.answer(g.question)
+        latency_ms = round((time.perf_counter() - t0) * 1000, 1)
         category = g.category
         if category == "unanswerable":
             correct = judge_abstention(ans, g)
@@ -162,6 +179,7 @@ def evaluate(
             "citation_page_ok": judge_citation(ans, g, strict_cell=False) if answerable else None,
             "citation_cell_ok": judge_citation(ans, g, strict_cell=True) if answerable else None,
             "citations": [c.format() for c in ans.citations],
+            "latency_ms": latency_ms,
         })
 
     answerable_rows = [r for r in results if r["category"] != "unanswerable"]
@@ -169,10 +187,15 @@ def evaluate(
     numeric_rows = [r for r in results if r["category"] in ("numeric", "calc")]
     by_cat = {cat: _acc([r for r in results if r["category"] == cat]) for cat in CATEGORIES}
     by_cat = {k: v for k, v in by_cat.items() if v is not None}
+    latencies = [r["latency_ms"] for r in results]
+    llm_usage: dict[str, int] = {}
+    if engine.llm is not None and usage_before is not None:
+        llm_usage = {k: engine.llm.usage.get(k, 0) - usage_before.get(k, 0) for k in engine.llm.usage}
 
     summary = {
         "dataset": data.get("name", ""),
         "document": doc or data.get("source_document", ""),
+        "pipeline": "agent" if agent else ("llm" if engine.llm is not None else "extractive"),
         "total": len(results),
         "overall_accuracy": _acc(results),
         "answer_accuracy": _acc(answerable_rows),
@@ -189,6 +212,13 @@ def evaluate(
             if cell_rows else None
         ),
         "modes": dict(Counter(r["mode"] for r in results)),
+        "latency_ms": {
+            "mean": round(sum(latencies) / len(latencies), 1) if latencies else 0.0,
+            "p50": round(_percentile(latencies, 0.5), 1),
+            "p95": round(_percentile(latencies, 0.95), 1),
+            "total": round(sum(latencies), 1),
+        },
+        "llm_usage": llm_usage,
         "results": results,
     }
 
@@ -203,6 +233,13 @@ def evaluate(
               f"单元格级(row/col) {summary['citation_cell_accuracy']:.1%}")
         mode_txt = " | ".join(f"{k} {v}" for k, v in sorted(summary["modes"].items()))
         print(f"回答模式：{mode_txt}")
+        lat = summary["latency_ms"]
+        print(f"耗时：平均 {lat['mean'] / 1000:.2f}s/题 | p50 {lat['p50'] / 1000:.2f}s | "
+              f"p95 {lat['p95'] / 1000:.2f}s | 总计 {lat['total'] / 1000:.1f}s")
+        if llm_usage.get("calls", 0) or llm_usage.get("failures", 0):
+            print(f"LLM：调用 {llm_usage.get('calls', 0)} 次（失败 {llm_usage.get('failures', 0)}）| "
+                  f"tokens {llm_usage.get('total_tokens', 0):,}（prompt {llm_usage.get('prompt_tokens', 0):,} / "
+                  f"completion {llm_usage.get('completion_tokens', 0):,}）")
         print("-" * 88)
     if verbose and not quiet:
         for r in results:
@@ -227,6 +264,8 @@ def main() -> None:
     ap.add_argument("--llm", dest="use_llm", action="store_true", default=None,
                     help="启用 LLM 生成（默认：配置了 LLM_API_KEY 就启用）")
     ap.add_argument("--no-llm", dest="use_llm", action="store_false", help="强制关闭 LLM，走纯抽取式")
+    ap.add_argument("--agent", action="store_true", help="启用 Agentic RAG（LLM function calling + LangGraph 状态机）")
+    ap.add_argument("--repeat", type=int, default=1, help="重复评测 N 次（统计多次运行的准确率与延迟稳定性）")
     ap.add_argument("--api-key", default=None, help="临时覆盖 LLM_API_KEY（也可用环境变量）")
     ap.add_argument("--base-url", default=None, help="临时覆盖 LLM_BASE_URL（OpenAI 兼容端点）")
     ap.add_argument("--model", default=None, help="临时覆盖 LLM_MODEL")
@@ -234,7 +273,34 @@ def main() -> None:
     llm_cfg = None
     if any(x is not None for x in (args.api_key, args.base_url, args.model)):
         llm_cfg = LLMConfig(api_key=args.api_key, base_url=args.base_url, model=args.model)
-    summary = evaluate(args.doc, args.dataset, llm=llm_cfg, use_llm=args.use_llm, verbose=not args.brief)
+
+    if args.repeat > 1:
+        runs = []
+        for i in range(args.repeat):
+            summary = evaluate(args.doc, args.dataset, llm=llm_cfg, use_llm=args.use_llm,
+                               agent=args.agent, quiet=True)
+            runs.append(summary)
+            print(f"run {i + 1}/{args.repeat}: 总准确率 {summary['overall_accuracy']:.1%} | "
+                  f"平均耗时 {summary['latency_ms']['mean'] / 1000:.2f}s/题 | tokens {summary['llm_usage'].get('total_tokens', 0):,}")
+        accs = [r["overall_accuracy"] for r in runs]
+        mean_acc = sum(accs) / len(accs)
+        std_acc = (sum((a - mean_acc) ** 2 for a in accs) / len(accs)) ** 0.5
+        mean_lat = sum(r["latency_ms"]["mean"] for r in runs) / len(runs)
+        total_tokens = sum(r["llm_usage"].get("total_tokens", 0) for r in runs)
+        total_calls = sum(r["llm_usage"].get("calls", 0) for r in runs)
+        print(f"== {args.repeat} 次汇总：准确率 {mean_acc:.1%} ± {std_acc:.1%} | "
+              f"平均耗时 {mean_lat / 1000:.2f}s/题 | LLM 调用 {total_calls} 次 | tokens {total_tokens:,}")
+        if args.out:
+            Path(args.out).write_text(json.dumps({"runs": runs, "mean_accuracy": mean_acc, "std_accuracy": std_acc},
+                                                 ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"报告已写入 {args.out}")
+        return
+
+    try:
+        summary = evaluate(args.doc, args.dataset, llm=llm_cfg, use_llm=args.use_llm,
+                           agent=args.agent, verbose=not args.brief)
+    except ValueError as exc:  # 例如 --agent 但未配置 LLM
+        raise SystemExit(f"[error] {exc}")
     if args.out:
         Path(args.out).write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"报告已写入 {args.out}")

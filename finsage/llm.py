@@ -1,9 +1,11 @@
 """LLM 客户端（OpenAI 兼容端点）：LLM_API_KEY / LLM_BASE_URL / LLM_MODEL 可配。
 
-未配置 Key 或调用失败时返回 None，由引擎自动降级为抽取式问答，保证无 Key 也能跑通。
+- 未配置 Key 或调用失败时返回 None，由引擎自动降级为抽取式问答，保证无 Key 也能跑通；
+- 支持 Chat Completions 的 tools（function calling）与 token 用量统计（usage）。
 """
 from __future__ import annotations
 
+import json
 import logging
 from typing import Any
 
@@ -37,6 +39,13 @@ class LLMClient:
         self.config = (config or LLMConfig()).resolved()
         self._client: Any = None
         self._client_error: str | None = None
+        self.usage: dict[str, int] = {
+            "calls": 0,
+            "failures": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "total_tokens": 0,
+        }
 
     @property
     def enabled(self) -> bool:
@@ -45,6 +54,10 @@ class LLMClient:
     @property
     def model(self) -> str:
         return self.config.model or ""
+
+    def reset_usage(self) -> None:
+        for k in self.usage:
+            self.usage[k] = 0
 
     def _get_client(self):
         if self._client is not None:
@@ -64,22 +77,62 @@ class LLMClient:
         )
         return self._client
 
-    def chat(self, messages: list[dict[str, str]], temperature: float | None = None) -> str | None:
-        """返回模型回复文本；未配置 Key 或调用失败返回 None（由上层降级）。"""
+    def chat_message(
+        self,
+        messages: list[dict[str, Any]],
+        temperature: float | None = None,
+        tools: list[dict[str, Any]] | None = None,
+        tool_choice: str | None = None,
+    ) -> dict[str, Any] | None:
+        """调用 Chat Completions。
+
+        返回 {"content": str, "tool_calls": [{"id", "name", "arguments": dict}]}；
+        未配置 Key 或调用失败返回 None（由上层降级）。
+        """
         if not self.enabled:
             return None
         try:
             client = self._get_client()
-            resp = client.chat.completions.create(
-                model=self.config.model,
-                temperature=self.config.temperature if temperature is None else temperature,
-                messages=messages,
-            )
-            content = (resp.choices[0].message.content or "").strip()
-            return content or None
+            kwargs: dict[str, Any] = {
+                "model": self.config.model,
+                "temperature": self.config.temperature if temperature is None else temperature,
+                "messages": messages,
+            }
+            if tools:
+                kwargs["tools"] = tools
+                kwargs["tool_choice"] = tool_choice or "auto"
+            resp = client.chat.completions.create(**kwargs)
+            self.usage["calls"] += 1
+            usage = getattr(resp, "usage", None)
+            if usage is not None:
+                self.usage["prompt_tokens"] += int(getattr(usage, "prompt_tokens", 0) or 0)
+                self.usage["completion_tokens"] += int(getattr(usage, "completion_tokens", 0) or 0)
+                self.usage["total_tokens"] += int(getattr(usage, "total_tokens", 0) or 0)
+
+            msg = resp.choices[0].message
+            content = (getattr(msg, "content", None) or "").strip()
+            tool_calls: list[dict[str, Any]] = []
+            for tc in getattr(msg, "tool_calls", None) or []:
+                fn = tc.function
+                try:
+                    args = json.loads(fn.arguments or "{}")
+                except (TypeError, ValueError):
+                    args = {}
+                if not isinstance(args, dict):
+                    args = {}
+                tool_calls.append({"id": getattr(tc, "id", ""), "name": fn.name, "arguments": args})
+            if not content and not tool_calls:
+                return None
+            return {"content": content, "tool_calls": tool_calls}
         except Exception as exc:  # 网络 / 鉴权 / 超时 / 限流统一降级
+            self.usage["failures"] += 1
             logger.warning("LLM 调用失败，降级为抽取式：%s", exc)
             return None
+
+    def chat(self, messages: list[dict[str, Any]], temperature: float | None = None) -> str | None:
+        """只取文本回复；未配置 Key 或调用失败返回 None。"""
+        msg = self.chat_message(messages, temperature=temperature)
+        return (msg or {}).get("content") or None
 
     def ask(self, question: str, context: str, calc_text: str = "") -> str | None:
         """带财报问答系统提示词的单轮问答。"""
