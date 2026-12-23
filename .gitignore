@@ -1,0 +1,37 @@
+# 密钥与本地配置（严禁提交）
+.env
+.env.local
+*.key
+credentials.json
+
+# 语料与索引产物（只提交获取脚本，不提交数据文件）
+data/
+corpus/
+index/
+*.faiss
+*.pkl
+*.sqlite3
+*.db
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 编辑器与系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 日志
+logs/
+*.log

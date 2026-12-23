@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finsage"
+version = "0.1.0"
+description = "中文财报/公告智能问答：表格数值精准、引用溯源、公开评测集"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["rag", "financial-report", "table-qa", "citation", "nl2sql"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pdfplumber>=0.11",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+llm = [
+    "openai>=1.0",
+    "langgraph>=0.2",
+    "langchain-openai>=0.2",
+]
+api = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+]
+eval = [
+    "rapidfuzz>=3.0",
+]
+all = [
+    "openai>=1.0",
+    "langgraph>=0.2",
+    "langchain-openai>=0.2",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "rapidfuzz>=3.0",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["finsage*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

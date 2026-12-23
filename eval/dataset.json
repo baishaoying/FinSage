@@ -1,0 +1,166 @@
+{
+  "name": "FinSage 公开财报问答评测集（教学示例）",
+  "version": "1.0",
+  "description": "基于 sample_data/demo_report.md（虚构教学数据）构造，包含数值计算、事实检索、引用溯源三类题目。可自由扩展为真实公告评测集。",
+  "source_document": "sample_data/demo_report.md",
+  "items": [
+    {
+      "id": "N01",
+      "question": "2025年营业收入同比增长率是多少？",
+      "answer": "25.00%",
+      "answer_value": 0.25,
+      "unit": "%",
+      "category": "numeric",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "demo_report.md",
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N02",
+      "question": "2025年归母净利润同比增长率是多少？",
+      "answer": "28.57%",
+      "answer_value": 0.285714,
+      "unit": "%",
+      "category": "numeric",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "demo_report.md",
+          "table_name": "表1",
+          "row": 5,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N03",
+      "question": "2025年研发费用占营业收入的比例是多少？",
+      "answer": "15.00%",
+      "answer_value": 0.15,
+      "unit": "%",
+      "category": "numeric",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "demo_report.md",
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N04",
+      "question": "2025年营业收入比2024年增加多少？",
+      "answer": "250000000",
+      "answer_value": 250000000,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 0.001,
+      "citations": [
+        {
+          "source": "demo_report.md",
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "N05",
+      "question": "2025年营业成本同比增长率是多少？",
+      "answer": "20.97%",
+      "answer_value": 0.209677,
+      "unit": "%",
+      "category": "numeric",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "demo_report.md",
+          "table_name": "表1",
+          "row": 2,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "F01",
+      "question": "公司的主营业务是什么？",
+      "answer": "智能终端设备的研发、生产与销售",
+      "answer_value": null,
+      "category": "factual",
+      "citations": [
+        {
+          "source": "demo_report.md",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "question": "公司的实际控制人是谁？",
+      "answer": "示例集团",
+      "answer_value": null,
+      "category": "factual",
+      "citations": [
+        {
+          "source": "demo_report.md",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "question": "报告期内是否发生重大资产重组？",
+      "answer": "未发生重大资产重组",
+      "answer_value": null,
+      "category": "factual",
+      "citations": [
+        {
+          "source": "demo_report.md",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "question": "2025年末总资产比2024年末增长了多少？",
+      "answer": "25.00%",
+      "answer_value": 0.25,
+      "unit": "%",
+      "category": "comparison",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "demo_report.md",
+          "table_name": "表2",
+          "row": 1,
+          "col": "2025年末"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "question": "2025年末货币资金是多少？",
+      "answer": "420000000",
+      "answer_value": 420000000,
+      "unit": "元",
+      "category": "factual",
+      "tolerance": 0.001,
+      "citations": [
+        {
+          "source": "demo_report.md",
+          "table_name": "表2",
+          "row": 3,
+          "col": "2025年末"
+        }
+      ]
+    }
+  ]
+}
