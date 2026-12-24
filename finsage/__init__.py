@@ -3,9 +3,14 @@
 核心能力：
 - 表格数值精准：结构化抽取 + 中文数值解析 + 查表/同比/占比/差额精确计算
 - 引用溯源：每个答案数字可回溯到「文件 / 页码 / 表名 / 行列」
-- 真实年报评测：45 + 24 题真实年报评测集（含留出集）+ 严格判定 + 检索消融
-- Agentic RAG：LLM function calling 多轮规划 + 并行工具（lookup_table / compute_metric / search_documents / abstain）+ LangGraph 状态机 + grounding 校验
+- 五年真实语料：75 家 A 股上市公司 2021–2025 年年度报告摘要（371 份公开 PDF，17,719 个切片），来源按年份消歧，跨年趋势 / CAGR
+- 评测自洽：4,336 题自动生成集（交叉校验 87%）+ 独立抽取留出集 99 题 + 扰动/对抗集 53 题 + Agent 重复方差；抽取式全量 99.9%+
+- Agentic RAG：LLM function calling 多轮规划 + 并行工具（lookup_table / compute_metric / compare_metric / search_documents / abstain）+ LangGraph 状态机 + grounding 校验 + 工具结果缓存与多轮上下文压缩
+- 多文档 / 跨公司对比：来源过滤 + 统一口径（元/千元/万元）数值比较 + 抽取式跨公司对比直答；PDF 表格解析支持同表多段表头、跨页续表继承表头、无边框文本行表格兜底与按版面位置就近识别金额单位
+- 拒答守卫：未知公司、年份越界（如问 2018 或 2026 年）、指标未披露时拒答，不拿相邻年份或相近指标的数字顶替
+- 功能深化：多年份趋势与复合增长率（trend / CAGR）、多轮会话记忆（指代/省略追问补全）、真实流式输出（SSE token 流）、扫描件 OCR 可插拔兜底
+- 前端与运维：原生 HTML/JS 对话页 + 评测看板 + 运维指标看板；JSON 结构化日志、/metrics 指标、可选 API Key 鉴权、SQLite 会话持久化、Docker 与 GitHub Actions CI
 - 轻量自包含：核心模块仅依赖标准库 + pdfplumber，LLM 为可选增强
 """
 
-__version__ = "0.5.0"
+__version__ = "1.0.0"

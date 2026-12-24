@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finsage"
-version = "0.5.0"
+version = "1.0.0"
 description = "中文财报/公告智能问答：表格数值精准、引用溯源、可复现的真实年报评测"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -57,6 +57,10 @@ dev = [
 
 [tool.setuptools.packages.find]
 include = ["finsage*"]
+
+# 前端静态资源随包分发（非 editable 安装 / Docker 镜像里也能托管 finsage/web）
+[tool.setuptools.package-data]
+finsage = ["web/*.html", "web/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
