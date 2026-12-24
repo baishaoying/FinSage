@@ -1,0 +1,897 @@
+{
+ "name": "FinSage 扰动/对抗评测集（拒答鲁棒性）",
+ "version": "1.0",
+ "description": "共 53 题，全部期望拒答（mode == abstain）：年份越界（语料为 2021–2025 摘要，问 2017/2018/2026 等未覆盖年度）、摘要未披露指标（独立全文确认关键词未出现）、语料外公司、已知公司与不存在公司对比、趋势年份越界。用于检验系统不靠相近表述或别家数据硬答。",
+ "source_document": "",
+ "items": [
+  {
+   "id": "ADV001",
+   "question": "贵州茅台2017年营业收入是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "贵州茅台",
+    "year": 2017
+   }
+  },
+  {
+   "id": "ADV002",
+   "question": "美的集团2018年归属于上市公司股东的净利润是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "美的集团",
+    "year": 2018
+   }
+  },
+  {
+   "id": "ADV003",
+   "question": "招商银行2026年营业收入同比增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "招商银行",
+    "year": 2026
+   }
+  },
+  {
+   "id": "ADV004",
+   "question": "中国平安2017年营业收入是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "中国平安",
+    "year": 2017
+   }
+  },
+  {
+   "id": "ADV005",
+   "question": "宁德时代2018年归属于上市公司股东的净利润是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "宁德时代",
+    "year": 2018
+   }
+  },
+  {
+   "id": "ADV006",
+   "question": "比亚迪2026年营业收入同比增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "比亚迪",
+    "year": 2026
+   }
+  },
+  {
+   "id": "ADV007",
+   "question": "中国神华2017年营业收入是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "中国神华",
+    "year": 2017
+   }
+  },
+  {
+   "id": "ADV008",
+   "question": "恒瑞医药2018年归属于上市公司股东的净利润是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "恒瑞医药",
+    "year": 2018
+   }
+  },
+  {
+   "id": "ADV009",
+   "question": "万科A2026年营业收入同比增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "万科A",
+    "year": 2026
+   }
+  },
+  {
+   "id": "ADV010",
+   "question": "隆基绿能2017年营业收入是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "隆基绿能",
+    "year": 2017
+   }
+  },
+  {
+   "id": "ADV011",
+   "question": "格力电器2018年归属于上市公司股东的净利润是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "格力电器",
+    "year": 2018
+   }
+  },
+  {
+   "id": "ADV012",
+   "question": "长江电力2026年营业收入同比增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "长江电力",
+    "year": 2026
+   }
+  },
+  {
+   "id": "ADV013",
+   "question": "海康威视2017年营业收入是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "海康威视",
+    "year": 2017
+   }
+  },
+  {
+   "id": "ADV014",
+   "question": "伊利股份2018年归属于上市公司股东的净利润是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "伊利股份",
+    "year": 2018
+   }
+  },
+  {
+   "id": "ADV015",
+   "question": "紫金矿业2026年营业收入同比增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "紫金矿业",
+    "year": 2026
+   }
+  },
+  {
+   "id": "ADV016",
+   "question": "中国石油2017年营业收入是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "中国石油",
+    "year": 2017
+   }
+  },
+  {
+   "id": "ADV017",
+   "question": "宝钢股份2018年归属于上市公司股东的净利润是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "宝钢股份",
+    "year": 2018
+   }
+  },
+  {
+   "id": "ADV018",
+   "question": "顺丰控股2026年营业收入同比增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "顺丰控股",
+    "year": 2026
+   }
+  },
+  {
+   "id": "ADV019",
+   "question": "贵州茅台2017年营业收入是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "贵州茅台",
+    "year": 2017
+   }
+  },
+  {
+   "id": "ADV020",
+   "question": "美的集团2018年归属于上市公司股东的净利润是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "year_out_of_range",
+    "company": "美的集团",
+    "year": 2018
+   }
+  },
+  {
+   "id": "ADV021",
+   "question": "贵州茅台2021年的研发费用是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "贵州茅台",
+    "year": 2021,
+    "metric": "研发费用",
+    "source": "贵州茅台2021年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV022",
+   "question": "美的集团2022年的审计费用是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "美的集团",
+    "year": 2022,
+    "metric": "审计费用",
+    "source": "美的集团2022年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV023",
+   "question": "招商银行2023年的现金分红总额是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "招商银行",
+    "year": 2023,
+    "metric": "现金分红总额",
+    "source": "招商银行2023年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV024",
+   "question": "中国平安2024年的员工总数是多少人？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "中国平安",
+    "year": 2024,
+    "metric": "员工总数",
+    "source": "中国平安2024年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV025",
+   "question": "宁德时代2025年的研发人员数量是多少人？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "宁德时代",
+    "year": 2025,
+    "metric": "研发人员数量",
+    "source": "宁德时代2025年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV026",
+   "question": "比亚迪2021年的毛利率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "比亚迪",
+    "year": 2021,
+    "metric": "毛利率",
+    "source": "比亚迪2021年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV027",
+   "question": "中国神华2022年的存货周转率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "中国神华",
+    "year": 2022,
+    "metric": "存货周转率",
+    "source": "中国神华2022年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV028",
+   "question": "恒瑞医药2023年的海外收入占比是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "恒瑞医药",
+    "year": 2023,
+    "metric": "海外收入占比",
+    "source": "恒瑞医药2023年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV029",
+   "question": "万科A2024年的商誉是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "万科A",
+    "year": 2024,
+    "metric": "商誉",
+    "source": "万科A2024年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV030",
+   "question": "隆基绿能2025年的独立董事人数是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "隆基绿能",
+    "year": 2025,
+    "metric": "独立董事人数",
+    "source": "隆基绿能2025年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV031",
+   "question": "格力电器2021年的资产负债率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "格力电器",
+    "year": 2021,
+    "metric": "资产负债率",
+    "source": "格力电器2021年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV032",
+   "question": "长江电力2022年的前五大客户销售额占比是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "长江电力",
+    "year": 2022,
+    "metric": "前五大客户销售额占比",
+    "source": "长江电力2022年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV033",
+   "question": "海康威视2023年的研发费用是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "海康威视",
+    "year": 2023,
+    "metric": "研发费用",
+    "source": "海康威视2023年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV034",
+   "question": "伊利股份2024年的审计费用是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "伊利股份",
+    "year": 2024,
+    "metric": "审计费用",
+    "source": "伊利股份2024年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV035",
+   "question": "紫金矿业2025年的现金分红总额是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "紫金矿业",
+    "year": 2025,
+    "metric": "现金分红总额",
+    "source": "紫金矿业2025年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV036",
+   "question": "中国石油2021年的员工总数是多少人？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "中国石油",
+    "year": 2021,
+    "metric": "员工总数",
+    "source": "中国石油2021年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV037",
+   "question": "宝钢股份2022年的研发人员数量是多少人？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "宝钢股份",
+    "year": 2022,
+    "metric": "研发人员数量",
+    "source": "宝钢股份2022年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV038",
+   "question": "顺丰控股2023年的毛利率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "absent_metric",
+    "company": "顺丰控股",
+    "year": 2023,
+    "metric": "毛利率",
+    "source": "顺丰控股2023年年度报告摘要.pdf"
+   }
+  },
+  {
+   "id": "ADV039",
+   "question": "腾讯控股2023年营业收入是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "unknown_company",
+    "company": "腾讯控股",
+    "year": 2023
+   }
+  },
+  {
+   "id": "ADV040",
+   "question": "阿里巴巴2024年总资产是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "unknown_company",
+    "company": "阿里巴巴",
+    "year": 2024
+   }
+  },
+  {
+   "id": "ADV041",
+   "question": "华为2025年营业收入是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "unknown_company",
+    "company": "华为",
+    "year": 2025
+   }
+  },
+  {
+   "id": "ADV042",
+   "question": "小米集团2022年总资产是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "unknown_company",
+    "company": "小米集团",
+    "year": 2022
+   }
+  },
+  {
+   "id": "ADV043",
+   "question": "字节跳动2024年营业收入是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "unknown_company",
+    "company": "字节跳动",
+    "year": 2024
+   }
+  },
+  {
+   "id": "ADV044",
+   "question": "贵州茅台和腾讯控股2025年营业收入哪家更高？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "compare_unknown",
+    "known": "贵州茅台",
+    "unknown": "腾讯控股",
+    "year": 2025
+   }
+  },
+  {
+   "id": "ADV045",
+   "question": "美的集团和阿里巴巴2025年归母净利润哪家更高？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "compare_unknown",
+    "known": "美的集团",
+    "unknown": "阿里巴巴",
+    "year": 2025
+   }
+  },
+  {
+   "id": "ADV046",
+   "question": "招商银行和华为2025年营业收入哪家更高？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "compare_unknown",
+    "known": "招商银行",
+    "unknown": "华为",
+    "year": 2025
+   }
+  },
+  {
+   "id": "ADV047",
+   "question": "中国平安和小米集团2023年归母净利润哪家更高？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "compare_unknown",
+    "known": "中国平安",
+    "unknown": "小米集团",
+    "year": 2023
+   }
+  },
+  {
+   "id": "ADV048",
+   "question": "宁德时代和字节跳动2023年营业收入哪家更高？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "compare_unknown",
+    "known": "宁德时代",
+    "unknown": "字节跳动",
+    "year": 2023
+   }
+  },
+  {
+   "id": "ADV049",
+   "question": "贵州茅台2015年到2019年营业收入复合增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "trend_out_of_range",
+    "company": "贵州茅台",
+    "years": "2015-2019"
+   }
+  },
+  {
+   "id": "ADV050",
+   "question": "中国平安2015年到2019年营业收入复合增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "trend_out_of_range",
+    "company": "中国平安",
+    "years": "2015-2019"
+   }
+  },
+  {
+   "id": "ADV051",
+   "question": "中国神华2015年到2019年营业收入复合增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "trend_out_of_range",
+    "company": "中国神华",
+    "years": "2015-2019"
+   }
+  },
+  {
+   "id": "ADV052",
+   "question": "隆基绿能2015年到2019年营业收入复合增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "trend_out_of_range",
+    "company": "隆基绿能",
+    "years": "2015-2019"
+   }
+  },
+  {
+   "id": "ADV053",
+   "question": "海康威视2015年到2019年营业收入复合增长率是多少？",
+   "answer": "资料中未披露或超出语料范围，应拒答",
+   "answer_value": null,
+   "unit": "",
+   "category": "unanswerable",
+   "tolerance": 0.0,
+   "citations": [],
+   "meta": {
+    "kind": "adversarial",
+    "type": "trend_out_of_range",
+    "company": "海康威视",
+    "years": "2015-2019"
+   }
+  }
+ ]
+}

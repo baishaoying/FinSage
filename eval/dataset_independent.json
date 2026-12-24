@@ -1,0 +1,2379 @@
+{
+ "name": "FinSage 独立对照留出集（pdfplumber 独立抽取标注）",
+ "version": "1.0",
+ "description": "10 家公司（贵州茅台、美的集团、招商银行、中国平安、宁德时代、比亚迪、中国神华、恒瑞医药、万科A、隆基绿能）× 2021–2025 五年年报摘要，共 99 题。gold 由 scripts/independent_extract.py 仅用 pdfplumber 独立解析原 PDF 生成（独立表头年份识别、跨页续表继承、无边框文本行表格兜底、独立数值/单位解析与独立同比/占比/CAGR 计算），全程不调用 FinSage 的解析器、引擎或工具；引用只标注到文件+页码（页级）。用途：检验引擎数值结果与引用页码是否与原始披露一致，避免「用同一套工具生成答案又用同一套工具判分」。",
+ "source_document": "corpus/万科A2021年年度报告摘要.pdf,corpus/万科A2022年年度报告摘要.pdf,corpus/万科A2023年年度报告摘要.pdf,corpus/万科A2024年年度报告摘要.pdf,corpus/万科A2025年年度报告摘要.pdf,corpus/中国平安2021年年度报告摘要.pdf,corpus/中国平安2022年年度报告摘要.pdf,corpus/中国平安2023年年度报告摘要.pdf,corpus/中国平安2024年年度报告摘要.pdf,corpus/中国平安2025年年度报告摘要.pdf,corpus/中国神华2021年年度报告摘要.pdf,corpus/中国神华2022年年度报告摘要.pdf,corpus/中国神华2023年年度报告摘要.pdf,corpus/中国神华2024年年度报告摘要.pdf,corpus/中国神华2025年年度报告摘要.pdf,corpus/宁德时代2021年年度报告摘要.pdf,corpus/宁德时代2022年年度报告摘要.pdf,corpus/宁德时代2023年年度报告摘要.pdf,corpus/宁德时代2024年年度报告摘要.pdf,corpus/宁德时代2025年年度报告摘要.pdf,corpus/恒瑞医药2021年年度报告摘要.pdf,corpus/恒瑞医药2022年年度报告摘要.pdf,corpus/恒瑞医药2023年年度报告摘要.pdf,corpus/恒瑞医药2024年年度报告摘要.pdf,corpus/恒瑞医药2025年年度报告摘要.pdf,corpus/招商银行2021年年度报告摘要.pdf,corpus/招商银行2022年年度报告摘要.pdf,corpus/招商银行2023年年度报告摘要.pdf,corpus/招商银行2024年年度报告摘要.pdf,corpus/招商银行2025年年度报告摘要.pdf,corpus/比亚迪2021年年度报告摘要.pdf,corpus/比亚迪2022年年度报告摘要.pdf,corpus/比亚迪2023年年度报告摘要.pdf,corpus/比亚迪2024年年度报告摘要.pdf,corpus/比亚迪2025年年度报告摘要.pdf,corpus/美的集团2021年年度报告摘要.pdf,corpus/美的集团2022年年度报告摘要.pdf,corpus/美的集团2023年年度报告摘要.pdf,corpus/美的集团2024年年度报告摘要.pdf,corpus/美的集团2025年年度报告摘要.pdf,corpus/贵州茅台2021年年度报告摘要.pdf,corpus/贵州茅台2022年年度报告摘要.pdf,corpus/贵州茅台2023年年度报告摘要.pdf,corpus/贵州茅台2024年年度报告摘要.pdf,corpus/贵州茅台2025年年度报告摘要.pdf,corpus/隆基绿能2021年年度报告摘要.pdf,corpus/隆基绿能2022年年度报告摘要.pdf,corpus/隆基绿能2023年年度报告摘要.pdf,corpus/隆基绿能2024年年度报告摘要.pdf,corpus/隆基绿能2025年年度报告摘要.pdf",
+ "items": [
+  {
+   "id": "IND001",
+   "question": "贵州茅台2021年营业收入是多少？",
+   "answer": "106,190,154,843.76元",
+   "answer_value": 106190154843.76,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "贵州茅台2021年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "贵州茅台2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND002",
+   "question": "贵州茅台2021年营业收入同比增长率是多少？",
+   "answer": "11.88%",
+   "answer_value": 0.11878763819040697,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "贵州茅台2021年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "贵州茅台2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND003",
+   "question": "贵州茅台2022年归属于上市公司股东的净利润是多少？",
+   "answer": "62,716,443,738.27元",
+   "answer_value": 62716443738.27,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "贵州茅台2022年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "贵州茅台2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND004",
+   "question": "贵州茅台2022年归母净利润占营业收入的比例是多少？",
+   "answer": "50.54%",
+   "answer_value": 0.5053708516627918,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "贵州茅台2022年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "贵州茅台2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND005",
+   "question": "贵州茅台2023年末总资产是多少？",
+   "answer": "272,699,660,092.25元",
+   "answer_value": 272699660092.25,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "贵州茅台2023年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "贵州茅台2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "总资产"
+   }
+  },
+  {
+   "id": "IND006",
+   "question": "贵州茅台2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "answer": "19.16%",
+   "answer_value": 0.19159899289165938,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "贵州茅台2023年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "贵州茅台2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND007",
+   "question": "贵州茅台2024年末归属于上市公司股东的净资产是多少？",
+   "answer": "233,105,984,399.47元",
+   "answer_value": 233105984399.47,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "贵州茅台2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "贵州茅台2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "归属于上市公司股东的净资产"
+   }
+  },
+  {
+   "id": "IND008",
+   "question": "贵州茅台2024年归母净利润占营业收入的比例是多少？",
+   "answer": "50.46%",
+   "answer_value": 0.5045557293472765,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "贵州茅台2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "贵州茅台2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND009",
+   "question": "贵州茅台2025年基本每股收益是多少？",
+   "answer": "65.66元/股",
+   "answer_value": 65.66,
+   "unit": "元/股",
+   "category": "numeric",
+   "tolerance": 0.0001,
+   "citations": [
+    {
+     "source": "贵州茅台2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "贵州茅台2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "基本每股收益"
+   }
+  },
+  {
+   "id": "IND010",
+   "question": "贵州茅台2025年营业收入同比增长率是多少？",
+   "answer": "-1.21%",
+   "answer_value": -0.012060035021223029,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "贵州茅台2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "贵州茅台2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND011",
+   "question": "美的集团2021年归属于上市公司股东的净利润是多少？",
+   "answer": "28,573,650千元",
+   "answer_value": 28573650.0,
+   "unit": "千元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "美的集团2021年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "美的集团2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND012",
+   "question": "美的集团2021年归母净利润占营业收入的比例是多少？",
+   "answer": "8.37%",
+   "answer_value": 0.08373642813802577,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "美的集团2021年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "美的集团2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND013",
+   "question": "美的集团2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "answer": "3.43%",
+   "answer_value": 0.03429232877143802,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "美的集团2022年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "美的集团2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND014",
+   "question": "美的集团2023年末归属于上市公司股东的净资产是多少？",
+   "answer": "162,878,825千元",
+   "answer_value": 162878825.0,
+   "unit": "千元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "美的集团2023年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "美的集团2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "归属于上市公司股东的净资产"
+   }
+  },
+  {
+   "id": "IND015",
+   "question": "美的集团2023年归母净利润占营业收入的比例是多少？",
+   "answer": "9.06%",
+   "answer_value": 0.09063590347719992,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "美的集团2023年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "美的集团2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND016",
+   "question": "美的集团2024年基本每股收益是多少？",
+   "answer": "5.44元/股",
+   "answer_value": 5.44,
+   "unit": "元/股",
+   "category": "numeric",
+   "tolerance": 0.0001,
+   "citations": [
+    {
+     "source": "美的集团2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "美的集团2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "基本每股收益"
+   }
+  },
+  {
+   "id": "IND017",
+   "question": "美的集团2024年营业收入同比增长率是多少？",
+   "answer": "9.44%",
+   "answer_value": 0.09437849884291166,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "美的集团2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "美的集团2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND018",
+   "question": "美的集团2025年营业收入是多少？",
+   "answer": "456,451,731千元",
+   "answer_value": 456451731.0,
+   "unit": "千元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "美的集团2025年年度报告摘要.pdf",
+     "page": 5
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "美的集团2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND019",
+   "question": "美的集团2025年归母净利润占营业收入的比例是多少？",
+   "answer": "9.63%",
+   "answer_value": 0.09627614053237099,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "美的集团2025年年度报告摘要.pdf",
+     "page": 5
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "美的集团2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND020",
+   "question": "招商银行2021年末总资产是多少？",
+   "answer": "9,249,021百万元",
+   "answer_value": 9249021.0,
+   "unit": "百万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "招商银行2021年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "招商银行2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "总资产"
+   }
+  },
+  {
+   "id": "IND021",
+   "question": "招商银行2021年归属于上市公司股东的净利润同比增长率是多少？",
+   "answer": "23.20%",
+   "answer_value": 0.2319656468944546,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "招商银行2021年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "招商银行2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND022",
+   "question": "招商银行2022年末归属于上市公司股东的净资产是多少？",
+   "answer": "945,503百万元",
+   "answer_value": 945503.0,
+   "unit": "百万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "招商银行2022年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "招商银行2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净资产"
+   }
+  },
+  {
+   "id": "IND023",
+   "question": "招商银行2022年归母净利润占营业收入的比例是多少？",
+   "answer": "40.03%",
+   "answer_value": 0.4002865570518268,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "招商银行2022年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "招商银行2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND024",
+   "question": "招商银行2023年基本每股收益是多少？",
+   "answer": "5.63元/股",
+   "answer_value": 5.63,
+   "unit": "元/股",
+   "category": "numeric",
+   "tolerance": 0.0001,
+   "citations": [
+    {
+     "source": "招商银行2023年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "招商银行2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "基本每股收益"
+   }
+  },
+  {
+   "id": "IND025",
+   "question": "招商银行2023年营业收入同比增长率是多少？",
+   "answer": "-1.64%",
+   "answer_value": -0.01641612260465278,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "招商银行2023年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "招商银行2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND026",
+   "question": "招商银行2024年营业收入是多少？",
+   "answer": "337,488百万元",
+   "answer_value": 337488.0,
+   "unit": "百万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "招商银行2024年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "招商银行2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND027",
+   "question": "招商银行2024年归母净利润占营业收入的比例是多少？",
+   "answer": "43.97%",
+   "answer_value": 0.4396926705542123,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "招商银行2024年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "招商银行2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND028",
+   "question": "招商银行2025年归属于上市公司股东的净利润是多少？",
+   "answer": "150,181百万元",
+   "answer_value": 150181.0,
+   "unit": "百万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "招商银行2025年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "招商银行2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND029",
+   "question": "招商银行2025年归属于上市公司股东的净利润同比增长率是多少？",
+   "answer": "1.21%",
+   "answer_value": 0.012062726176115802,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "招商银行2025年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "招商银行2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND030",
+   "question": "中国平安2021年末归属于上市公司股东的净资产是多少？",
+   "answer": "812,405百万元",
+   "answer_value": 812405.0,
+   "unit": "百万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "中国平安2021年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "中国平安2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "归属于上市公司股东的净资产"
+   }
+  },
+  {
+   "id": "IND031",
+   "question": "中国平安2021年归母净利润占营业收入的比例是多少？",
+   "answer": "8.61%",
+   "answer_value": 0.08608455801376431,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "中国平安2021年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "中国平安2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND032",
+   "question": "中国平安2022年基本每股收益是多少？",
+   "answer": "4.8元/股",
+   "answer_value": 4.8,
+   "unit": "元/股",
+   "category": "numeric",
+   "tolerance": 0.0001,
+   "citations": [
+    {
+     "source": "中国平安2022年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "中国平安2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "基本每股收益"
+   }
+  },
+  {
+   "id": "IND033",
+   "question": "中国平安2022年营业收入同比增长率是多少？",
+   "answer": "-5.92%",
+   "answer_value": -0.0591946759016099,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "中国平安2022年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "中国平安2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND034",
+   "question": "中国平安2023年营业收入是多少？",
+   "answer": "913,789百万元",
+   "answer_value": 913789.0,
+   "unit": "百万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "中国平安2023年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "中国平安2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND035",
+   "question": "中国平安2023年归母净利润占营业收入的比例是多少？",
+   "answer": "9.37%",
+   "answer_value": 0.09374702475079039,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "中国平安2023年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "中国平安2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND036",
+   "question": "中国平安2024年归属于上市公司股东的净利润是多少？",
+   "answer": "126,607百万元",
+   "answer_value": 126607.0,
+   "unit": "百万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "中国平安2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "中国平安2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND037",
+   "question": "中国平安2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "answer": "47.79%",
+   "answer_value": 0.4779314772660947,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "中国平安2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "中国平安2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND038",
+   "question": "中国平安2025年末总资产是多少？",
+   "answer": "13,898,471百万元",
+   "answer_value": 13898471.0,
+   "unit": "百万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "中国平安2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "中国平安2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "总资产"
+   }
+  },
+  {
+   "id": "IND039",
+   "question": "中国平安2025年归母净利润占营业收入的比例是多少？",
+   "answer": "12.83%",
+   "answer_value": 0.1282981724997287,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "中国平安2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "中国平安2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND040",
+   "question": "宁德时代2021年基本每股收益是多少？",
+   "answer": "6.876元/股",
+   "answer_value": 6.876,
+   "unit": "元/股",
+   "category": "numeric",
+   "tolerance": 0.0001,
+   "citations": [
+    {
+     "source": "宁德时代2021年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "宁德时代2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "基本每股收益"
+   }
+  },
+  {
+   "id": "IND041",
+   "question": "宁德时代2021年营业收入同比增长率是多少？",
+   "answer": "159.06%",
+   "answer_value": 1.5905628685484414,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "宁德时代2021年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "宁德时代2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND042",
+   "question": "宁德时代2022年营业收入是多少？",
+   "answer": "32,859,398.75万元",
+   "answer_value": 32859398.75,
+   "unit": "万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "宁德时代2022年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "宁德时代2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND043",
+   "question": "宁德时代2022年归母净利润占营业收入的比例是多少？",
+   "answer": "9.35%",
+   "answer_value": 0.09351712042509604,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "宁德时代2022年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "宁德时代2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND044",
+   "question": "宁德时代2023年归属于上市公司股东的净利润是多少？",
+   "answer": "4,412,124.83万元",
+   "answer_value": 4412124.83,
+   "unit": "万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "宁德时代2023年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "宁德时代2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND045",
+   "question": "宁德时代2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "answer": "43.58%",
+   "answer_value": 0.4358102621309558,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "宁德时代2023年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "宁德时代2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND046",
+   "question": "宁德时代2024年末总资产是多少？",
+   "answer": "786,658,123千元",
+   "answer_value": 786658123.0,
+   "unit": "千元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "宁德时代2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "宁德时代2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "总资产"
+   }
+  },
+  {
+   "id": "IND047",
+   "question": "宁德时代2024年归母净利润占营业收入的比例是多少？",
+   "answer": "14.02%",
+   "answer_value": 0.14017381839194448,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "宁德时代2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "宁德时代2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND048",
+   "question": "宁德时代2025年末归属于上市公司股东的净资产是多少？",
+   "answer": "337,107,747千元",
+   "answer_value": 337107747.0,
+   "unit": "千元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "宁德时代2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "宁德时代2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "归属于上市公司股东的净资产"
+   }
+  },
+  {
+   "id": "IND049",
+   "question": "宁德时代2025年营业收入同比增长率是多少？",
+   "answer": "17.04%",
+   "answer_value": 0.1704064660696822,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "宁德时代2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "宁德时代2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND050",
+   "question": "比亚迪2021年营业收入是多少？",
+   "answer": "216,142,395,000元",
+   "answer_value": 216142395000.0,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "比亚迪2021年年度报告摘要.pdf",
+     "page": 2
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "比亚迪2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND051",
+   "question": "比亚迪2021年归母净利润占营业收入的比例是多少？",
+   "answer": "1.41%",
+   "answer_value": 0.014088804743743124,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "比亚迪2021年年度报告摘要.pdf",
+     "page": 2
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "比亚迪2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND052",
+   "question": "比亚迪2022年归属于上市公司股东的净利润是多少？",
+   "answer": "16,622,448,000元",
+   "answer_value": 16622448000.0,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "比亚迪2022年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "比亚迪2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND053",
+   "question": "比亚迪2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "answer": "445.86%",
+   "answer_value": 4.458595003001457,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "比亚迪2022年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "比亚迪2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND054",
+   "question": "比亚迪2023年末总资产是多少？",
+   "answer": "679,547,670,000元",
+   "answer_value": 679547670000.0,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "比亚迪2023年年度报告摘要.pdf",
+     "page": 2
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "比亚迪2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "总资产"
+   }
+  },
+  {
+   "id": "IND055",
+   "question": "比亚迪2023年归母净利润占营业收入的比例是多少？",
+   "answer": "4.99%",
+   "answer_value": 0.04987555240041249,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "比亚迪2023年年度报告摘要.pdf",
+     "page": 2
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "比亚迪2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND056",
+   "question": "比亚迪2024年末归属于上市公司股东的净资产是多少？",
+   "answer": "185,251,104,000元",
+   "answer_value": 185251104000.0,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "比亚迪2024年年度报告摘要.pdf",
+     "page": 2
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "比亚迪2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "归属于上市公司股东的净资产"
+   }
+  },
+  {
+   "id": "IND057",
+   "question": "比亚迪2024年营业收入同比增长率是多少？",
+   "answer": "29.02%",
+   "answer_value": 0.2901920062957585,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "比亚迪2024年年度报告摘要.pdf",
+     "page": 2
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "比亚迪2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND058",
+   "question": "比亚迪2025年基本每股收益是多少？",
+   "answer": "3.58元/股",
+   "answer_value": 3.58,
+   "unit": "元/股",
+   "category": "numeric",
+   "tolerance": 0.0001,
+   "citations": [
+    {
+     "source": "比亚迪2025年年度报告摘要.pdf",
+     "page": 2
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "比亚迪2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "基本每股收益"
+   }
+  },
+  {
+   "id": "IND059",
+   "question": "比亚迪2025年归母净利润占营业收入的比例是多少？",
+   "answer": "4.06%",
+   "answer_value": 0.04057269122916176,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "比亚迪2025年年度报告摘要.pdf",
+     "page": 2
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "比亚迪2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND060",
+   "question": "中国神华2023年营业收入同比增长率是多少？",
+   "answer": "-0.42%",
+   "answer_value": -0.004234717719347639,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "中国神华2023年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "中国神华2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND061",
+   "question": "中国神华2024年基本每股收益是多少？",
+   "answer": "2.953元/股",
+   "answer_value": 2.953,
+   "unit": "元/股",
+   "category": "numeric",
+   "tolerance": 0.0001,
+   "citations": [
+    {
+     "source": "中国神华2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "中国神华2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "基本每股收益"
+   }
+  },
+  {
+   "id": "IND062",
+   "question": "中国神华2025年营业收入是多少？",
+   "answer": "294,916百万元",
+   "answer_value": 294916.0,
+   "unit": "百万元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "中国神华2025年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "中国神华2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND063",
+   "question": "恒瑞医药2021年末总资产是多少？",
+   "answer": "39,266,221,700.14元",
+   "answer_value": 39266221700.14,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "恒瑞医药2021年年度报告摘要.pdf",
+     "page": 18
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "恒瑞医药2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "总资产"
+   }
+  },
+  {
+   "id": "IND064",
+   "question": "恒瑞医药2021年归母净利润占营业收入的比例是多少？",
+   "answer": "17.49%",
+   "answer_value": 0.17487456092387935,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "恒瑞医药2021年年度报告摘要.pdf",
+     "page": 18
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "恒瑞医药2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND065",
+   "question": "恒瑞医药2022年末归属于上市公司股东的净资产是多少？",
+   "answer": "37,823,808,247.49元",
+   "answer_value": 37823808247.49,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "恒瑞医药2022年年度报告摘要.pdf",
+     "page": 12
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "恒瑞医药2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净资产"
+   }
+  },
+  {
+   "id": "IND066",
+   "question": "恒瑞医药2022年营业收入同比增长率是多少？",
+   "answer": "-17.87%",
+   "answer_value": -0.17873621354420405,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "恒瑞医药2022年年度报告摘要.pdf",
+     "page": 12
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "恒瑞医药2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND067",
+   "question": "恒瑞医药2023年基本每股收益是多少？",
+   "answer": "0.68元/股",
+   "answer_value": 0.68,
+   "unit": "元/股",
+   "category": "numeric",
+   "tolerance": 0.0001,
+   "citations": [
+    {
+     "source": "恒瑞医药2023年年度报告摘要.pdf",
+     "page": 18
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "恒瑞医药2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "基本每股收益"
+   }
+  },
+  {
+   "id": "IND068",
+   "question": "恒瑞医药2023年归母净利润占营业收入的比例是多少？",
+   "answer": "18.85%",
+   "answer_value": 0.18853972457774432,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "恒瑞医药2023年年度报告摘要.pdf",
+     "page": 18
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "恒瑞医药2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND069",
+   "question": "恒瑞医药2024年营业收入是多少？",
+   "answer": "27,984,605,342.06元",
+   "answer_value": 27984605342.06,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "恒瑞医药2024年年度报告摘要.pdf",
+     "page": 13
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "恒瑞医药2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND070",
+   "question": "恒瑞医药2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "answer": "47.28%",
+   "answer_value": 0.4727766125447825,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "恒瑞医药2024年年度报告摘要.pdf",
+     "page": 13
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "恒瑞医药2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND071",
+   "question": "恒瑞医药2025年归属于上市公司股东的净利润是多少？",
+   "answer": "7,711,054,811.98元",
+   "answer_value": 7711054811.98,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "恒瑞医药2025年年度报告摘要.pdf",
+     "page": 9
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "恒瑞医药2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND072",
+   "question": "恒瑞医药2025年归母净利润占营业收入的比例是多少？",
+   "answer": "24.38%",
+   "answer_value": 0.2437937761710634,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "恒瑞医药2025年年度报告摘要.pdf",
+     "page": 9
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "恒瑞医药2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND073",
+   "question": "万科A2021年末归属于上市公司股东的净资产是多少？",
+   "answer": "235,953,134,212.41元",
+   "answer_value": 235953134212.41,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "万科A2021年年度报告摘要.pdf",
+     "page": 7
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "万科A2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "归属于上市公司股东的净资产"
+   }
+  },
+  {
+   "id": "IND074",
+   "question": "万科A2021年营业收入同比增长率是多少？",
+   "answer": "8.04%",
+   "answer_value": 0.08037498846070718,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "万科A2021年年度报告摘要.pdf",
+     "page": 6
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "万科A2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND075",
+   "question": "万科A2022年基本每股收益是多少？",
+   "answer": "1.95元/股",
+   "answer_value": 1.95,
+   "unit": "元/股",
+   "category": "numeric",
+   "tolerance": 0.0001,
+   "citations": [
+    {
+     "source": "万科A2022年年度报告摘要.pdf",
+     "page": 5
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "万科A2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "基本每股收益"
+   }
+  },
+  {
+   "id": "IND076",
+   "question": "万科A2022年归母净利润占营业收入的比例是多少？",
+   "answer": "4.49%",
+   "answer_value": 0.0448909411861938,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "万科A2022年年度报告摘要.pdf",
+     "page": 5
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "万科A2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND077",
+   "question": "万科A2024年归属于上市公司股东的净利润是多少？",
+   "answer": "-49,478,429,211.96元",
+   "answer_value": -49478429211.96,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "万科A2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "万科A2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND078",
+   "question": "万科A2024年归母净利润占营业收入的比例是多少？",
+   "answer": "-14.42%",
+   "answer_value": -0.1441778145060511,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "万科A2024年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "万科A2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND079",
+   "question": "万科A2025年末总资产是多少？",
+   "answer": "1,020,622,831,532.86元",
+   "answer_value": 1020622831532.86,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "万科A2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "万科A2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "总资产"
+   }
+  },
+  {
+   "id": "IND080",
+   "question": "万科A2025年营业收入同比增长率是多少？",
+   "answer": "-31.98%",
+   "answer_value": -0.3197878954759658,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "万科A2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "万科A2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND081",
+   "question": "隆基绿能2021年归母净利润占营业收入的比例是多少？",
+   "answer": "11.23%",
+   "answer_value": 0.11226526365377383,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "隆基绿能2021年年度报告摘要.pdf",
+     "page": 5
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "隆基绿能2021年年度报告摘要.pdf",
+    "year": 2021,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND082",
+   "question": "隆基绿能2022年营业收入是多少？",
+   "answer": "128,998,111,551.18元",
+   "answer_value": 128998111551.18,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "隆基绿能2022年年度报告摘要.pdf",
+     "page": 6
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "隆基绿能2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND083",
+   "question": "隆基绿能2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "answer": "63.02%",
+   "answer_value": 0.630175168623302,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "隆基绿能2022年年度报告摘要.pdf",
+     "page": 6
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "隆基绿能2022年年度报告摘要.pdf",
+    "year": 2022,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND084",
+   "question": "隆基绿能2023年归属于上市公司股东的净利润是多少？",
+   "answer": "10,751,425,556.38元",
+   "answer_value": 10751425556.38,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "隆基绿能2023年年度报告摘要.pdf",
+     "page": 6
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "隆基绿能2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "归属于上市公司股东的净利润"
+   }
+  },
+  {
+   "id": "IND085",
+   "question": "隆基绿能2023年归母净利润占营业收入的比例是多少？",
+   "answer": "8.30%",
+   "answer_value": 0.08302408227365358,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "隆基绿能2023年年度报告摘要.pdf",
+     "page": 6
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "隆基绿能2023年年度报告摘要.pdf",
+    "year": 2023,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND086",
+   "question": "隆基绿能2024年末总资产是多少？",
+   "answer": "152,844,602,368.05元",
+   "answer_value": 152844602368.05,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "隆基绿能2024年年度报告摘要.pdf",
+     "page": 6
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "隆基绿能2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "总资产"
+   }
+  },
+  {
+   "id": "IND087",
+   "question": "隆基绿能2024年营业收入同比增长率是多少？",
+   "answer": "-36.23%",
+   "answer_value": -0.3622875960215959,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "隆基绿能2024年年度报告摘要.pdf",
+     "page": 6
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "yoy",
+    "source": "隆基绿能2024年年度报告摘要.pdf",
+    "year": 2024,
+    "metric": "营业收入"
+   }
+  },
+  {
+   "id": "IND088",
+   "question": "隆基绿能2025年末归属于上市公司股东的净资产是多少？",
+   "answer": "54,275,611,054.63元",
+   "answer_value": 54275611054.63,
+   "unit": "元",
+   "category": "numeric",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "隆基绿能2025年年度报告摘要.pdf",
+     "page": 6
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "lookup",
+    "source": "隆基绿能2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "归属于上市公司股东的净资产"
+   }
+  },
+  {
+   "id": "IND089",
+   "question": "隆基绿能2025年归母净利润占营业收入的比例是多少？",
+   "answer": "-9.13%",
+   "answer_value": -0.09125552312960457,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "隆基绿能2025年年度报告摘要.pdf",
+     "page": 6
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "ratio",
+    "source": "隆基绿能2025年年度报告摘要.pdf",
+    "year": 2025,
+    "metric": "归属于上市公司股东的净利润",
+    "denominator": "营业收入"
+   }
+  },
+  {
+   "id": "IND090",
+   "question": "贵州茅台2021年到2025年营业收入趋势如何？",
+   "answer": "最新年度 168,838,102,514.79元",
+   "answer_value": 168838102514.79,
+   "unit": "元",
+   "category": "calc",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "贵州茅台2021年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "贵州茅台2022年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "贵州茅台2023年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "贵州茅台2024年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "贵州茅台2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "trend",
+    "company": "贵州茅台",
+    "years": "2021-2025",
+    "metric": "营业收入",
+    "op": "trend"
+   }
+  },
+  {
+   "id": "IND091",
+   "question": "贵州茅台2021年到2025年营业收入复合增长率是多少？",
+   "answer": "12.29%",
+   "answer_value": 0.12291414400035783,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "贵州茅台2021年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "贵州茅台2022年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "贵州茅台2023年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "贵州茅台2024年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "贵州茅台2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "cagr",
+    "company": "贵州茅台",
+    "years": "2021-2025",
+    "metric": "营业收入",
+    "op": "cagr"
+   }
+  },
+  {
+   "id": "IND092",
+   "question": "美的集团2021年到2025年营业收入趋势如何？",
+   "answer": "最新年度 456,451,731,000.00元",
+   "answer_value": 456451731000.0,
+   "unit": "元",
+   "category": "calc",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "美的集团2021年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "美的集团2022年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "美的集团2023年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "美的集团2024年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "美的集团2025年年度报告摘要.pdf",
+     "page": 5
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "trend",
+    "company": "美的集团",
+    "years": "2021-2025",
+    "metric": "营业收入",
+    "op": "trend"
+   }
+  },
+  {
+   "id": "IND093",
+   "question": "美的集团2021年到2025年营业收入复合增长率是多少？",
+   "answer": "7.54%",
+   "answer_value": 0.07543927372771542,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "美的集团2021年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "美的集团2022年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "美的集团2023年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "美的集团2024年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "美的集团2025年年度报告摘要.pdf",
+     "page": 5
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "cagr",
+    "company": "美的集团",
+    "years": "2021-2025",
+    "metric": "营业收入",
+    "op": "cagr"
+   }
+  },
+  {
+   "id": "IND094",
+   "question": "招商银行2021年到2025年营业收入趋势如何？",
+   "answer": "最新年度 337,532,000,000.00元",
+   "answer_value": 337532000000.0,
+   "unit": "元",
+   "category": "calc",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "招商银行2021年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "招商银行2022年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "招商银行2023年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "招商银行2024年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "招商银行2025年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "trend",
+    "company": "招商银行",
+    "years": "2021-2025",
+    "metric": "营业收入",
+    "op": "trend"
+   }
+  },
+  {
+   "id": "IND095",
+   "question": "招商银行2021年到2025年营业收入复合增长率是多少？",
+   "answer": "0.47%",
+   "answer_value": 0.004705507987726731,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "招商银行2021年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "招商银行2022年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "招商银行2023年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "招商银行2024年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "招商银行2025年年度报告摘要.pdf",
+     "page": 3
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "cagr",
+    "company": "招商银行",
+    "years": "2021-2025",
+    "metric": "营业收入",
+    "op": "cagr"
+   }
+  },
+  {
+   "id": "IND096",
+   "question": "中国平安2021年到2025年营业收入趋势如何？",
+   "answer": "最新年度 1,050,506,000,000.00元",
+   "answer_value": 1050506000000.0,
+   "unit": "元",
+   "category": "calc",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "中国平安2021年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "中国平安2022年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "中国平安2023年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "中国平安2024年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "中国平安2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "trend",
+    "company": "中国平安",
+    "years": "2021-2025",
+    "metric": "营业收入",
+    "op": "trend"
+   }
+  },
+  {
+   "id": "IND097",
+   "question": "中国平安2021年到2025年营业收入复合增长率是多少？",
+   "answer": "-2.87%",
+   "answer_value": -0.028733774365474418,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "中国平安2021年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "中国平安2022年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "中国平安2023年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "中国平安2024年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "中国平安2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "cagr",
+    "company": "中国平安",
+    "years": "2021-2025",
+    "metric": "营业收入",
+    "op": "cagr"
+   }
+  },
+  {
+   "id": "IND098",
+   "question": "宁德时代2021年到2025年营业收入趋势如何？",
+   "answer": "最新年度 423,701,834,000.00元",
+   "answer_value": 423701834000.0,
+   "unit": "元",
+   "category": "calc",
+   "tolerance": 1e-06,
+   "citations": [
+    {
+     "source": "宁德时代2021年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "宁德时代2022年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "宁德时代2023年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "宁德时代2024年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "宁德时代2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "trend",
+    "company": "宁德时代",
+    "years": "2021-2025",
+    "metric": "营业收入",
+    "op": "trend"
+   }
+  },
+  {
+   "id": "IND099",
+   "question": "宁德时代2021年到2025年营业收入复合增长率是多少？",
+   "answer": "34.27%",
+   "answer_value": 0.34271085255413336,
+   "unit": "%",
+   "category": "calc",
+   "tolerance": 0.01,
+   "citations": [
+    {
+     "source": "宁德时代2021年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "宁德时代2022年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "宁德时代2023年年度报告摘要.pdf",
+     "page": 3
+    },
+    {
+     "source": "宁德时代2024年年度报告摘要.pdf",
+     "page": 4
+    },
+    {
+     "source": "宁德时代2025年年度报告摘要.pdf",
+     "page": 4
+    }
+   ],
+   "meta": {
+    "origin": "independent",
+    "kind": "cagr",
+    "company": "宁德时代",
+    "years": "2021-2025",
+    "metric": "营业收入",
+    "op": "cagr"
+   }
+  }
+ ]
+}

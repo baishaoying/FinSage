@@ -1,0 +1,1896 @@
+{
+ "dataset": "FinSage 独立对照留出集（pdfplumber 独立抽取标注）",
+ "pipeline": "extractive",
+ "total": 99,
+ "overall_accuracy": 1.0,
+ "answer_accuracy": 1.0,
+ "accuracy_by_category": {
+  "numeric": 1.0,
+  "calc": 1.0
+ },
+ "numeric_accuracy": 1.0,
+ "factual_accuracy": null,
+ "abstention_accuracy": null,
+ "citation_accuracy": 1.0,
+ "citation_cell_accuracy": 1.0,
+ "modes": {
+  "extractive": 99
+ },
+ "latency_ms": {
+  "mean": 324.6,
+  "p50": 318.4,
+  "p95": 400.9,
+  "total": 32132.7
+ },
+ "llm_usage": {},
+ "agent_stats": {},
+ "results": [
+  {
+   "id": "IND001",
+   "category": "numeric",
+   "question": "贵州茅台2021年营业收入是多少？",
+   "gold": "106,190,154,843.76元",
+   "pred": "2021年营业收入为 106,190,154,843.76 元（来源：表1）\n\n依据：《贵州茅台2021年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 106190154843.76,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第3行"
+   ],
+   "latency_ms": 357.7,
+   "agent": null
+  },
+  {
+   "id": "IND002",
+   "category": "calc",
+   "question": "贵州茅台2021年营业收入同比增长率是多少？",
+   "gold": "11.88%",
+   "pred": "同比增长率为 11.88%（(106,190,154,843.76 - 94,915,380,916.72) / |94,915,380,916.72| = 11.88%）\n\n依据：《贵州茅台2021年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.11878763819040697,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2020年列第3行",
+    "贵州茅台2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第3行"
+   ],
+   "latency_ms": 326.7,
+   "agent": null
+  },
+  {
+   "id": "IND003",
+   "category": "numeric",
+   "question": "贵州茅台2022年归属于上市公司股东的净利润是多少？",
+   "gold": "62,716,443,738.27元",
+   "pred": "2022年归属于上市公司股东的净利润为 62,716,443,738.27 元（来源：表1）\n\n依据：《贵州茅台2022年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 62716443738.27,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第4行"
+   ],
+   "latency_ms": 328.6,
+   "agent": null
+  },
+  {
+   "id": "IND004",
+   "category": "calc",
+   "question": "贵州茅台2022年归母净利润占营业收入的比例是多少？",
+   "gold": "50.54%",
+   "pred": "占比为 50.54%（62,716,443,738.27 / 124,099,843,771.99 = 50.54%）\n\n依据：《贵州茅台2022年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.5053708516627918,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第4行",
+    "贵州茅台2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第3行"
+   ],
+   "latency_ms": 308.8,
+   "agent": null
+  },
+  {
+   "id": "IND005",
+   "category": "numeric",
+   "question": "贵州茅台2023年末总资产是多少？",
+   "gold": "272,699,660,092.25元",
+   "pred": "2023年总资产为 272,699,660,092.25 元（来源：表1）\n\n依据：《贵州茅台2023年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 272699660092.25,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第1行"
+   ],
+   "latency_ms": 302.7,
+   "agent": null
+  },
+  {
+   "id": "IND006",
+   "category": "calc",
+   "question": "贵州茅台2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "gold": "19.16%",
+   "pred": "同比增长率为 19.16%（(74,734,071,550.75 - 62,716,443,738.27) / |62,716,443,738.27| = 19.16%）\n\n依据：《贵州茅台2023年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.19161845117737067,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年（调整后）列第3行",
+    "贵州茅台2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第3行"
+   ],
+   "latency_ms": 333.0,
+   "agent": null
+  },
+  {
+   "id": "IND007",
+   "category": "numeric",
+   "question": "贵州茅台2024年末归属于上市公司股东的净资产是多少？",
+   "gold": "233,105,984,399.47元",
+   "pred": "2024年归属于上市公司股东的净资产为 233,105,984,399.47 元（来源：表1）\n\n依据：《贵州茅台2024年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 233105984399.47,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第2行"
+   ],
+   "latency_ms": 318.3,
+   "agent": null
+  },
+  {
+   "id": "IND008",
+   "category": "calc",
+   "question": "贵州茅台2024年归母净利润占营业收入的比例是多少？",
+   "gold": "50.46%",
+   "pred": "占比为 50.46%（86,228,146,421.62 / 170,899,152,276.34 = 50.46%）\n\n依据：《贵州茅台2024年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.5045557293472765,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第4行",
+    "贵州茅台2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第3行"
+   ],
+   "latency_ms": 372.1,
+   "agent": null
+  },
+  {
+   "id": "IND009",
+   "category": "numeric",
+   "question": "贵州茅台2025年基本每股收益是多少？",
+   "gold": "65.66元/股",
+   "pred": "2025年基本每股收益（元／股）为 65.66（来源：表1）\n\n依据：《贵州茅台2025年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 65.66,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2025年列第9行"
+   ],
+   "latency_ms": 314.8,
+   "agent": null
+  },
+  {
+   "id": "IND010",
+   "category": "calc",
+   "question": "贵州茅台2025年营业收入同比增长率是多少？",
+   "gold": "-1.21%",
+   "pred": "同比增长率为 -1.21%（(168,838,102,514.79 - 170,899,152,276.34) / |170,899,152,276.34| = -1.21%）\n\n依据：《贵州茅台2025年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": -0.012060035021223029,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第3行",
+    "贵州茅台2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2025年列第3行"
+   ],
+   "latency_ms": 318.1,
+   "agent": null
+  },
+  {
+   "id": "IND011",
+   "category": "numeric",
+   "question": "美的集团2021年归属于上市公司股东的净利润是多少？",
+   "gold": "28,573,650千元",
+   "pred": "2021年归属于上市公司股东的净利润（千元）为 28,573,650.00（来源：表1）\n\n依据：《美的集团2021年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 28573650.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第2行"
+   ],
+   "latency_ms": 321.9,
+   "agent": null
+  },
+  {
+   "id": "IND012",
+   "category": "calc",
+   "question": "美的集团2021年归母净利润占营业收入的比例是多少？",
+   "gold": "8.37%",
+   "pred": "占比为 8.37%（28,573,650 / 341,233,208 = 8.37%）\n\n依据：《美的集团2021年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.08373642813802577,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第2行",
+    "美的集团2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第1行"
+   ],
+   "latency_ms": 299.6,
+   "agent": null
+  },
+  {
+   "id": "IND013",
+   "category": "calc",
+   "question": "美的集团2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "gold": "3.43%",
+   "pred": "同比增长率为 3.43%（(29,553,507 - 28,573,650) / |28,573,650| = 3.43%）\n\n依据：《美的集团2022年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.03429232877143802,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2021年列第2行",
+    "美的集团2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第2行"
+   ],
+   "latency_ms": 339.4,
+   "agent": null
+  },
+  {
+   "id": "IND014",
+   "category": "numeric",
+   "question": "美的集团2023年末归属于上市公司股东的净资产是多少？",
+   "gold": "162,878,825千元",
+   "pred": "2023年末归属于上市公司股东的净资产为 162,878,825.00 千元（来源：表1）\n\n依据：《美的集团2023年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 162878825.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年末列第2行"
+   ],
+   "latency_ms": 287.6,
+   "agent": null
+  },
+  {
+   "id": "IND015",
+   "category": "calc",
+   "question": "美的集团2023年归母净利润占营业收入的比例是多少？",
+   "gold": "9.06%",
+   "pred": "占比为 9.06%（33,719,935 / 372,037,280 = 9.06%）\n\n依据：《美的集团2023年年度报告摘要.pdf》第4页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 0.09063590347719992,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2023年年度报告摘要.pdf · 第4页 · 表《表2》 · 2023年列第2行",
+    "美的集团2023年年度报告摘要.pdf · 第4页 · 表《表2》 · 2023年列第1行"
+   ],
+   "latency_ms": 361.4,
+   "agent": null
+  },
+  {
+   "id": "IND016",
+   "category": "numeric",
+   "question": "美的集团2024年基本每股收益是多少？",
+   "gold": "5.44元/股",
+   "pred": "2024年基本每股收益（元/股）为 5.44（来源：表1）\n\n依据：《美的集团2024年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 5.44,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第5行"
+   ],
+   "latency_ms": 332.2,
+   "agent": null
+  },
+  {
+   "id": "IND017",
+   "category": "calc",
+   "question": "美的集团2024年营业收入同比增长率是多少？",
+   "gold": "9.44%",
+   "pred": "同比增长率为 9.44%（(407,149,600 - 372,037,280) / |372,037,280| = 9.44%）\n\n依据：《美的集团2024年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.09437849884291166,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第1行",
+    "美的集团2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第1行"
+   ],
+   "latency_ms": 314.4,
+   "agent": null
+  },
+  {
+   "id": "IND018",
+   "category": "numeric",
+   "question": "美的集团2025年营业收入是多少？",
+   "gold": "456,451,731千元",
+   "pred": "2025年营业收入为 456,451,731.00 千元（来源：表1）\n\n依据：《美的集团2025年年度报告摘要.pdf》第5页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 456451731.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2025年年度报告摘要.pdf · 第5页 · 表《表1》 · 2025年列第1行"
+   ],
+   "latency_ms": 322.2,
+   "agent": null
+  },
+  {
+   "id": "IND019",
+   "category": "calc",
+   "question": "美的集团2025年归母净利润占营业收入的比例是多少？",
+   "gold": "9.63%",
+   "pred": "占比为 9.63%（43,945,411 / 456,451,731 = 9.63%）\n\n依据：《美的集团2025年年度报告摘要.pdf》第5页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.09627614053237099,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2025年年度报告摘要.pdf · 第5页 · 表《表1》 · 2025年列第2行",
+    "美的集团2025年年度报告摘要.pdf · 第5页 · 表《表1》 · 2025年列第1行"
+   ],
+   "latency_ms": 309.8,
+   "agent": null
+  },
+  {
+   "id": "IND020",
+   "category": "numeric",
+   "question": "招商银行2021年末总资产是多少？",
+   "gold": "9,249,021百万元",
+   "pred": "2021年末总资产为 9,249,021.00 百万元（来源：表2）\n\n依据：《招商银行2021年年度报告摘要.pdf》第3页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 9249021.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2021年年度报告摘要.pdf · 第3页 · 表《表2》 · 2021年末列第1行"
+   ],
+   "latency_ms": 346.9,
+   "agent": null
+  },
+  {
+   "id": "IND021",
+   "category": "calc",
+   "question": "招商银行2021年归属于上市公司股东的净利润同比增长率是多少？",
+   "gold": "23.20%",
+   "pred": "同比增长率为 23.20%（(119,922 - 97,342) / |97,342| = 23.20%）\n\n依据：《招商银行2021年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.2319656468944546,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2020年列第5行",
+    "招商银行2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第5行"
+   ],
+   "latency_ms": 325.2,
+   "agent": null
+  },
+  {
+   "id": "IND022",
+   "category": "numeric",
+   "question": "招商银行2022年末归属于上市公司股东的净资产是多少？",
+   "gold": "945,503百万元",
+   "pred": "2022年末归属于本行股东权益为 945,503.00 百万元（来源：表1）\n\n依据：《招商银行2022年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 945503.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年末列第12行"
+   ],
+   "latency_ms": 421.4,
+   "agent": null
+  },
+  {
+   "id": "IND023",
+   "category": "calc",
+   "question": "招商银行2022年归母净利润占营业收入的比例是多少？",
+   "gold": "40.03%",
+   "pred": "占比为 40.03%（138,012 / 344,783 = 40.03%）\n\n依据：《招商银行2022年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.4002865570518268,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第5行",
+    "招商银行2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第1行"
+   ],
+   "latency_ms": 293.7,
+   "agent": null
+  },
+  {
+   "id": "IND024",
+   "category": "numeric",
+   "question": "招商银行2023年基本每股收益是多少？",
+   "gold": "5.63元/股",
+   "pred": "2023年归属于本行普通股股东的基本每股收益(1)为 5.63 百万元（来源：表1）\n\n依据：《招商银行2023年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 5.63,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第8行"
+   ],
+   "latency_ms": 347.9,
+   "agent": null
+  },
+  {
+   "id": "IND025",
+   "category": "calc",
+   "question": "招商银行2023年营业收入同比增长率是多少？",
+   "gold": "-1.64%",
+   "pred": "同比增长率为 -1.64%（(339,123 - 344,783) / |344,783| = -1.64%）\n\n依据：《招商银行2023年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": -0.01641612260465278,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第1行",
+    "招商银行2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第1行"
+   ],
+   "latency_ms": 314.2,
+   "agent": null
+  },
+  {
+   "id": "IND026",
+   "category": "numeric",
+   "question": "招商银行2024年营业收入是多少？",
+   "gold": "337,488百万元",
+   "pred": "2024年营业收入为 337,488.00 百万元（来源：表1）\n\n依据：《招商银行2024年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 337488.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2024年年度报告摘要.pdf · 第3页 · 表《表1》 · 2024年列第1行"
+   ],
+   "latency_ms": 351.3,
+   "agent": null
+  },
+  {
+   "id": "IND027",
+   "category": "calc",
+   "question": "招商银行2024年归母净利润占营业收入的比例是多少？",
+   "gold": "43.97%",
+   "pred": "占比为 43.97%（148,391 / 337,488 = 43.97%）\n\n依据：《招商银行2024年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.4396926705542123,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2024年年度报告摘要.pdf · 第3页 · 表《表1》 · 2024年列第5行",
+    "招商银行2024年年度报告摘要.pdf · 第3页 · 表《表1》 · 2024年列第1行"
+   ],
+   "latency_ms": 291.8,
+   "agent": null
+  },
+  {
+   "id": "IND028",
+   "category": "numeric",
+   "question": "招商银行2025年归属于上市公司股东的净利润是多少？",
+   "gold": "150,181百万元",
+   "pred": "2025年归属于本行股东的净利润为 150,181.00 百万元（来源：表1）\n\n依据：《招商银行2025年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 150181.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2025年年度报告摘要.pdf · 第3页 · 表《表1》 · 2025年列第5行"
+   ],
+   "latency_ms": 313.6,
+   "agent": null
+  },
+  {
+   "id": "IND029",
+   "category": "calc",
+   "question": "招商银行2025年归属于上市公司股东的净利润同比增长率是多少？",
+   "gold": "1.21%",
+   "pred": "同比增长率为 1.21%（(150,181 - 148,391) / |148,391| = 1.21%）\n\n依据：《招商银行2025年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.012062726176115802,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2025年年度报告摘要.pdf · 第3页 · 表《表1》 · 2024年列第5行",
+    "招商银行2025年年度报告摘要.pdf · 第3页 · 表《表1》 · 2025年列第5行"
+   ],
+   "latency_ms": 330.2,
+   "agent": null
+  },
+  {
+   "id": "IND030",
+   "category": "numeric",
+   "question": "中国平安2021年末归属于上市公司股东的净资产是多少？",
+   "gold": "812,405百万元",
+   "pred": "2021年12月31日归属于母公司股东权益为 812,405.00 百万元（来源：表1）\n\n依据：《中国平安2021年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 812405.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年12月31日列第4行"
+   ],
+   "latency_ms": 373.5,
+   "agent": null
+  },
+  {
+   "id": "IND031",
+   "category": "calc",
+   "question": "中国平安2021年归母净利润占营业收入的比例是多少？",
+   "gold": "8.61%",
+   "pred": "占比为 8.61%（101,618 / 1,180,444 = 8.61%）\n\n依据：《中国平安2021年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.08608455801376431,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2021年年度报告摘要.pdf · 第4页 · 表《表1》 · 2021年列第2行",
+    "中国平安2021年年度报告摘要.pdf · 第4页 · 表《表1》 · 2021年列第1行"
+   ],
+   "latency_ms": 434.1,
+   "agent": null
+  },
+  {
+   "id": "IND032",
+   "category": "numeric",
+   "question": "中国平安2022年基本每股收益是多少？",
+   "gold": "4.8元/股",
+   "pred": "2022年基本每股收益（人民币元）为 4.80（来源：表1）\n\n依据：《中国平安2022年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 4.8,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第3行"
+   ],
+   "latency_ms": 288.7,
+   "agent": null
+  },
+  {
+   "id": "IND033",
+   "category": "calc",
+   "question": "中国平安2022年营业收入同比增长率是多少？",
+   "gold": "-5.92%",
+   "pred": "同比增长率为 -5.92%（(1,110,568 - 1,180,444) / |1,180,444| = -5.92%）\n\n依据：《中国平安2022年年度报告摘要.pdf》第3页 · 表2。",
+   "mode": "extractive",
+   "answer_value": -0.0591946759016099,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2022年年度报告摘要.pdf · 第3页 · 表《表2》 · 2021年列第1行",
+    "中国平安2022年年度报告摘要.pdf · 第3页 · 表《表2》 · 2022年列第1行"
+   ],
+   "latency_ms": 280.6,
+   "agent": null
+  },
+  {
+   "id": "IND034",
+   "category": "numeric",
+   "question": "中国平安2023年营业收入是多少？",
+   "gold": "913,789百万元",
+   "pred": "2023年营业收入为 913,789.00 百万元（来源：表1）\n\n依据：《中国平安2023年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 913789.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第1行"
+   ],
+   "latency_ms": 325.7,
+   "agent": null
+  },
+  {
+   "id": "IND035",
+   "category": "calc",
+   "question": "中国平安2023年归母净利润占营业收入的比例是多少？",
+   "gold": "9.37%",
+   "pred": "占比为 9.37%（85,665 / 913,789 = 9.37%）\n\n依据：《中国平安2023年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.09374702475079039,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第2行",
+    "中国平安2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第1行"
+   ],
+   "latency_ms": 313.0,
+   "agent": null
+  },
+  {
+   "id": "IND036",
+   "category": "numeric",
+   "question": "中国平安2024年归属于上市公司股东的净利润是多少？",
+   "gold": "126,607百万元",
+   "pred": "2024年归属于母公司股东的净利润为 126,607.00 百万元（来源：表2）\n\n依据：《中国平安2024年年度报告摘要.pdf》第4页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 126607.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2024年年度报告摘要.pdf · 第4页 · 表《表2》 · 2024年列第2行"
+   ],
+   "latency_ms": 327.7,
+   "agent": null
+  },
+  {
+   "id": "IND037",
+   "category": "calc",
+   "question": "中国平安2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "gold": "47.79%",
+   "pred": "同比增长率为 47.79%（(126,607 - 85,665) / |85,665| = 47.79%）\n\n依据：《中国平安2024年年度报告摘要.pdf》第4页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 0.4779314772660947,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2024年年度报告摘要.pdf · 第4页 · 表《表2》 · 2023年列第2行",
+    "中国平安2024年年度报告摘要.pdf · 第4页 · 表《表2》 · 2024年列第2行"
+   ],
+   "latency_ms": 326.8,
+   "agent": null
+  },
+  {
+   "id": "IND038",
+   "category": "numeric",
+   "question": "中国平安2025年末总资产是多少？",
+   "gold": "13,898,471百万元",
+   "pred": "2025年12月31日总资产为 13,898,471.00 百万元（来源：表1）\n\n依据：《中国平安2025年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 13898471.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2025年12月31日列第1行"
+   ],
+   "latency_ms": 301.5,
+   "agent": null
+  },
+  {
+   "id": "IND039",
+   "category": "calc",
+   "question": "中国平安2025年归母净利润占营业收入的比例是多少？",
+   "gold": "12.83%",
+   "pred": "占比为 12.83%（134,778 / 1,050,506 = 12.83%）\n\n依据：《中国平安2025年年度报告摘要.pdf》第4页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 0.1282981724997287,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2025年列第2行",
+    "中国平安2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2025年列第1行"
+   ],
+   "latency_ms": 400.9,
+   "agent": null
+  },
+  {
+   "id": "IND040",
+   "category": "numeric",
+   "question": "宁德时代2021年基本每股收益是多少？",
+   "gold": "6.876元/股",
+   "pred": "2021年基本每股收益（元/股）为 6.88（来源：表1）\n\n依据：《宁德时代2021年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 6.876,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第5行"
+   ],
+   "latency_ms": 279.7,
+   "agent": null
+  },
+  {
+   "id": "IND041",
+   "category": "calc",
+   "question": "宁德时代2021年营业收入同比增长率是多少？",
+   "gold": "159.06%",
+   "pred": "同比增长率为 159.06%（(13,035,579.64 - 5,031,948.77) / |5,031,948.77| = 159.06%）\n\n依据：《宁德时代2021年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 1.5905628685484414,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2020年列第1行",
+    "宁德时代2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第1行"
+   ],
+   "latency_ms": 323.2,
+   "agent": null
+  },
+  {
+   "id": "IND042",
+   "category": "numeric",
+   "question": "宁德时代2022年营业收入是多少？",
+   "gold": "32,859,398.75万元",
+   "pred": "2022年营业收入（万元）为 32,859,398.75（来源：表1）\n\n依据：《宁德时代2022年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 32859398.75,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第1行"
+   ],
+   "latency_ms": 314.5,
+   "agent": null
+  },
+  {
+   "id": "IND043",
+   "category": "calc",
+   "question": "宁德时代2022年归母净利润占营业收入的比例是多少？",
+   "gold": "9.35%",
+   "pred": "占比为 9.35%（3,072,916.35 / 32,859,398.75 = 9.35%）\n\n依据：《宁德时代2022年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.09351712042509604,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第2行",
+    "宁德时代2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第1行"
+   ],
+   "latency_ms": 308.3,
+   "agent": null
+  },
+  {
+   "id": "IND044",
+   "category": "numeric",
+   "question": "宁德时代2023年归属于上市公司股东的净利润是多少？",
+   "gold": "4,412,124.83万元",
+   "pred": "2023年归属于上市公司股东的净利润为 4,412,124.83 万元（来源：表1）\n\n依据：《宁德时代2023年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 4412124.83,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第2行"
+   ],
+   "latency_ms": 303.4,
+   "agent": null
+  },
+  {
+   "id": "IND045",
+   "category": "calc",
+   "question": "宁德时代2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "gold": "43.58%",
+   "pred": "同比增长率为 43.58%（(4,412,124.83 - 3,072,916.35) / |3,072,916.35| = 43.58%）\n\n依据：《宁德时代2023年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.4358102621309558,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年（调整后）列第2行",
+    "宁德时代2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第2行"
+   ],
+   "latency_ms": 342.3,
+   "agent": null
+  },
+  {
+   "id": "IND046",
+   "category": "numeric",
+   "question": "宁德时代2024年末总资产是多少？",
+   "gold": "786,658,123千元",
+   "pred": "2024年末资产总额（千元）为 786,658,123.00（来源：表2）\n\n依据：《宁德时代2024年年度报告摘要.pdf》第4页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 786658123.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2024年年度报告摘要.pdf · 第4页 · 表《表2》 · 2024年末列第1行"
+   ],
+   "latency_ms": 320.3,
+   "agent": null
+  },
+  {
+   "id": "IND047",
+   "category": "calc",
+   "question": "宁德时代2024年归母净利润占营业收入的比例是多少？",
+   "gold": "14.02%",
+   "pred": "占比为 14.02%（50,744,682 / 362,012,554 = 14.02%）\n\n依据：《宁德时代2024年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.14017381839194448,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第2行",
+    "宁德时代2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第1行"
+   ],
+   "latency_ms": 313.6,
+   "agent": null
+  },
+  {
+   "id": "IND048",
+   "category": "numeric",
+   "question": "宁德时代2025年末归属于上市公司股东的净资产是多少？",
+   "gold": "337,107,747千元",
+   "pred": "2025年末归属于上市公司股东的净资产为 337,107,747.00 千元（来源：表1）\n\n依据：《宁德时代2025年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 337107747.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2025年末列第2行"
+   ],
+   "latency_ms": 302.7,
+   "agent": null
+  },
+  {
+   "id": "IND049",
+   "category": "calc",
+   "question": "宁德时代2025年营业收入同比增长率是多少？",
+   "gold": "17.04%",
+   "pred": "同比增长率为 17.04%（(423,701,834 - 362,012,554) / |362,012,554| = 17.04%）\n\n依据：《宁德时代2025年年度报告摘要.pdf》第4页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 0.1704064660696822,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2024年列第1行",
+    "宁德时代2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2025年列第1行"
+   ],
+   "latency_ms": 307.6,
+   "agent": null
+  },
+  {
+   "id": "IND050",
+   "category": "numeric",
+   "question": "比亚迪2021年营业收入是多少？",
+   "gold": "216,142,395,000元",
+   "pred": "2021年营业收入为 216,142,395,000.00 元（来源：表2）\n\n依据：《比亚迪2021年年度报告摘要.pdf》第2页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 216142395000.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "比亚迪2021年年度报告摘要.pdf · 第2页 · 表《表2》 · 2021年列第1行"
+   ],
+   "latency_ms": 311.9,
+   "agent": null
+  },
+  {
+   "id": "IND051",
+   "category": "calc",
+   "question": "比亚迪2021年归母净利润占营业收入的比例是多少？",
+   "gold": "1.41%",
+   "pred": "占比为 1.41%（3,045,188,000 / 216,142,395,000 = 1.41%）\n\n依据：《比亚迪2021年年度报告摘要.pdf》第2页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 0.014088804743743124,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "比亚迪2021年年度报告摘要.pdf · 第2页 · 表《表2》 · 2021年列第2行",
+    "比亚迪2021年年度报告摘要.pdf · 第2页 · 表《表2》 · 2021年列第1行"
+   ],
+   "latency_ms": 320.7,
+   "agent": null
+  },
+  {
+   "id": "IND052",
+   "category": "numeric",
+   "question": "比亚迪2022年归属于上市公司股东的净利润是多少？",
+   "gold": "16,622,448,000元",
+   "pred": "2022年归属于上市公司股东的净利润为 16,622,448,000.00 元（来源：表1）\n\n依据：《比亚迪2022年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 16622448000.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "比亚迪2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第2行"
+   ],
+   "latency_ms": 331.2,
+   "agent": null
+  },
+  {
+   "id": "IND053",
+   "category": "calc",
+   "question": "比亚迪2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "gold": "445.86%",
+   "pred": "同比增长率为 445.86%（(16,622,448,000 - 3,045,188,000) / |3,045,188,000| = 445.86%）\n\n依据：《比亚迪2022年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 4.458595003001457,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "比亚迪2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第2行",
+    "比亚迪2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第2行"
+   ],
+   "latency_ms": 308.6,
+   "agent": null
+  },
+  {
+   "id": "IND054",
+   "category": "numeric",
+   "question": "比亚迪2023年末总资产是多少？",
+   "gold": "679,547,670,000元",
+   "pred": "2023年末总资产为 679,547,670,000.00 元（来源：表1）\n\n依据：《比亚迪2023年年度报告摘要.pdf》第2页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 679547670000.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "比亚迪2023年年度报告摘要.pdf · 第2页 · 表《表1》 · 2023年末列第1行"
+   ],
+   "latency_ms": 327.1,
+   "agent": null
+  },
+  {
+   "id": "IND055",
+   "category": "calc",
+   "question": "比亚迪2023年归母净利润占营业收入的比例是多少？",
+   "gold": "4.99%",
+   "pred": "占比为 4.99%（30,040,811,000 / 602,315,354,000 = 4.99%）\n\n依据：《比亚迪2023年年度报告摘要.pdf》第2页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 0.04987555240041249,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "比亚迪2023年年度报告摘要.pdf · 第2页 · 表《表2》 · 2023年列第2行",
+    "比亚迪2023年年度报告摘要.pdf · 第2页 · 表《表2》 · 2023年列第1行"
+   ],
+   "latency_ms": 332.2,
+   "agent": null
+  },
+  {
+   "id": "IND056",
+   "category": "numeric",
+   "question": "比亚迪2024年末归属于上市公司股东的净资产是多少？",
+   "gold": "185,251,104,000元",
+   "pred": "2024年末归属于上市公司股东的净资产为 185,251,104,000.00 元（来源：表1）\n\n依据：《比亚迪2024年年度报告摘要.pdf》第2页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 185251104000.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "比亚迪2024年年度报告摘要.pdf · 第2页 · 表《表1》 · 2024年末列第2行"
+   ],
+   "latency_ms": 321.4,
+   "agent": null
+  },
+  {
+   "id": "IND057",
+   "category": "calc",
+   "question": "比亚迪2024年营业收入同比增长率是多少？",
+   "gold": "29.02%",
+   "pred": "同比增长率为 29.02%（(777,102,455,000 - 602,315,354,000) / |602,315,354,000| = 29.02%）\n\n依据：《比亚迪2024年年度报告摘要.pdf》第2页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 0.2901920062957585,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "比亚迪2024年年度报告摘要.pdf · 第2页 · 表《表2》 · 2023年列第1行",
+    "比亚迪2024年年度报告摘要.pdf · 第2页 · 表《表2》 · 2024年列第1行"
+   ],
+   "latency_ms": 418.8,
+   "agent": null
+  },
+  {
+   "id": "IND058",
+   "category": "numeric",
+   "question": "比亚迪2025年基本每股收益是多少？",
+   "gold": "3.58元/股",
+   "pred": "2025年基本每股收益（元/股）为 3.58（来源：表2）\n\n依据：《比亚迪2025年年度报告摘要.pdf》第2页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 3.58,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "比亚迪2025年年度报告摘要.pdf · 第2页 · 表《表2》 · 2025年列第5行"
+   ],
+   "latency_ms": 301.9,
+   "agent": null
+  },
+  {
+   "id": "IND059",
+   "category": "calc",
+   "question": "比亚迪2025年归母净利润占营业收入的比例是多少？",
+   "gold": "4.06%",
+   "pred": "占比为 4.06%（32,619,022,000 / 803,964,958,000 = 4.06%）\n\n依据：《比亚迪2025年年度报告摘要.pdf》第2页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 0.04057269122916176,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "比亚迪2025年年度报告摘要.pdf · 第2页 · 表《表2》 · 2025年列第2行",
+    "比亚迪2025年年度报告摘要.pdf · 第2页 · 表《表2》 · 2025年列第1行"
+   ],
+   "latency_ms": 309.0,
+   "agent": null
+  },
+  {
+   "id": "IND060",
+   "category": "calc",
+   "question": "中国神华2023年营业收入同比增长率是多少？",
+   "gold": "-0.42%",
+   "pred": "同比增长率为 -0.42%（(343,074 - 344,533) / |344,533| = -0.42%）\n\n依据：《中国神华2023年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": -0.004234717719347639,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国神华2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年（重述后）列第1行",
+    "中国神华2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第1行"
+   ],
+   "latency_ms": 323.0,
+   "agent": null
+  },
+  {
+   "id": "IND061",
+   "category": "numeric",
+   "question": "中国神华2024年基本每股收益是多少？",
+   "gold": "2.953元/股",
+   "pred": "2024年基本每股收益(元/股)为 2.95（来源：表1）\n\n依据：《中国神华2024年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 2.953,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国神华2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第1行"
+   ],
+   "latency_ms": 299.9,
+   "agent": null
+  },
+  {
+   "id": "IND062",
+   "category": "numeric",
+   "question": "中国神华2025年营业收入是多少？",
+   "gold": "294,916百万元",
+   "pred": "2025年营业收入为 294,916.00 百万元（来源：表1）\n\n依据：《中国神华2025年年度报告摘要.pdf》第3页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 294916.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国神华2025年年度报告摘要.pdf · 第3页 · 表《表1》 · 2025年列第1行"
+   ],
+   "latency_ms": 319.5,
+   "agent": null
+  },
+  {
+   "id": "IND063",
+   "category": "numeric",
+   "question": "恒瑞医药2021年末总资产是多少？",
+   "gold": "39,266,221,700.14元",
+   "pred": "2021年总资产为 39,266,221,700.14 元（来源：表1）\n\n依据：《恒瑞医药2021年年度报告摘要.pdf》第18页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 39266221700.14,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "恒瑞医药2021年年度报告摘要.pdf · 第18页 · 表《表1》 · 2021年列第1行"
+   ],
+   "latency_ms": 320.1,
+   "agent": null
+  },
+  {
+   "id": "IND064",
+   "category": "calc",
+   "question": "恒瑞医药2021年归母净利润占营业收入的比例是多少？",
+   "gold": "17.49%",
+   "pred": "占比为 17.49%（4,530,217,550.47 / 25,905,526,375.8 = 17.49%）\n\n依据：《恒瑞医药2021年年度报告摘要.pdf》第18页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.17487456092387935,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "恒瑞医药2021年年度报告摘要.pdf · 第18页 · 表《表1》 · 2021年列第4行",
+    "恒瑞医药2021年年度报告摘要.pdf · 第18页 · 表《表1》 · 2021年列第3行"
+   ],
+   "latency_ms": 401.6,
+   "agent": null
+  },
+  {
+   "id": "IND065",
+   "category": "numeric",
+   "question": "恒瑞医药2022年末归属于上市公司股东的净资产是多少？",
+   "gold": "37,823,808,247.49元",
+   "pred": "2022年归属于上市公司股东的净资产为 37,823,808,247.49 元（来源：表1）\n\n依据：《恒瑞医药2022年年度报告摘要.pdf》第12页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 37823808247.49,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "恒瑞医药2022年年度报告摘要.pdf · 第12页 · 表《表1》 · 2022年列第2行"
+   ],
+   "latency_ms": 306.5,
+   "agent": null
+  },
+  {
+   "id": "IND066",
+   "category": "calc",
+   "question": "恒瑞医药2022年营业收入同比增长率是多少？",
+   "gold": "-17.87%",
+   "pred": "同比增长率为 -17.87%（(21,275,270,681.52 - 25,905,526,375.8) / |25,905,526,375.8| = -17.87%）\n\n依据：《恒瑞医药2022年年度报告摘要.pdf》第12页 · 表1。",
+   "mode": "extractive",
+   "answer_value": -0.17873621354420405,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "恒瑞医药2022年年度报告摘要.pdf · 第12页 · 表《表1》 · 2021年列第3行",
+    "恒瑞医药2022年年度报告摘要.pdf · 第12页 · 表《表1》 · 2022年列第3行"
+   ],
+   "latency_ms": 301.2,
+   "agent": null
+  },
+  {
+   "id": "IND067",
+   "category": "numeric",
+   "question": "恒瑞医药2023年基本每股收益是多少？",
+   "gold": "0.68元/股",
+   "pred": "2023年基本每股收益（元／股）为 0.68（来源：表1）\n\n依据：《恒瑞医药2023年年度报告摘要.pdf》第18页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.68,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "恒瑞医药2023年年度报告摘要.pdf · 第18页 · 表《表1》 · 2023年列第8行"
+   ],
+   "latency_ms": 290.1,
+   "agent": null
+  },
+  {
+   "id": "IND068",
+   "category": "calc",
+   "question": "恒瑞医药2023年归母净利润占营业收入的比例是多少？",
+   "gold": "18.85%",
+   "pred": "占比为 18.85%（4,302,435,930.05 / 22,819,784,741.31 = 18.85%）\n\n依据：《恒瑞医药2023年年度报告摘要.pdf》第18页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.18853972457774432,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "恒瑞医药2023年年度报告摘要.pdf · 第18页 · 表《表1》 · 2023年列第4行",
+    "恒瑞医药2023年年度报告摘要.pdf · 第18页 · 表《表1》 · 2023年列第3行"
+   ],
+   "latency_ms": 309.9,
+   "agent": null
+  },
+  {
+   "id": "IND069",
+   "category": "numeric",
+   "question": "恒瑞医药2024年营业收入是多少？",
+   "gold": "27,984,605,342.06元",
+   "pred": "2024年营业收入为 27,984,605,342.06 元（来源：表1）\n\n依据：《恒瑞医药2024年年度报告摘要.pdf》第13页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 27984605342.06,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "恒瑞医药2024年年度报告摘要.pdf · 第13页 · 表《表1》 · 2024年列第3行"
+   ],
+   "latency_ms": 315.9,
+   "agent": null
+  },
+  {
+   "id": "IND070",
+   "category": "calc",
+   "question": "恒瑞医药2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "gold": "47.28%",
+   "pred": "同比增长率为 47.28%（(6,336,527,014.75 - 4,302,435,930.05) / |4,302,435,930.05| = 47.28%）\n\n依据：《恒瑞医药2024年年度报告摘要.pdf》第13页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.4727766125447825,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "恒瑞医药2024年年度报告摘要.pdf · 第13页 · 表《表1》 · 2023年列第4行",
+    "恒瑞医药2024年年度报告摘要.pdf · 第13页 · 表《表1》 · 2024年列第4行"
+   ],
+   "latency_ms": 318.4,
+   "agent": null
+  },
+  {
+   "id": "IND071",
+   "category": "numeric",
+   "question": "恒瑞医药2025年归属于上市公司股东的净利润是多少？",
+   "gold": "7,711,054,811.98元",
+   "pred": "2025年归属于上市公司股东的净利润为 7,711,054,811.98 元（来源：表1）\n\n依据：《恒瑞医药2025年年度报告摘要.pdf》第9页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 7711054811.98,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "恒瑞医药2025年年度报告摘要.pdf · 第9页 · 表《表1》 · 2025年列第5行"
+   ],
+   "latency_ms": 344.8,
+   "agent": null
+  },
+  {
+   "id": "IND072",
+   "category": "calc",
+   "question": "恒瑞医药2025年归母净利润占营业收入的比例是多少？",
+   "gold": "24.38%",
+   "pred": "占比为 24.38%（7,711,054,811.98 / 31,629,416,193.83 = 24.38%）\n\n依据：《恒瑞医药2025年年度报告摘要.pdf》第9页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.2437937761710634,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "恒瑞医药2025年年度报告摘要.pdf · 第9页 · 表《表1》 · 2025年列第5行",
+    "恒瑞医药2025年年度报告摘要.pdf · 第9页 · 表《表1》 · 2025年列第3行"
+   ],
+   "latency_ms": 308.0,
+   "agent": null
+  },
+  {
+   "id": "IND073",
+   "category": "numeric",
+   "question": "万科A2021年末归属于上市公司股东的净资产是多少？",
+   "gold": "235,953,134,212.41元",
+   "pred": "2021年末归属于上市公司股东的净资产为 235,953,134,212.41 元（来源：表1）\n\n依据：《万科A2021年年度报告摘要.pdf》第7页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 235953134212.41,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "万科A2021年年度报告摘要.pdf · 第7页 · 表《表1》 · 2021年末列第3行"
+   ],
+   "latency_ms": 325.5,
+   "agent": null
+  },
+  {
+   "id": "IND074",
+   "category": "calc",
+   "question": "万科A2021年营业收入同比增长率是多少？",
+   "gold": "8.04%",
+   "pred": "同比增长率为 8.04%（(452,797,773,974.14 - 419,111,677,714.12) / |419,111,677,714.12| = 8.04%）\n\n依据：《万科A2021年年度报告摘要.pdf》第6页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.08037498846070718,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "万科A2021年年度报告摘要.pdf · 第6页 · 表《表1》 · 2020年列第1行",
+    "万科A2021年年度报告摘要.pdf · 第6页 · 表《表1》 · 2021年列第1行"
+   ],
+   "latency_ms": 304.4,
+   "agent": null
+  },
+  {
+   "id": "IND075",
+   "category": "numeric",
+   "question": "万科A2022年基本每股收益是多少？",
+   "gold": "1.95元/股",
+   "pred": "2022年基本每股收益为 1.95 元（来源：表1）\n\n依据：《万科A2022年年度报告摘要.pdf》第5页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 1.95,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "万科A2022年年度报告摘要.pdf · 第5页 · 表《表1》 · 2022年列第7行"
+   ],
+   "latency_ms": 298.9,
+   "agent": null
+  },
+  {
+   "id": "IND076",
+   "category": "calc",
+   "question": "万科A2022年归母净利润占营业收入的比例是多少？",
+   "gold": "4.49%",
+   "pred": "占比为 4.49%（22,617,778,516.45 / 503,838,367,358.76 = 4.49%）\n\n依据：《万科A2022年年度报告摘要.pdf》第5页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.0448909411861938,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "万科A2022年年度报告摘要.pdf · 第5页 · 表《表1》 · 2022年列第4行",
+    "万科A2022年年度报告摘要.pdf · 第5页 · 表《表1》 · 2022年列第1行"
+   ],
+   "latency_ms": 328.0,
+   "agent": null
+  },
+  {
+   "id": "IND077",
+   "category": "numeric",
+   "question": "万科A2024年归属于上市公司股东的净利润是多少？",
+   "gold": "-49,478,429,211.96元",
+   "pred": "2024年归属于上市公司股东的净利润为 -49,478,429,211.96 元（来源：表1）\n\n依据：《万科A2024年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": -49478429211.96,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "万科A2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第4行"
+   ],
+   "latency_ms": 285.5,
+   "agent": null
+  },
+  {
+   "id": "IND078",
+   "category": "calc",
+   "question": "万科A2024年归母净利润占营业收入的比例是多少？",
+   "gold": "-14.42%",
+   "pred": "占比为 -14.42%（-49,478,429,211.96 / 343,176,440,712.96 = -14.42%）\n\n依据：《万科A2024年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": -0.1441778145060511,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "万科A2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第4行",
+    "万科A2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第1行"
+   ],
+   "latency_ms": 324.7,
+   "agent": null
+  },
+  {
+   "id": "IND079",
+   "category": "numeric",
+   "question": "万科A2025年末总资产是多少？",
+   "gold": "1,020,622,831,532.86元",
+   "pred": "2025年12月31日资产总额为 1,020,622,831,532.86 元（来源：表2）\n\n依据：《万科A2025年年度报告摘要.pdf》第4页 · 表2。",
+   "mode": "extractive",
+   "answer_value": 1020622831532.86,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "万科A2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2025年12月31日列第1行"
+   ],
+   "latency_ms": 309.8,
+   "agent": null
+  },
+  {
+   "id": "IND080",
+   "category": "calc",
+   "question": "万科A2025年营业收入同比增长率是多少？",
+   "gold": "-31.98%",
+   "pred": "同比增长率为 -31.98%（(233,432,768,960.43 - 343,176,440,712.96) / |343,176,440,712.96| = -31.98%）\n\n依据：《万科A2025年年度报告摘要.pdf》第4页 · 表1。",
+   "mode": "extractive",
+   "answer_value": -0.3197878954759658,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "万科A2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第1行",
+    "万科A2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2025年列第1行"
+   ],
+   "latency_ms": 289.3,
+   "agent": null
+  },
+  {
+   "id": "IND081",
+   "category": "calc",
+   "question": "隆基绿能2021年归母净利润占营业收入的比例是多少？",
+   "gold": "11.23%",
+   "pred": "占比为 11.23%（9,085,880,513.3 / 80,932,251,148.68 = 11.23%）\n\n依据：《隆基绿能2021年年度报告摘要.pdf》第5页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.11226526365377383,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "隆基绿能2021年年度报告摘要.pdf · 第5页 · 表《表1》 · 2021年列第4行",
+    "隆基绿能2021年年度报告摘要.pdf · 第5页 · 表《表1》 · 2021年列第3行"
+   ],
+   "latency_ms": 464.4,
+   "agent": null
+  },
+  {
+   "id": "IND082",
+   "category": "numeric",
+   "question": "隆基绿能2022年营业收入是多少？",
+   "gold": "128,998,111,551.18元",
+   "pred": "2022年营业收入为 128,998,111,551.18 元（来源：表1）\n\n依据：《隆基绿能2022年年度报告摘要.pdf》第6页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 128998111551.18,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "隆基绿能2022年年度报告摘要.pdf · 第6页 · 表《表1》 · 2022年列第3行"
+   ],
+   "latency_ms": 353.0,
+   "agent": null
+  },
+  {
+   "id": "IND083",
+   "category": "calc",
+   "question": "隆基绿能2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "gold": "63.02%",
+   "pred": "同比增长率为 63.02%（(14,811,576,797.86 - 9,085,880,513.3) / |9,085,880,513.3| = 63.02%）\n\n依据：《隆基绿能2022年年度报告摘要.pdf》第6页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.630175168623302,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "隆基绿能2022年年度报告摘要.pdf · 第6页 · 表《表1》 · 2021年（调整后）列第4行",
+    "隆基绿能2022年年度报告摘要.pdf · 第6页 · 表《表1》 · 2022年列第4行"
+   ],
+   "latency_ms": 298.7,
+   "agent": null
+  },
+  {
+   "id": "IND084",
+   "category": "numeric",
+   "question": "隆基绿能2023年归属于上市公司股东的净利润是多少？",
+   "gold": "10,751,425,556.38元",
+   "pred": "2023年归属于上市公司股东的净利润为 10,751,425,556.38 元（来源：表1）\n\n依据：《隆基绿能2023年年度报告摘要.pdf》第6页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 10751425556.38,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "隆基绿能2023年年度报告摘要.pdf · 第6页 · 表《表1》 · 2023年列第4行"
+   ],
+   "latency_ms": 305.2,
+   "agent": null
+  },
+  {
+   "id": "IND085",
+   "category": "calc",
+   "question": "隆基绿能2023年归母净利润占营业收入的比例是多少？",
+   "gold": "8.30%",
+   "pred": "占比为 8.30%（10,751,425,556.38 / 129,497,674,192.2 = 8.30%）\n\n依据：《隆基绿能2023年年度报告摘要.pdf》第6页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 0.08302408227365358,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "隆基绿能2023年年度报告摘要.pdf · 第6页 · 表《表1》 · 2023年列第4行",
+    "隆基绿能2023年年度报告摘要.pdf · 第6页 · 表《表1》 · 2023年列第3行"
+   ],
+   "latency_ms": 309.1,
+   "agent": null
+  },
+  {
+   "id": "IND086",
+   "category": "numeric",
+   "question": "隆基绿能2024年末总资产是多少？",
+   "gold": "152,844,602,368.05元",
+   "pred": "2024年总资产为 152,844,602,368.05 元（来源：表1）\n\n依据：《隆基绿能2024年年度报告摘要.pdf》第6页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 152844602368.05,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "隆基绿能2024年年度报告摘要.pdf · 第6页 · 表《表1》 · 2024年列第1行"
+   ],
+   "latency_ms": 313.8,
+   "agent": null
+  },
+  {
+   "id": "IND087",
+   "category": "calc",
+   "question": "隆基绿能2024年营业收入同比增长率是多少？",
+   "gold": "-36.23%",
+   "pred": "同比增长率为 -36.23%（(82,582,273,118.72 - 129,497,674,192.2) / |129,497,674,192.2| = -36.23%）\n\n依据：《隆基绿能2024年年度报告摘要.pdf》第6页 · 表1。",
+   "mode": "extractive",
+   "answer_value": -0.3622875960215959,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "隆基绿能2024年年度报告摘要.pdf · 第6页 · 表《表1》 · 2023年列第3行",
+    "隆基绿能2024年年度报告摘要.pdf · 第6页 · 表《表1》 · 2024年列第3行"
+   ],
+   "latency_ms": 318.1,
+   "agent": null
+  },
+  {
+   "id": "IND088",
+   "category": "numeric",
+   "question": "隆基绿能2025年末归属于上市公司股东的净资产是多少？",
+   "gold": "54,275,611,054.63元",
+   "pred": "2025年归属于上市公司股东的净资产为 54,275,611,054.63 元（来源：表1）\n\n依据：《隆基绿能2025年年度报告摘要.pdf》第6页 · 表1。",
+   "mode": "extractive",
+   "answer_value": 54275611054.63,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "隆基绿能2025年年度报告摘要.pdf · 第6页 · 表《表1》 · 2025年列第2行"
+   ],
+   "latency_ms": 299.2,
+   "agent": null
+  },
+  {
+   "id": "IND089",
+   "category": "calc",
+   "question": "隆基绿能2025年归母净利润占营业收入的比例是多少？",
+   "gold": "-9.13%",
+   "pred": "占比为 -9.13%（-6,419,556,843.85 / 70,347,049,950.42 = -9.13%）\n\n依据：《隆基绿能2025年年度报告摘要.pdf》第6页 · 表1。",
+   "mode": "extractive",
+   "answer_value": -0.09125552312960457,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "隆基绿能2025年年度报告摘要.pdf · 第6页 · 表《表1》 · 2025年列第6行",
+    "隆基绿能2025年年度报告摘要.pdf · 第6页 · 表《表1》 · 2025年列第3行"
+   ],
+   "latency_ms": 340.4,
+   "agent": null
+  },
+  {
+   "id": "IND090",
+   "category": "calc",
+   "question": "贵州茅台2021年到2025年营业收入趋势如何？",
+   "gold": "最新年度 168,838,102,514.79元",
+   "pred": "2021–2025年营业收入趋势：\n- 2021年：106,190,154,843.76 元\n- 2022年：124,099,843,771.99 元（同比 +16.87%）\n- 2023年：147,693,604,994.14 元（同比 +19.01%）\n- 2024年：170,899,152,276.34 元（同比 +15.71%）\n- 2025年：168,838,102,514.79 元（同比 -1.21%）\n复合增长率（CAGR）：12.29%（2021→2025，4",
+   "mode": "extractive",
+   "answer_value": 168838102514.79,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第3行",
+    "贵州茅台2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第3行",
+    "贵州茅台2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第2行",
+    "贵州茅台2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第3行",
+    "贵州茅台2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2025年列第3行"
+   ],
+   "latency_ms": 348.2,
+   "agent": null
+  },
+  {
+   "id": "IND091",
+   "category": "calc",
+   "question": "贵州茅台2021年到2025年营业收入复合增长率是多少？",
+   "gold": "12.29%",
+   "pred": "2021–2025年营业收入复合增长率（CAGR）为 12.29%（4 年，106,190,154,843.76 元 → 168,838,102,514.79 元）\n- 2021年：106,190,154,843.76 元\n- 2022年：124,099,843,771.99 元（同比 +16.87%）\n- 2023年：147,693,604,994.14 元（同比 +19.01%）\n- 2024年：170,899,152,276.34 元（同比 +15.71%）\n- 202",
+   "mode": "extractive",
+   "answer_value": 0.12291414400035783,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "贵州茅台2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第3行",
+    "贵州茅台2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第3行",
+    "贵州茅台2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第2行",
+    "贵州茅台2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第3行",
+    "贵州茅台2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2025年列第3行"
+   ],
+   "latency_ms": 332.1,
+   "agent": null
+  },
+  {
+   "id": "IND092",
+   "category": "calc",
+   "question": "美的集团2021年到2025年营业收入趋势如何？",
+   "gold": "最新年度 456,451,731,000.00元",
+   "pred": "2021–2025年营业收入（千元）趋势：\n- 2021年：341,233,208.00 千元\n- 2022年：343,917,531.00 千元（同比 +0.79%）\n- 2023年：372,037,280.00 千元（同比 +8.18%）\n- 2024年：407,149,600.00 千元（同比 +9.44%）\n- 2025年：456,451,731.00 千元（同比 +12.11%）\n复合增长率（CAGR）：7.54%（2021→2025，4 年）\n\n依据：《美的集团2",
+   "mode": "extractive",
+   "answer_value": 456451731.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第1行",
+    "美的集团2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第1行",
+    "美的集团2023年年度报告摘要.pdf · 第4页 · 表《表2》 · 2023年列第1行",
+    "美的集团2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第1行",
+    "美的集团2025年年度报告摘要.pdf · 第5页 · 表《表1》 · 2025年列第1行"
+   ],
+   "latency_ms": 326.9,
+   "agent": null
+  },
+  {
+   "id": "IND093",
+   "category": "calc",
+   "question": "美的集团2021年到2025年营业收入复合增长率是多少？",
+   "gold": "7.54%",
+   "pred": "2021–2025年营业收入（千元）复合增长率（CAGR）为 7.54%（4 年，341,233,208.00 千元 → 456,451,731.00 千元）\n- 2021年：341,233,208.00 千元\n- 2022年：343,917,531.00 千元（同比 +0.79%）\n- 2023年：372,037,280.00 千元（同比 +8.18%）\n- 2024年：407,149,600.00 千元（同比 +9.44%）\n- 2025年：456,451,731.00 ",
+   "mode": "extractive",
+   "answer_value": 0.07543927372771542,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "美的集团2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第1行",
+    "美的集团2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第1行",
+    "美的集团2023年年度报告摘要.pdf · 第4页 · 表《表2》 · 2023年列第1行",
+    "美的集团2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第1行",
+    "美的集团2025年年度报告摘要.pdf · 第5页 · 表《表1》 · 2025年列第1行"
+   ],
+   "latency_ms": 310.6,
+   "agent": null
+  },
+  {
+   "id": "IND094",
+   "category": "calc",
+   "question": "招商银行2021年到2025年营业收入趋势如何？",
+   "gold": "最新年度 337,532,000,000.00元",
+   "pred": "2021–2025年营业收入趋势：\n- 2021年：331,253.00 百万元\n- 2022年：344,783.00 百万元（同比 +4.08%）\n- 2023年：339,123.00 百万元（同比 -1.64%）\n- 2024年：337,488.00 百万元（同比 -0.48%）\n- 2025年：337,532.00 百万元（同比 +0.01%）\n复合增长率（CAGR）：0.47%（2021→2025，4 年）\n\n依据：《招商银行2021年年度报告摘要.pdf》第3页 ·",
+   "mode": "extractive",
+   "answer_value": 337532.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第1行",
+    "招商银行2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第1行",
+    "招商银行2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第1行",
+    "招商银行2024年年度报告摘要.pdf · 第3页 · 表《表1》 · 2024年列第1行",
+    "招商银行2025年年度报告摘要.pdf · 第3页 · 表《表1》 · 2025年列第1行"
+   ],
+   "latency_ms": 341.3,
+   "agent": null
+  },
+  {
+   "id": "IND095",
+   "category": "calc",
+   "question": "招商银行2021年到2025年营业收入复合增长率是多少？",
+   "gold": "0.47%",
+   "pred": "2021–2025年营业收入复合增长率（CAGR）为 0.47%（4 年，331,253.00 百万元 → 337,532.00 百万元）\n- 2021年：331,253.00 百万元\n- 2022年：344,783.00 百万元（同比 +4.08%）\n- 2023年：339,123.00 百万元（同比 -1.64%）\n- 2024年：337,488.00 百万元（同比 -0.48%）\n- 2025年：337,532.00 百万元（同比 +0.01%）\n复合增长率（CAGR）",
+   "mode": "extractive",
+   "answer_value": 0.004705507987726731,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "招商银行2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第1行",
+    "招商银行2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第1行",
+    "招商银行2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第1行",
+    "招商银行2024年年度报告摘要.pdf · 第3页 · 表《表1》 · 2024年列第1行",
+    "招商银行2025年年度报告摘要.pdf · 第3页 · 表《表1》 · 2025年列第1行"
+   ],
+   "latency_ms": 320.0,
+   "agent": null
+  },
+  {
+   "id": "IND096",
+   "category": "calc",
+   "question": "中国平安2021年到2025年营业收入趋势如何？",
+   "gold": "最新年度 1,050,506,000,000.00元",
+   "pred": "2021–2025年营业收入趋势：\n- 2021年：1,180,444.00 百万元\n- 2022年：1,110,568.00 百万元（同比 -5.92%）\n- 2023年：913,789.00 百万元（同比 -17.72%）\n- 2024年：1,028,925.00 百万元（同比 +12.60%）\n- 2025年：1,050,506.00 百万元（同比 +2.10%）\n复合增长率（CAGR）：-2.87%（2021→2025，4 年）\n\n依据：《中国平安2021年年度报告摘",
+   "mode": "extractive",
+   "answer_value": 1050506.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2021年年度报告摘要.pdf · 第4页 · 表《表1》 · 2021年列第1行",
+    "中国平安2022年年度报告摘要.pdf · 第3页 · 表《表2》 · 2022年列第1行",
+    "中国平安2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第1行",
+    "中国平安2024年年度报告摘要.pdf · 第4页 · 表《表2》 · 2024年列第1行",
+    "中国平安2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2025年列第1行"
+   ],
+   "latency_ms": 330.6,
+   "agent": null
+  },
+  {
+   "id": "IND097",
+   "category": "calc",
+   "question": "中国平安2021年到2025年营业收入复合增长率是多少？",
+   "gold": "-2.87%",
+   "pred": "2021–2025年营业收入复合增长率（CAGR）为 -2.87%（4 年，1,180,444.00 百万元 → 1,050,506.00 百万元）\n- 2021年：1,180,444.00 百万元\n- 2022年：1,110,568.00 百万元（同比 -5.92%）\n- 2023年：913,789.00 百万元（同比 -17.72%）\n- 2024年：1,028,925.00 百万元（同比 +12.60%）\n- 2025年：1,050,506.00 百万元（同比 +2.1",
+   "mode": "extractive",
+   "answer_value": -0.028733774365474418,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "中国平安2021年年度报告摘要.pdf · 第4页 · 表《表1》 · 2021年列第1行",
+    "中国平安2022年年度报告摘要.pdf · 第3页 · 表《表2》 · 2022年列第1行",
+    "中国平安2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第1行",
+    "中国平安2024年年度报告摘要.pdf · 第4页 · 表《表2》 · 2024年列第1行",
+    "中国平安2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2025年列第1行"
+   ],
+   "latency_ms": 333.6,
+   "agent": null
+  },
+  {
+   "id": "IND098",
+   "category": "calc",
+   "question": "宁德时代2021年到2025年营业收入趋势如何？",
+   "gold": "最新年度 423,701,834,000.00元",
+   "pred": "2021–2025年营业收入趋势：\n- 2021年：130,355,796,400.00 元\n- 2022年：328,593,987,500.00 元（同比 +152.07%）\n- 2023年：400,917,044,900.00 元（同比 +22.01%）\n- 2024年：362,012,554,000.00 元（同比 -9.70%）\n- 2025年：423,701,834,000.00 元（同比 +17.04%）\n复合增长率（CAGR）：34.27%（2021→2025，",
+   "mode": "extractive",
+   "answer_value": 423701834000.0,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第1行",
+    "宁德时代2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第1行",
+    "宁德时代2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第1行",
+    "宁德时代2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第1行",
+    "宁德时代2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2025年列第1行"
+   ],
+   "latency_ms": 285.5,
+   "agent": null
+  },
+  {
+   "id": "IND099",
+   "category": "calc",
+   "question": "宁德时代2021年到2025年营业收入复合增长率是多少？",
+   "gold": "34.27%",
+   "pred": "2021–2025年营业收入复合增长率（CAGR）为 34.27%（4 年，130,355,796,400.00 元 → 423,701,834,000.00 元）\n- 2021年：130,355,796,400.00 元\n- 2022年：328,593,987,500.00 元（同比 +152.07%）\n- 2023年：400,917,044,900.00 元（同比 +22.01%）\n- 2024年：362,012,554,000.00 元（同比 -9.70%）\n- 202",
+   "mode": "extractive",
+   "answer_value": 0.34271085255413336,
+   "correct": true,
+   "metric": "numeric",
+   "citation_page_ok": true,
+   "citation_cell_ok": true,
+   "citations": [
+    "宁德时代2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第1行",
+    "宁德时代2022年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年列第1行",
+    "宁德时代2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第1行",
+    "宁德时代2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第1行",
+    "宁德时代2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2025年列第1行"
+   ],
+   "latency_ms": 300.6,
+   "agent": null
+  }
+ ]
+}
