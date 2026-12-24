@@ -136,10 +136,14 @@ class VectorIndex:
             ch.vector = v
         return self
 
-    def search(self, query: str, top_k: int = 10) -> list[tuple[Chunk, float]]:
+    def search(self, query: str, top_k: int = 10, source: str | None = None) -> list[tuple[Chunk, float]]:
         if not self.chunks:
             return []
         qv = self.embed_fn([query])[0]
-        scored = [(_cosine(qv, ch.vector), ch) for ch in self.chunks]
+        scored = [
+            (_cosine(qv, ch.vector), ch)
+            for ch in self.chunks
+            if source is None or ch.source == source
+        ]
         scored.sort(key=lambda x: x[0], reverse=True)
         return [(ch, s) for s, ch in scored[:top_k] if s > 0]

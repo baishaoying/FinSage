@@ -1,0 +1,755 @@
+{
+  "name": "FinSage 多文档对比评测集 · 贵州茅台 + 美的集团 + 五粮液 2025 年年度报告摘要",
+  "version": "1.0",
+  "description": "三份真实年报摘要同时入索引（多公司语料），共 33 题：numeric 9、calc 6、factual 14（其中 8 题为跨公司对比：2 家对比 3 题、3 家对比 5 题，覆盖数值/同比/占比/总资产）、unanswerable 4。用于检验多文档来源过滤（company 参数）、跨公司对比工具（compare_metric，统一 元/千元 口径；五粮液年报表格跨页拆分由解析器继承表头）、跨表占比计算与拒答；数值/计算题标准答案与单文档评测集一致，引用标注精确到 页码/表名/行号/列名。语料不随仓库分发，运行前先执行 scripts/fetch_cninfo.py 下载三份年报摘要到 corpus/。",
+  "source_document": "corpus/贵州茅台2025年年度报告摘要.pdf,corpus/美的集团2025年年度报告摘要.pdf,corpus/五粮液2025年年度报告摘要.pdf",
+  "items": [
+    {
+      "id": "D01",
+      "question": "贵州茅台2025年营业收入是多少？",
+      "answer": "168,838,102,514.79元",
+      "answer_value": 168838102514.79,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "question": "美的集团2025年营业收入是多少？",
+      "answer": "456,451,731千元",
+      "answer_value": 456451731.0,
+      "unit": "千元",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "question": "贵州茅台2025年末总资产是多少？",
+      "answer": "303,834,844,021.44元",
+      "answer_value": 303834844021.44,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "question": "美的集团2025年末总资产是多少？",
+      "answer": "608,791,766千元",
+      "answer_value": 608791766.0,
+      "unit": "千元",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年末"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "question": "美的集团2025年归属于上市公司股东的净利润是多少？",
+      "answer": "43,945,411千元",
+      "answer_value": 43945411.0,
+      "unit": "千元",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "question": "贵州茅台2025年营业收入同比增长率是多少？",
+      "answer": "-1.21%",
+      "answer_value": -0.01206,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "question": "美的集团2025年营业收入同比增长率是多少？",
+      "answer": "12.11%",
+      "answer_value": 0.121091,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2024年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "question": "贵州茅台2025年归母净利润占营业收入的比例是多少？",
+      "answer": "48.76%",
+      "answer_value": 0.487568,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 5,
+          "col": "2025年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "question": "美的集团2025年归母净利润占营业收入的比例是多少？",
+      "answer": "9.63%",
+      "answer_value": 0.096276,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2025年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "question": "贵州茅台的董事会秘书是谁？",
+      "answer": "余思明",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "question": "美的集团的电子信箱是什么？",
+      "answer": "IR@midea.com",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "question": "贵州茅台2025年年度利润分配预案中每股派发现金红利多少元（含税）？",
+      "answer": "27.993元",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "question": "美的集团在全球拥有多少个研发中心？",
+      "answer": "41个研发中心",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "question": "贵州茅台和美的集团2025年营业收入哪家更高？",
+      "answer": "美的集团更高",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "question": "贵州茅台和美的集团2025年营业收入同比增长率哪家更高？",
+      "answer": "美的集团更高",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2024年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "question": "贵州茅台和美的集团2025年归母净利润占营业收入的比例哪家更高？",
+      "answer": "贵州茅台更高",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 5,
+          "col": "2025年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2025年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "question": "贵州茅台2025年的员工总数是多少人？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "D18",
+      "question": "美的集团2025年海外收入占比是多少？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "D19",
+      "question": "贵州茅台2025年公司的研发费用是多少？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "D20",
+      "question": "五粮液2025年营业收入是多少？",
+      "answer": "40,528,509,770.23元",
+      "answer_value": 40528509770.23,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 2,
+          "table_name": "表2",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "question": "五粮液2025年末总资产是多少？",
+      "answer": "189,984,270,815.47元",
+      "answer_value": 189984270815.47,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 2,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年末"
+        }
+      ]
+    },
+    {
+      "id": "D22",
+      "question": "五粮液2025年归属于上市公司股东的净利润是多少？",
+      "answer": "8,954,257,202.51元",
+      "answer_value": 8954257202.51,
+      "unit": "元",
+      "category": "numeric",
+      "tolerance": 1e-06,
+      "citations": [
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 3,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D23",
+      "question": "五粮液2025年营业收入同比增长率是多少？",
+      "answer": "-54.55%",
+      "answer_value": -0.545518,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 2,
+          "table_name": "表2",
+          "row": 1,
+          "col": "2024年"
+        },
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 2,
+          "table_name": "表2",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D24",
+      "question": "五粮液2025年归母净利润占营业收入的比例是多少？",
+      "answer": "22.09%",
+      "answer_value": 0.220937,
+      "unit": "%",
+      "category": "calc",
+      "tolerance": 0.01,
+      "citations": [
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 3,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        },
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 2,
+          "table_name": "表2",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D25",
+      "question": "五粮液的董事会秘书是谁？",
+      "answer": "章欣",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "D26",
+      "question": "五粮液的电子信箱是什么？",
+      "answer": "000858-wly@sohu.com",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 1
+        }
+      ]
+    },
+    {
+      "id": "D27",
+      "question": "贵州茅台、美的集团和五粮液2025年营业收入哪家最高？",
+      "answer": "美的集团最高",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        },
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 2,
+          "table_name": "表2",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D28",
+      "question": "贵州茅台、美的集团和五粮液2025年归属于上市公司股东的净利润哪家最高？",
+      "answer": "贵州茅台最高",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 5,
+          "col": "2025年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2025年"
+        },
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 3,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D29",
+      "question": "贵州茅台、美的集团和五粮液2025年营业收入同比增长率哪家最高？",
+      "answer": "美的集团最高",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2024年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2024年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        },
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 2,
+          "table_name": "表2",
+          "row": 1,
+          "col": "2024年"
+        },
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 2,
+          "table_name": "表2",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D30",
+      "question": "贵州茅台、美的集团和五粮液2025年归母净利润占营业收入的比例哪家最高？",
+      "answer": "贵州茅台最高",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 5,
+          "col": "2025年"
+        },
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 3,
+          "col": "2025年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 2,
+          "col": "2025年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 5,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        },
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 3,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        },
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 2,
+          "table_name": "表2",
+          "row": 1,
+          "col": "2025年"
+        }
+      ]
+    },
+    {
+      "id": "D31",
+      "question": "贵州茅台、美的集团和五粮液2025年末总资产哪家最高？",
+      "answer": "美的集团最高",
+      "answer_value": null,
+      "unit": "",
+      "category": "factual",
+      "tolerance": 0.0,
+      "citations": [
+        {
+          "source": "贵州茅台2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年"
+        },
+        {
+          "source": "美的集团2025年年度报告摘要.pdf",
+          "page": 4,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年末"
+        },
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 2,
+          "table_name": "表1",
+          "row": 1,
+          "col": "2025年末"
+        }
+      ]
+    },
+    {
+      "id": "D32",
+      "question": "五粮液2025年的员工总数是多少人？",
+      "answer": "资料中未披露相关信息，应拒答",
+      "answer_value": null,
+      "unit": "",
+      "category": "unanswerable",
+      "tolerance": 0.0,
+      "citations": []
+    },
+    {
+      "id": "D33",
+      "question": "五粮液2025年基本每股收益是多少？",
+      "answer": "2.3068元/股",
+      "answer_value": 2.3068,
+      "unit": "元/股",
+      "category": "numeric",
+      "tolerance": 0.0001,
+      "citations": [
+        {
+          "source": "五粮液2025年年度报告摘要.pdf",
+          "page": 3,
+          "table_name": "表1",
+          "row": 4,
+          "col": "2025年"
+        }
+      ]
+    }
+  ]
+}

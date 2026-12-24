@@ -51,7 +51,7 @@ def parse_number(text: str | float | int | None) -> float | None:
         return None
     if isinstance(text, (int, float)):
         return float(text)
-    s = str(text).strip()
+    s = re.sub(r"\s+", "", str(text))
     if s in _EMPTY_TOKENS:
         return None
     s = s.replace(",", "")

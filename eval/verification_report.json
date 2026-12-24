@@ -1,0 +1,3944 @@
+{
+ "dataset": "eval/dataset_multiyear.json",
+ "total": 4336,
+ "checked": 4336,
+ "ok": 3778,
+ "consistency": 0.8713,
+ "status_counts": {
+  "ok": 3778,
+  "indep_missing": 412,
+  "citation_mismatch": 80,
+  "value_mismatch": 66
+ },
+ "by_category": {
+  "numeric": {
+   "ok": 1604,
+   "indep_missing": 187,
+   "citation_mismatch": 19,
+   "value_mismatch": 33
+  },
+  "calc": {
+   "ok": 1234,
+   "indep_missing": 103,
+   "citation_mismatch": 30,
+   "value_mismatch": 26
+  },
+  "unanswerable": {
+   "ok": 371
+  },
+  "factual": {
+   "ok": 569,
+   "indep_missing": 122,
+   "citation_mismatch": 31,
+   "value_mismatch": 7
+  }
+ },
+ "mismatches": [
+  {
+   "id": "N021",
+   "category": "numeric",
+   "question": "东方财富2021年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2021"
+  },
+  {
+   "id": "C013",
+   "category": "calc",
+   "question": "东方财富2021年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2021/2020"
+  },
+  {
+   "id": "C015",
+   "category": "calc",
+   "question": "东方财富2021年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2021"
+  },
+  {
+   "id": "N034",
+   "category": "numeric",
+   "question": "中兴通讯2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "N043",
+   "category": "numeric",
+   "question": "中国人寿2021年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2021"
+  },
+  {
+   "id": "N044",
+   "category": "numeric",
+   "question": "中国人寿2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "N045",
+   "category": "numeric",
+   "question": "中国人寿2021年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2021"
+  },
+  {
+   "id": "N050",
+   "category": "numeric",
+   "question": "中国太保2021年基本每股收益是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [12] 与独立页码 3 不一致（中国太保2021年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N077",
+   "category": "numeric",
+   "question": "中国神华2021年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "N078",
+   "category": "numeric",
+   "question": "中国神华2021年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2021"
+  },
+  {
+   "id": "N079",
+   "category": "numeric",
+   "question": "中国神华2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "C047",
+   "category": "calc",
+   "question": "中国神华2021年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2021/2020"
+  },
+  {
+   "id": "C048",
+   "category": "calc",
+   "question": "中国神华2021年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2021"
+  },
+  {
+   "id": "N085",
+   "category": "numeric",
+   "question": "中国移动2021年基本每股收益是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [26] 与独立页码 6 不一致（中国移动2021年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N087",
+   "category": "numeric",
+   "question": "中国银行2021年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "N088",
+   "category": "numeric",
+   "question": "中国银行2021年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2021"
+  },
+  {
+   "id": "N089",
+   "category": "numeric",
+   "question": "中国银行2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "C053",
+   "category": "calc",
+   "question": "中国银行2021年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2021/2020"
+  },
+  {
+   "id": "C054",
+   "category": "calc",
+   "question": "中国银行2021年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2021"
+  },
+  {
+   "id": "N107",
+   "category": "numeric",
+   "question": "交通银行2021年归属于上市公司股东的净利润是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2021年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N108",
+   "category": "numeric",
+   "question": "交通银行2021年末总资产是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [11] 与独立页码 3 不一致（交通银行2021年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N109",
+   "category": "numeric",
+   "question": "交通银行2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "N110",
+   "category": "numeric",
+   "question": "交通银行2021年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2021"
+  },
+  {
+   "id": "C065",
+   "category": "calc",
+   "question": "交通银行2021年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2021年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C066",
+   "category": "calc",
+   "question": "交通银行2021年归母净利润占营业收入的比例是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2021年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N112",
+   "category": "numeric",
+   "question": "京东方A2021年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "N114",
+   "category": "numeric",
+   "question": "京东方A2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "N115",
+   "category": "numeric",
+   "question": "京东方A2021年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2021"
+  },
+  {
+   "id": "C068",
+   "category": "calc",
+   "question": "京东方A2021年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2021/2020"
+  },
+  {
+   "id": "C069",
+   "category": "calc",
+   "question": "京东方A2021年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2021"
+  },
+  {
+   "id": "N135",
+   "category": "numeric",
+   "question": "农业银行2021年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 0.65 元/股 vs gold 0.59 元/股"
+  },
+  {
+   "id": "N152",
+   "category": "numeric",
+   "question": "双汇发展2021年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "N154",
+   "category": "numeric",
+   "question": "双汇发展2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "N155",
+   "category": "numeric",
+   "question": "双汇发展2021年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2021"
+  },
+  {
+   "id": "C092",
+   "category": "calc",
+   "question": "双汇发展2021年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2021/2020"
+  },
+  {
+   "id": "C093",
+   "category": "calc",
+   "question": "双汇发展2021年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2021"
+  },
+  {
+   "id": "N178",
+   "category": "numeric",
+   "question": "宁波银行2021年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2021"
+  },
+  {
+   "id": "N179",
+   "category": "numeric",
+   "question": "宁波银行2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "N199",
+   "category": "numeric",
+   "question": "平安银行2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "N201",
+   "category": "numeric",
+   "question": "广发证券2021年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2021"
+  },
+  {
+   "id": "C121",
+   "category": "calc",
+   "question": "广发证券2021年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2021/2020"
+  },
+  {
+   "id": "C123",
+   "category": "calc",
+   "question": "广发证券2021年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2021"
+  },
+  {
+   "id": "N210",
+   "category": "numeric",
+   "question": "建设银行2021年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2021"
+  },
+  {
+   "id": "N225",
+   "category": "numeric",
+   "question": "招商银行2021年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 4.61 元/股 vs gold 4.59 元/股"
+  },
+  {
+   "id": "N229",
+   "category": "numeric",
+   "question": "新华保险2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "N230",
+   "category": "numeric",
+   "question": "新华保险2021年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2021"
+  },
+  {
+   "id": "N245",
+   "category": "numeric",
+   "question": "民生银行2021年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2021"
+  },
+  {
+   "id": "N282",
+   "category": "numeric",
+   "question": "海螺水泥2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "N295",
+   "category": "numeric",
+   "question": "牧原股份2021年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "N297",
+   "category": "numeric",
+   "question": "牧原股份2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "C177",
+   "category": "calc",
+   "question": "牧原股份2021年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2021/2020"
+  },
+  {
+   "id": "C178",
+   "category": "calc",
+   "question": "牧原股份2021年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2021"
+  },
+  {
+   "id": "N310",
+   "category": "numeric",
+   "question": "紫金矿业2021年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "C186",
+   "category": "calc",
+   "question": "紫金矿业2021年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2021/2020"
+  },
+  {
+   "id": "C187",
+   "category": "calc",
+   "question": "紫金矿业2021年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2021"
+  },
+  {
+   "id": "N317",
+   "category": "numeric",
+   "question": "美的集团2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "N339",
+   "category": "numeric",
+   "question": "金山办公2021年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2021"
+  },
+  {
+   "id": "N340",
+   "category": "numeric",
+   "question": "金山办公2021年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "N342",
+   "category": "numeric",
+   "question": "金山办公2021年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2021"
+  },
+  {
+   "id": "C203",
+   "category": "calc",
+   "question": "金山办公2021年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2021/2020"
+  },
+  {
+   "id": "C204",
+   "category": "calc",
+   "question": "金山办公2021年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2021/2020"
+  },
+  {
+   "id": "C205",
+   "category": "calc",
+   "question": "金山办公2021年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2021"
+  },
+  {
+   "id": "N358",
+   "category": "numeric",
+   "question": "隆基绿能2021年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2021"
+  },
+  {
+   "id": "N384",
+   "category": "numeric",
+   "question": "东方财富2022年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2022"
+  },
+  {
+   "id": "C230",
+   "category": "calc",
+   "question": "东方财富2022年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2022/2021"
+  },
+  {
+   "id": "C232",
+   "category": "calc",
+   "question": "东方财富2022年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2022"
+  },
+  {
+   "id": "N397",
+   "category": "numeric",
+   "question": "中兴通讯2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N406",
+   "category": "numeric",
+   "question": "中国人寿2022年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2022"
+  },
+  {
+   "id": "N407",
+   "category": "numeric",
+   "question": "中国人寿2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N408",
+   "category": "numeric",
+   "question": "中国人寿2022年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2022"
+  },
+  {
+   "id": "N409",
+   "category": "numeric",
+   "question": "中国太保2022年营业收入是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 293,510.0 百万元 vs gold 455,372.0 百万元"
+  },
+  {
+   "id": "C245",
+   "category": "calc",
+   "question": "中国太保2022年营业收入同比增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立同比 2.02% vs gold 3.34%"
+  },
+  {
+   "id": "C247",
+   "category": "calc",
+   "question": "中国太保2022年归母净利润占营业收入的比例是多少？",
+   "status": "value_mismatch",
+   "detail": "独立占比 8.38% vs gold 5.40%"
+  },
+  {
+   "id": "N436",
+   "category": "numeric",
+   "question": "中国石油2022年末总资产是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 19 不一致（中国石油2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N437",
+   "category": "numeric",
+   "question": "中国石油2022年末归属于上市公司股东的净资产是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 1,369,576.0 百万元 vs gold 1,369,327.0 百万元"
+  },
+  {
+   "id": "N440",
+   "category": "numeric",
+   "question": "中国神华2022年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "N441",
+   "category": "numeric",
+   "question": "中国神华2022年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2022"
+  },
+  {
+   "id": "N442",
+   "category": "numeric",
+   "question": "中国神华2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "C264",
+   "category": "calc",
+   "question": "中国神华2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2022/2021"
+  },
+  {
+   "id": "C265",
+   "category": "calc",
+   "question": "中国神华2022年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2022"
+  },
+  {
+   "id": "N448",
+   "category": "numeric",
+   "question": "中国移动2022年基本每股收益是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [29] 与独立页码 7 不一致（中国移动2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N450",
+   "category": "numeric",
+   "question": "中国银行2022年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "N451",
+   "category": "numeric",
+   "question": "中国银行2022年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2022"
+  },
+  {
+   "id": "N452",
+   "category": "numeric",
+   "question": "中国银行2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "C270",
+   "category": "calc",
+   "question": "中国银行2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2022/2021"
+  },
+  {
+   "id": "C271",
+   "category": "calc",
+   "question": "中国银行2022年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2022"
+  },
+  {
+   "id": "N462",
+   "category": "numeric",
+   "question": "云南白药2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N470",
+   "category": "numeric",
+   "question": "交通银行2022年归属于上市公司股东的净利润是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N472",
+   "category": "numeric",
+   "question": "交通银行2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N473",
+   "category": "numeric",
+   "question": "交通银行2022年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2022"
+  },
+  {
+   "id": "C282",
+   "category": "calc",
+   "question": "交通银行2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C283",
+   "category": "calc",
+   "question": "交通银行2022年归母净利润占营业收入的比例是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N478",
+   "category": "numeric",
+   "question": "京东方A2022年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2022"
+  },
+  {
+   "id": "N498",
+   "category": "numeric",
+   "question": "农业银行2022年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 0.69 元/股 vs gold 0.65 元/股"
+  },
+  {
+   "id": "N529",
+   "category": "numeric",
+   "question": "国泰君安2022年营业收入是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 35,471,284,791.0 亿元 vs gold 35,471,284,791.0 元"
+  },
+  {
+   "id": "N531",
+   "category": "numeric",
+   "question": "国泰君安2022年末总资产是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 860,688,546,079.0 亿元 vs gold 860,688,546,079.0 元"
+  },
+  {
+   "id": "N532",
+   "category": "numeric",
+   "question": "国泰君安2022年末归属于上市公司股东的净资产是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 157,698,968,161.0 亿元 vs gold 157,698,968,161.0 元"
+  },
+  {
+   "id": "C319",
+   "category": "calc",
+   "question": "国泰君安2022年归母净利润占营业收入的比例是多少？",
+   "status": "value_mismatch",
+   "detail": "独立占比 0.00% vs gold 32.44%"
+  },
+  {
+   "id": "N541",
+   "category": "numeric",
+   "question": "宁波银行2022年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2022"
+  },
+  {
+   "id": "N542",
+   "category": "numeric",
+   "question": "宁波银行2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N562",
+   "category": "numeric",
+   "question": "平安银行2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N563",
+   "category": "numeric",
+   "question": "平安银行2022年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2022"
+  },
+  {
+   "id": "N564",
+   "category": "numeric",
+   "question": "广发证券2022年营业收入是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 25.54 元 vs gold 394,973,000,000.0 元"
+  },
+  {
+   "id": "N566",
+   "category": "numeric",
+   "question": "广发证券2022年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2022"
+  },
+  {
+   "id": "N567",
+   "category": "numeric",
+   "question": "广发证券2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N573",
+   "category": "numeric",
+   "question": "建设银行2022年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2022"
+  },
+  {
+   "id": "N589",
+   "category": "numeric",
+   "question": "新华保险2022年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2022"
+  },
+  {
+   "id": "N591",
+   "category": "numeric",
+   "question": "新华保险2022年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2022"
+  },
+  {
+   "id": "N592",
+   "category": "numeric",
+   "question": "新华保险2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N593",
+   "category": "numeric",
+   "question": "新华保险2022年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2022"
+  },
+  {
+   "id": "C351",
+   "category": "calc",
+   "question": "新华保险2022年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2022/2021"
+  },
+  {
+   "id": "C353",
+   "category": "calc",
+   "question": "新华保险2022年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2022"
+  },
+  {
+   "id": "N608",
+   "category": "numeric",
+   "question": "民生银行2022年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2022"
+  },
+  {
+   "id": "N610",
+   "category": "numeric",
+   "question": "汇川技术2022年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "N611",
+   "category": "numeric",
+   "question": "汇川技术2022年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2022"
+  },
+  {
+   "id": "N612",
+   "category": "numeric",
+   "question": "汇川技术2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N613",
+   "category": "numeric",
+   "question": "汇川技术2022年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2022"
+  },
+  {
+   "id": "C364",
+   "category": "calc",
+   "question": "汇川技术2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2022/2021"
+  },
+  {
+   "id": "C365",
+   "category": "calc",
+   "question": "汇川技术2022年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2022"
+  },
+  {
+   "id": "N634",
+   "category": "numeric",
+   "question": "海尔智家2022年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2022"
+  },
+  {
+   "id": "N635",
+   "category": "numeric",
+   "question": "海尔智家2022年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "N636",
+   "category": "numeric",
+   "question": "海尔智家2022年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2022"
+  },
+  {
+   "id": "N637",
+   "category": "numeric",
+   "question": "海尔智家2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N638",
+   "category": "numeric",
+   "question": "海尔智家2022年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2022"
+  },
+  {
+   "id": "C378",
+   "category": "calc",
+   "question": "海尔智家2022年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2022/2021"
+  },
+  {
+   "id": "C379",
+   "category": "calc",
+   "question": "海尔智家2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2022/2021"
+  },
+  {
+   "id": "C380",
+   "category": "calc",
+   "question": "海尔智家2022年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2022"
+  },
+  {
+   "id": "N647",
+   "category": "numeric",
+   "question": "海螺水泥2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N652",
+   "category": "numeric",
+   "question": "爱尔眼科2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N670",
+   "category": "numeric",
+   "question": "立讯精密2022年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "C400",
+   "category": "calc",
+   "question": "立讯精密2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2022/2021"
+  },
+  {
+   "id": "C401",
+   "category": "calc",
+   "question": "立讯精密2022年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2022"
+  },
+  {
+   "id": "N681",
+   "category": "numeric",
+   "question": "美的集团2022年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2022"
+  },
+  {
+   "id": "N682",
+   "category": "numeric",
+   "question": "美的集团2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N698",
+   "category": "numeric",
+   "question": "迈瑞医疗2022年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 7.9402 元/股 vs gold 6.5868 元/股"
+  },
+  {
+   "id": "N713",
+   "category": "numeric",
+   "question": "长春高新2022年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 10.29 元/股 vs gold 9.28 元/股"
+  },
+  {
+   "id": "N733",
+   "category": "numeric",
+   "question": "顺丰控股2022年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2022"
+  },
+  {
+   "id": "N734",
+   "category": "numeric",
+   "question": "顺丰控股2022年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "N735",
+   "category": "numeric",
+   "question": "顺丰控股2022年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2022"
+  },
+  {
+   "id": "N736",
+   "category": "numeric",
+   "question": "顺丰控股2022年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2022"
+  },
+  {
+   "id": "N737",
+   "category": "numeric",
+   "question": "顺丰控股2022年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2022"
+  },
+  {
+   "id": "C438",
+   "category": "calc",
+   "question": "顺丰控股2022年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2022/2021"
+  },
+  {
+   "id": "C439",
+   "category": "calc",
+   "question": "顺丰控股2022年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2022/2021"
+  },
+  {
+   "id": "C440",
+   "category": "calc",
+   "question": "顺丰控股2022年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2022"
+  },
+  {
+   "id": "N738",
+   "category": "numeric",
+   "question": "万华化学2023年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2023"
+  },
+  {
+   "id": "N739",
+   "category": "numeric",
+   "question": "万华化学2023年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "N741",
+   "category": "numeric",
+   "question": "万华化学2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "C441",
+   "category": "calc",
+   "question": "万华化学2023年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2023/2022"
+  },
+  {
+   "id": "C442",
+   "category": "calc",
+   "question": "万华化学2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2023/2022"
+  },
+  {
+   "id": "C443",
+   "category": "calc",
+   "question": "万华化学2023年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2023"
+  },
+  {
+   "id": "N743",
+   "category": "numeric",
+   "question": "万科A2023年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2023"
+  },
+  {
+   "id": "N744",
+   "category": "numeric",
+   "question": "万科A2023年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "N747",
+   "category": "numeric",
+   "question": "万科A2023年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2023"
+  },
+  {
+   "id": "C444",
+   "category": "calc",
+   "question": "万科A2023年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2023/2022"
+  },
+  {
+   "id": "C445",
+   "category": "calc",
+   "question": "万科A2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2023/2022"
+  },
+  {
+   "id": "C446",
+   "category": "calc",
+   "question": "万科A2023年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2023"
+  },
+  {
+   "id": "N758",
+   "category": "numeric",
+   "question": "东方财富2023年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2023"
+  },
+  {
+   "id": "C453",
+   "category": "calc",
+   "question": "东方财富2023年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2023/2022"
+  },
+  {
+   "id": "C455",
+   "category": "calc",
+   "question": "东方财富2023年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2023"
+  },
+  {
+   "id": "N771",
+   "category": "numeric",
+   "question": "中兴通讯2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "N780",
+   "category": "numeric",
+   "question": "中国人寿2023年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2023"
+  },
+  {
+   "id": "N781",
+   "category": "numeric",
+   "question": "中国人寿2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "N782",
+   "category": "numeric",
+   "question": "中国人寿2023年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2023"
+  },
+  {
+   "id": "N808",
+   "category": "numeric",
+   "question": "中国石油2023年营业收入是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 33 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N809",
+   "category": "numeric",
+   "question": "中国石油2023年归属于上市公司股东的净利润是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 161,144.0 百万元 vs gold 161,146.0 百万元"
+  },
+  {
+   "id": "N810",
+   "category": "numeric",
+   "question": "中国石油2023年末总资产是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 18 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N811",
+   "category": "numeric",
+   "question": "中国石油2023年末归属于上市公司股东的净资产是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 1,446,410.0 百万元 vs gold 1,446,163.0 百万元"
+  },
+  {
+   "id": "N812",
+   "category": "numeric",
+   "question": "中国石油2023年基本每股收益是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 42 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C483",
+   "category": "calc",
+   "question": "中国石油2023年营业收入同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 33 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C484",
+   "category": "calc",
+   "question": "中国石油2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 42 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C485",
+   "category": "calc",
+   "question": "中国石油2023年归母净利润占营业收入的比例是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 42 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N814",
+   "category": "numeric",
+   "question": "中国神华2023年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "N815",
+   "category": "numeric",
+   "question": "中国神华2023年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2023"
+  },
+  {
+   "id": "N816",
+   "category": "numeric",
+   "question": "中国神华2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "C487",
+   "category": "calc",
+   "question": "中国神华2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2023/2022"
+  },
+  {
+   "id": "C488",
+   "category": "calc",
+   "question": "中国神华2023年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2023"
+  },
+  {
+   "id": "N824",
+   "category": "numeric",
+   "question": "中国银行2023年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "N825",
+   "category": "numeric",
+   "question": "中国银行2023年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2023"
+  },
+  {
+   "id": "N826",
+   "category": "numeric",
+   "question": "中国银行2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "C493",
+   "category": "calc",
+   "question": "中国银行2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2023/2022"
+  },
+  {
+   "id": "C494",
+   "category": "calc",
+   "question": "中国银行2023年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2023"
+  },
+  {
+   "id": "N841",
+   "category": "numeric",
+   "question": "五粮液2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "N844",
+   "category": "numeric",
+   "question": "交通银行2023年归属于上市公司股东的净利润是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [4] 与独立页码 9 不一致（交通银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N845",
+   "category": "numeric",
+   "question": "交通银行2023年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2023"
+  },
+  {
+   "id": "N846",
+   "category": "numeric",
+   "question": "交通银行2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "N847",
+   "category": "numeric",
+   "question": "交通银行2023年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2023"
+  },
+  {
+   "id": "C505",
+   "category": "calc",
+   "question": "交通银行2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [4] 与独立页码 9 不一致（交通银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C506",
+   "category": "calc",
+   "question": "交通银行2023年归母净利润占营业收入的比例是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [4] 与独立页码 9 不一致（交通银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N868",
+   "category": "numeric",
+   "question": "农业银行2023年营业收入是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 11 不一致（农业银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N869",
+   "category": "numeric",
+   "question": "农业银行2023年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "N872",
+   "category": "numeric",
+   "question": "农业银行2023年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2023"
+  },
+  {
+   "id": "C519",
+   "category": "calc",
+   "question": "农业银行2023年营业收入同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 11 不一致（农业银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C520",
+   "category": "calc",
+   "question": "农业银行2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2023/2022"
+  },
+  {
+   "id": "C521",
+   "category": "calc",
+   "question": "农业银行2023年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2023"
+  },
+  {
+   "id": "N901",
+   "category": "numeric",
+   "question": "同花顺2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "N927",
+   "category": "numeric",
+   "question": "山西汾酒2023年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2023"
+  },
+  {
+   "id": "N928",
+   "category": "numeric",
+   "question": "工商银行2023年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2023"
+  },
+  {
+   "id": "N929",
+   "category": "numeric",
+   "question": "工商银行2023年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "N930",
+   "category": "numeric",
+   "question": "工商银行2023年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2023"
+  },
+  {
+   "id": "N931",
+   "category": "numeric",
+   "question": "工商银行2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "N932",
+   "category": "numeric",
+   "question": "工商银行2023年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2023"
+  },
+  {
+   "id": "C555",
+   "category": "calc",
+   "question": "工商银行2023年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2023/2022"
+  },
+  {
+   "id": "C556",
+   "category": "calc",
+   "question": "工商银行2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2023/2022"
+  },
+  {
+   "id": "C557",
+   "category": "calc",
+   "question": "工商银行2023年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2023"
+  },
+  {
+   "id": "N936",
+   "category": "numeric",
+   "question": "平安银行2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "N937",
+   "category": "numeric",
+   "question": "平安银行2023年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2023"
+  },
+  {
+   "id": "N938",
+   "category": "numeric",
+   "question": "广发证券2023年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2023"
+  },
+  {
+   "id": "C561",
+   "category": "calc",
+   "question": "广发证券2023年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2023/2022"
+  },
+  {
+   "id": "C563",
+   "category": "calc",
+   "question": "广发证券2023年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2023"
+  },
+  {
+   "id": "N943",
+   "category": "numeric",
+   "question": "建设银行2023年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2023"
+  },
+  {
+   "id": "N944",
+   "category": "numeric",
+   "question": "建设银行2023年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2023"
+  },
+  {
+   "id": "N945",
+   "category": "numeric",
+   "question": "建设银行2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "C564",
+   "category": "calc",
+   "question": "建设银行2023年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2023/2022"
+  },
+  {
+   "id": "N955",
+   "category": "numeric",
+   "question": "恒生电子2023年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 0.75 元/股 vs gold 0.57 元/股"
+  },
+  {
+   "id": "N964",
+   "category": "numeric",
+   "question": "新华保险2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "N965",
+   "category": "numeric",
+   "question": "新华保险2023年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2023"
+  },
+  {
+   "id": "N975",
+   "category": "numeric",
+   "question": "比亚迪2023年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 10.32 元/股 vs gold 5.71 元/股"
+  },
+  {
+   "id": "N994",
+   "category": "numeric",
+   "question": "洋河股份2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "N1018",
+   "category": "numeric",
+   "question": "海螺水泥2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "N1080",
+   "category": "numeric",
+   "question": "长春高新2023年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "N1082",
+   "category": "numeric",
+   "question": "长春高新2023年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2023"
+  },
+  {
+   "id": "C646",
+   "category": "calc",
+   "question": "长春高新2023年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2023/2022"
+  },
+  {
+   "id": "C647",
+   "category": "calc",
+   "question": "长春高新2023年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2023"
+  },
+  {
+   "id": "N1128",
+   "category": "numeric",
+   "question": "东方财富2024年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2024"
+  },
+  {
+   "id": "C675",
+   "category": "calc",
+   "question": "东方财富2024年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2024/2023"
+  },
+  {
+   "id": "C677",
+   "category": "calc",
+   "question": "东方财富2024年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2024"
+  },
+  {
+   "id": "N1141",
+   "category": "numeric",
+   "question": "中兴通讯2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "N1150",
+   "category": "numeric",
+   "question": "中国人寿2024年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2024"
+  },
+  {
+   "id": "N1151",
+   "category": "numeric",
+   "question": "中国人寿2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "N1152",
+   "category": "numeric",
+   "question": "中国人寿2024年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2024"
+  },
+  {
+   "id": "N1178",
+   "category": "numeric",
+   "question": "中国石油2024年营业收入是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 35 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N1179",
+   "category": "numeric",
+   "question": "中国石油2024年归属于上市公司股东的净利润是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 164,676.0 百万元 vs gold 164,684.0 百万元"
+  },
+  {
+   "id": "N1180",
+   "category": "numeric",
+   "question": "中国石油2024年末总资产是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 20 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N1181",
+   "category": "numeric",
+   "question": "中国石油2024年末归属于上市公司股东的净资产是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 1,515,371.0 百万元 vs gold 1,515,132.0 百万元"
+  },
+  {
+   "id": "N1182",
+   "category": "numeric",
+   "question": "中国石油2024年基本每股收益是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 44 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C705",
+   "category": "calc",
+   "question": "中国石油2024年营业收入同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 35 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C706",
+   "category": "calc",
+   "question": "中国石油2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 44 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C707",
+   "category": "calc",
+   "question": "中国石油2024年归母净利润占营业收入的比例是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 44 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N1184",
+   "category": "numeric",
+   "question": "中国神华2024年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2024"
+  },
+  {
+   "id": "N1185",
+   "category": "numeric",
+   "question": "中国神华2024年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2024"
+  },
+  {
+   "id": "N1186",
+   "category": "numeric",
+   "question": "中国神华2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "C709",
+   "category": "calc",
+   "question": "中国神华2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2024/2023"
+  },
+  {
+   "id": "C710",
+   "category": "calc",
+   "question": "中国神华2024年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2024"
+  },
+  {
+   "id": "N1194",
+   "category": "numeric",
+   "question": "中国银行2024年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2024"
+  },
+  {
+   "id": "N1195",
+   "category": "numeric",
+   "question": "中国银行2024年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2024"
+  },
+  {
+   "id": "N1196",
+   "category": "numeric",
+   "question": "中国银行2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "C715",
+   "category": "calc",
+   "question": "中国银行2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2024/2023"
+  },
+  {
+   "id": "C716",
+   "category": "calc",
+   "question": "中国银行2024年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2024"
+  },
+  {
+   "id": "N1212",
+   "category": "numeric",
+   "question": "五粮液2024年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 8.2062 元/股 vs gold 7.783 元/股"
+  },
+  {
+   "id": "N1214",
+   "category": "numeric",
+   "question": "交通银行2024年归属于上市公司股东的净利润是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N1216",
+   "category": "numeric",
+   "question": "交通银行2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "C727",
+   "category": "calc",
+   "question": "交通银行2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C728",
+   "category": "calc",
+   "question": "交通银行2024年归母净利润占营业收入的比例是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N1233",
+   "category": "numeric",
+   "question": "兴业银行2024年归属于上市公司股东的净利润是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [5] 与独立页码 12 不一致（兴业银行2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N1235",
+   "category": "numeric",
+   "question": "兴业银行2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "N1236",
+   "category": "numeric",
+   "question": "兴业银行2024年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2024"
+  },
+  {
+   "id": "C739",
+   "category": "calc",
+   "question": "兴业银行2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [5] 与独立页码 12 不一致（兴业银行2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C740",
+   "category": "calc",
+   "question": "兴业银行2024年归母净利润占营业收入的比例是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [12] 与独立页码 4 不一致（兴业银行2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N1238",
+   "category": "numeric",
+   "question": "农业银行2024年归属于上市公司股东的净利润是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 282,083.0 元 vs gold 282,083.0 百万元"
+  },
+  {
+   "id": "N1241",
+   "category": "numeric",
+   "question": "农业银行2024年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 0.75 元/股 vs gold 0.72 元/股"
+  },
+  {
+   "id": "C743",
+   "category": "calc",
+   "question": "农业银行2024年归母净利润占营业收入的比例是多少？",
+   "status": "value_mismatch",
+   "detail": "独立占比 0.00% vs gold 39.70%"
+  },
+  {
+   "id": "N1256",
+   "category": "numeric",
+   "question": "华泰证券2024年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2024"
+  },
+  {
+   "id": "N1273",
+   "category": "numeric",
+   "question": "国泰君安2024年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2024"
+  },
+  {
+   "id": "N1275",
+   "category": "numeric",
+   "question": "国泰君安2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "C763",
+   "category": "calc",
+   "question": "国泰君安2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2024/2023"
+  },
+  {
+   "id": "C764",
+   "category": "calc",
+   "question": "国泰君安2024年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2024"
+  },
+  {
+   "id": "N1300",
+   "category": "numeric",
+   "question": "工商银行2024年末归属于上市公司股东的净资产是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 3,969,841.0 元 vs gold 3,969,841.0 百万元"
+  },
+  {
+   "id": "N1301",
+   "category": "numeric",
+   "question": "工商银行2024年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2024"
+  },
+  {
+   "id": "N1305",
+   "category": "numeric",
+   "question": "平安银行2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "N1306",
+   "category": "numeric",
+   "question": "平安银行2024年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2024"
+  },
+  {
+   "id": "N1307",
+   "category": "numeric",
+   "question": "广发证券2024年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2024"
+  },
+  {
+   "id": "C783",
+   "category": "calc",
+   "question": "广发证券2024年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2024/2023"
+  },
+  {
+   "id": "C785",
+   "category": "calc",
+   "question": "广发证券2024年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2024"
+  },
+  {
+   "id": "N1316",
+   "category": "numeric",
+   "question": "建设银行2024年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2024"
+  },
+  {
+   "id": "N1335",
+   "category": "numeric",
+   "question": "新华保险2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "N1336",
+   "category": "numeric",
+   "question": "新华保险2024年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2024"
+  },
+  {
+   "id": "N1355",
+   "category": "numeric",
+   "question": "汇川技术2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "N1367",
+   "category": "numeric",
+   "question": "洛阳钼业2024年营业收入是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 213,028,664,834.79 元 vs gold 213,000,000,000.0 元"
+  },
+  {
+   "id": "C819",
+   "category": "calc",
+   "question": "洛阳钼业2024年营业收入同比增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立同比 14.37% vs gold 1521428571328.57%"
+  },
+  {
+   "id": "C820",
+   "category": "calc",
+   "question": "洛阳钼业2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立同比 64.03% vs gold 21093749900.00%"
+  },
+  {
+   "id": "N1379",
+   "category": "numeric",
+   "question": "海康威视2024年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2024"
+  },
+  {
+   "id": "N1380",
+   "category": "numeric",
+   "question": "海康威视2024年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2024"
+  },
+  {
+   "id": "N1381",
+   "category": "numeric",
+   "question": "海康威视2024年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2024"
+  },
+  {
+   "id": "N1382",
+   "category": "numeric",
+   "question": "海康威视2024年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2024"
+  },
+  {
+   "id": "N1383",
+   "category": "numeric",
+   "question": "海康威视2024年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2024"
+  },
+  {
+   "id": "C827",
+   "category": "calc",
+   "question": "海康威视2024年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2024/2023"
+  },
+  {
+   "id": "C828",
+   "category": "calc",
+   "question": "海康威视2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2024/2023"
+  },
+  {
+   "id": "C829",
+   "category": "calc",
+   "question": "海康威视2024年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2024"
+  },
+  {
+   "id": "N1384",
+   "category": "numeric",
+   "question": "海螺水泥2024年营业收入是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 141,157,207.0 千元 vs gold 91,029,615.0 千元"
+  },
+  {
+   "id": "N1385",
+   "category": "numeric",
+   "question": "海螺水泥2024年归属于上市公司股东的净利润是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 10,427,552.0 千元 vs gold 7,696,118.0 千元"
+  },
+  {
+   "id": "N1388",
+   "category": "numeric",
+   "question": "海螺水泥2024年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 1.97 元/股 vs gold 1.46 元/股"
+  },
+  {
+   "id": "C830",
+   "category": "calc",
+   "question": "海螺水泥2024年营业收入同比增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立同比 6.81% vs gold -35.51%"
+  },
+  {
+   "id": "C831",
+   "category": "calc",
+   "question": "海螺水泥2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立同比 -33.48% vs gold -26.19%"
+  },
+  {
+   "id": "C832",
+   "category": "calc",
+   "question": "海螺水泥2024年归母净利润占营业收入的比例是多少？",
+   "status": "value_mismatch",
+   "detail": "独立占比 7.39% vs gold 8.45%"
+  },
+  {
+   "id": "N1440",
+   "category": "numeric",
+   "question": "通威股份2024年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2024"
+  },
+  {
+   "id": "N1443",
+   "category": "numeric",
+   "question": "通威股份2024年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2024"
+  },
+  {
+   "id": "C864",
+   "category": "calc",
+   "question": "通威股份2024年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2024/2023"
+  },
+  {
+   "id": "C865",
+   "category": "calc",
+   "question": "通威股份2024年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2024"
+  },
+  {
+   "id": "N1494",
+   "category": "numeric",
+   "question": "东方财富2025年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2025"
+  },
+  {
+   "id": "C896",
+   "category": "calc",
+   "question": "东方财富2025年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2025/2024"
+  },
+  {
+   "id": "C898",
+   "category": "calc",
+   "question": "东方财富2025年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2025"
+  },
+  {
+   "id": "N1507",
+   "category": "numeric",
+   "question": "中兴通讯2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "N1516",
+   "category": "numeric",
+   "question": "中国人寿2025年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2025"
+  },
+  {
+   "id": "N1517",
+   "category": "numeric",
+   "question": "中国人寿2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "N1518",
+   "category": "numeric",
+   "question": "中国人寿2025年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2025"
+  },
+  {
+   "id": "N1523",
+   "category": "numeric",
+   "question": "中国太保2025年基本每股收益是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [14] 与独立页码 4 不一致（中国太保2025年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N1550",
+   "category": "numeric",
+   "question": "中国神华2025年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "N1551",
+   "category": "numeric",
+   "question": "中国神华2025年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2025"
+  },
+  {
+   "id": "N1552",
+   "category": "numeric",
+   "question": "中国神华2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "C930",
+   "category": "calc",
+   "question": "中国神华2025年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2025/2024"
+  },
+  {
+   "id": "C931",
+   "category": "calc",
+   "question": "中国神华2025年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2025"
+  },
+  {
+   "id": "N1555",
+   "category": "numeric",
+   "question": "中国移动2025年归属于上市公司股东的净利润是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 137,095.0 元 vs gold 137,095.0 百万元"
+  },
+  {
+   "id": "N1558",
+   "category": "numeric",
+   "question": "中国移动2025年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 6.35 元/股 vs gold 6.45 元/股"
+  },
+  {
+   "id": "C933",
+   "category": "calc",
+   "question": "中国移动2025年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [7] 与独立页码 20 不一致（中国移动2025年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C934",
+   "category": "calc",
+   "question": "中国移动2025年归母净利润占营业收入的比例是多少？",
+   "status": "value_mismatch",
+   "detail": "独立占比 0.00% vs gold 13.05%"
+  },
+  {
+   "id": "N1560",
+   "category": "numeric",
+   "question": "中国银行2025年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "N1561",
+   "category": "numeric",
+   "question": "中国银行2025年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2025"
+  },
+  {
+   "id": "N1562",
+   "category": "numeric",
+   "question": "中国银行2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "C936",
+   "category": "calc",
+   "question": "中国银行2025年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2025/2024"
+  },
+  {
+   "id": "C937",
+   "category": "calc",
+   "question": "中国银行2025年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2025"
+  },
+  {
+   "id": "N1580",
+   "category": "numeric",
+   "question": "交通银行2025年归属于上市公司股东的净利润是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2025年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N1581",
+   "category": "numeric",
+   "question": "交通银行2025年末总资产是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 15,548,388.0 元 vs gold 15,548,388.0 百万元"
+  },
+  {
+   "id": "N1582",
+   "category": "numeric",
+   "question": "交通银行2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "N1583",
+   "category": "numeric",
+   "question": "交通银行2025年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2025"
+  },
+  {
+   "id": "C948",
+   "category": "calc",
+   "question": "交通银行2025年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2025年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C949",
+   "category": "calc",
+   "question": "交通银行2025年归母净利润占营业收入的比例是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2025年年度报告摘要.pdf）"
+  },
+  {
+   "id": "N1602",
+   "category": "numeric",
+   "question": "兴业银行2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "N1608",
+   "category": "numeric",
+   "question": "农业银行2025年基本每股收益是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 0.78 元/股 vs gold 0.75 元/股"
+  },
+  {
+   "id": "N1640",
+   "category": "numeric",
+   "question": "国泰君安2025年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "N1642",
+   "category": "numeric",
+   "question": "国泰君安2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "C984",
+   "category": "calc",
+   "question": "国泰君安2025年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2025/2024"
+  },
+  {
+   "id": "C985",
+   "category": "calc",
+   "question": "国泰君安2025年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2025"
+  },
+  {
+   "id": "N1667",
+   "category": "numeric",
+   "question": "工商银行2025年末归属于上市公司股东的净资产是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 4,244,259.0 元 vs gold 4,244,259.0 百万元"
+  },
+  {
+   "id": "N1672",
+   "category": "numeric",
+   "question": "平安银行2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "N1673",
+   "category": "numeric",
+   "question": "平安银行2025年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2025"
+  },
+  {
+   "id": "N1674",
+   "category": "numeric",
+   "question": "广发证券2025年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2025"
+  },
+  {
+   "id": "C1004",
+   "category": "calc",
+   "question": "广发证券2025年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2025/2024"
+  },
+  {
+   "id": "C1006",
+   "category": "calc",
+   "question": "广发证券2025年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2025"
+  },
+  {
+   "id": "N1679",
+   "category": "numeric",
+   "question": "建设银行2025年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2025"
+  },
+  {
+   "id": "N1680",
+   "category": "numeric",
+   "question": "建设银行2025年归属于上市公司股东的净利润是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 338,906.0 元 vs gold 338,906.0 百万元"
+  },
+  {
+   "id": "N1681",
+   "category": "numeric",
+   "question": "建设银行2025年末总资产是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 45,631,818.0 元 vs gold 45,631,818.0 百万元"
+  },
+  {
+   "id": "N1682",
+   "category": "numeric",
+   "question": "建设银行2025年末归属于上市公司股东的净资产是多少？",
+   "status": "value_mismatch",
+   "detail": "独立值 3,663,411.0 元 vs gold 3,663,411.0 百万元"
+  },
+  {
+   "id": "N1683",
+   "category": "numeric",
+   "question": "建设银行2025年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2025"
+  },
+  {
+   "id": "C1007",
+   "category": "calc",
+   "question": "建设银行2025年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2025/2024"
+  },
+  {
+   "id": "C1009",
+   "category": "calc",
+   "question": "建设银行2025年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2025"
+  },
+  {
+   "id": "N1702",
+   "category": "numeric",
+   "question": "新华保险2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "N1703",
+   "category": "numeric",
+   "question": "新华保险2025年基本每股收益是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 基本每股收益@2025"
+  },
+  {
+   "id": "N1779",
+   "category": "numeric",
+   "question": "紫金矿业2025年营业收入是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 营业收入@2025"
+  },
+  {
+   "id": "N1780",
+   "category": "numeric",
+   "question": "紫金矿业2025年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "N1782",
+   "category": "numeric",
+   "question": "紫金矿业2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "C1067",
+   "category": "calc",
+   "question": "紫金矿业2025年营业收入同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 营业收入 2025/2024"
+  },
+  {
+   "id": "C1068",
+   "category": "calc",
+   "question": "紫金矿业2025年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2025/2024"
+  },
+  {
+   "id": "C1069",
+   "category": "calc",
+   "question": "紫金矿业2025年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2025"
+  },
+  {
+   "id": "N1800",
+   "category": "numeric",
+   "question": "迈瑞医疗2025年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "N1801",
+   "category": "numeric",
+   "question": "迈瑞医疗2025年末总资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 总资产@2025"
+  },
+  {
+   "id": "N1802",
+   "category": "numeric",
+   "question": "迈瑞医疗2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "C1080",
+   "category": "calc",
+   "question": "迈瑞医疗2025年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2025/2024"
+  },
+  {
+   "id": "C1081",
+   "category": "calc",
+   "question": "迈瑞医疗2025年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2025"
+  },
+  {
+   "id": "N1825",
+   "category": "numeric",
+   "question": "陕西煤业2025年归属于上市公司股东的净利润是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "N1827",
+   "category": "numeric",
+   "question": "陕西煤业2025年末归属于上市公司股东的净资产是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取未命中 归属于上市公司股东的净资产@2025"
+  },
+  {
+   "id": "C1095",
+   "category": "calc",
+   "question": "陕西煤业2025年归属于上市公司股东的净利润同比增长率是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺 归属于上市公司股东的净利润 2025/2024"
+  },
+  {
+   "id": "C1096",
+   "category": "calc",
+   "question": "陕西煤业2025年归母净利润占营业收入的比例是多少？",
+   "status": "indep_missing",
+   "detail": "独立抽取缺分子/分母 @2025"
+  },
+  {
+   "id": "X006",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2021年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 缺 营业收入@2021"
+  },
+  {
+   "id": "X009",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2021年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 同比缺数"
+  },
+  {
+   "id": "X010",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2021年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 占比缺数"
+  },
+  {
+   "id": "X013",
+   "category": "factual",
+   "question": "中兴通讯、中国中车和中国人寿2021年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国人寿 缺 总资产@2021"
+  },
+  {
+   "id": "X027",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2021年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 缺 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "X028",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2021年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 缺 总资产@2021"
+  },
+  {
+   "id": "X030",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2021年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 占比缺数"
+  },
+  {
+   "id": "X037",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2021年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "京东方A 缺 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "X038",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2021年末总资产哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [11] 与独立页码 3 不一致（交通银行2021年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X040",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2021年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "京东方A 占比缺数"
+  },
+  {
+   "id": "X052",
+   "category": "factual",
+   "question": "双汇发展、古井贡酒和同花顺2021年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "双汇发展 缺 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "X055",
+   "category": "factual",
+   "question": "双汇发展、古井贡酒和同花顺2021年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "双汇发展 占比缺数"
+  },
+  {
+   "id": "X058",
+   "category": "factual",
+   "question": "国泰君安、宁德时代和宁波银行2021年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "宁波银行 缺 总资产@2021"
+  },
+  {
+   "id": "X066",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2021年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 缺 营业收入@2021"
+  },
+  {
+   "id": "X069",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2021年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 同比缺数"
+  },
+  {
+   "id": "X070",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2021年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 占比缺数"
+  },
+  {
+   "id": "X095",
+   "category": "factual",
+   "question": "爱尔眼科、片仔癀和牧原股份2021年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "牧原股份 缺 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "X098",
+   "category": "factual",
+   "question": "爱尔眼科、片仔癀和牧原股份2021年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "牧原股份 占比缺数"
+  },
+  {
+   "id": "X100",
+   "category": "factual",
+   "question": "科大讯飞、立讯精密和紫金矿业2021年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "紫金矿业 缺 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "X103",
+   "category": "factual",
+   "question": "科大讯飞、立讯精密和紫金矿业2021年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "紫金矿业 占比缺数"
+  },
+  {
+   "id": "X109",
+   "category": "factual",
+   "question": "迈瑞医疗、通威股份和金山办公2021年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "金山办公 缺 营业收入@2021"
+  },
+  {
+   "id": "X110",
+   "category": "factual",
+   "question": "迈瑞医疗、通威股份和金山办公2021年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "金山办公 缺 归属于上市公司股东的净利润@2021"
+  },
+  {
+   "id": "X112",
+   "category": "factual",
+   "question": "迈瑞医疗、通威股份和金山办公2021年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "金山办公 同比缺数"
+  },
+  {
+   "id": "X113",
+   "category": "factual",
+   "question": "迈瑞医疗、通威股份和金山办公2021年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "金山办公 占比缺数"
+  },
+  {
+   "id": "X150",
+   "category": "factual",
+   "question": "东方财富、中信证券和中兴通讯2022年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 缺 营业收入@2022"
+  },
+  {
+   "id": "X153",
+   "category": "factual",
+   "question": "东方财富、中信证券和中兴通讯2022年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 同比缺数"
+  },
+  {
+   "id": "X154",
+   "category": "factual",
+   "question": "东方财富、中信证券和中兴通讯2022年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 占比缺数"
+  },
+  {
+   "id": "X155",
+   "category": "factual",
+   "question": "中国中车、中国人寿和中国太保2022年营业收入哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 16 不一致（中国太保2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X157",
+   "category": "factual",
+   "question": "中国中车、中国人寿和中国太保2022年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国人寿 缺 总资产@2022"
+  },
+  {
+   "id": "X158",
+   "category": "factual",
+   "question": "中国中车、中国人寿和中国太保2022年营业收入同比增长率哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 16 不一致（中国太保2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X166",
+   "category": "factual",
+   "question": "中国石化、中国石油和中国神华2022年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 缺 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "X167",
+   "category": "factual",
+   "question": "中国石化、中国石油和中国神华2022年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 缺 总资产@2022"
+  },
+  {
+   "id": "X169",
+   "category": "factual",
+   "question": "中国石化、中国石油和中国神华2022年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 占比缺数"
+  },
+  {
+   "id": "X171",
+   "category": "factual",
+   "question": "中国移动、中国银行和中芯国际2022年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国银行 缺 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "X172",
+   "category": "factual",
+   "question": "中国移动、中国银行和中芯国际2022年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国银行 缺 总资产@2022"
+  },
+  {
+   "id": "X174",
+   "category": "factual",
+   "question": "中国移动、中国银行和中芯国际2022年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国银行 占比缺数"
+  },
+  {
+   "id": "X176",
+   "category": "factual",
+   "question": "云南白药、五粮液和交通银行2022年归属于上市公司股东的净利润哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X179",
+   "category": "factual",
+   "question": "云南白药、五粮液和交通银行2022年归母净利润占营业收入的比例哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X202",
+   "category": "factual",
+   "question": "宁德时代、宁波银行和宝钢股份2022年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "宁波银行 缺 总资产@2022"
+  },
+  {
+   "id": "X210",
+   "category": "factual",
+   "question": "广发证券、建设银行和恒瑞医药2022年营业收入哪家最高？",
+   "status": "value_mismatch",
+   "detail": "独立 winner=恒瑞医药 vs gold=广发证券"
+  },
+  {
+   "id": "X212",
+   "category": "factual",
+   "question": "广发证券、建设银行和恒瑞医药2022年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 缺 总资产@2022"
+  },
+  {
+   "id": "X214",
+   "category": "factual",
+   "question": "广发证券、建设银行和恒瑞医药2022年归母净利润占营业收入的比例哪家最高？",
+   "status": "value_mismatch",
+   "detail": "独立 winner=广发证券 vs gold=建设银行"
+  },
+  {
+   "id": "X215",
+   "category": "factual",
+   "question": "恒生电子、招商银行和新华保险2022年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "新华保险 缺 营业收入@2022"
+  },
+  {
+   "id": "X217",
+   "category": "factual",
+   "question": "恒生电子、招商银行和新华保险2022年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "新华保险 缺 总资产@2022"
+  },
+  {
+   "id": "X218",
+   "category": "factual",
+   "question": "恒生电子、招商银行和新华保险2022年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "新华保险 同比缺数"
+  },
+  {
+   "id": "X219",
+   "category": "factual",
+   "question": "恒生电子、招商银行和新华保险2022年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "新华保险 占比缺数"
+  },
+  {
+   "id": "X226",
+   "category": "factual",
+   "question": "汇川技术、泸州老窖和洋河股份2022年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "汇川技术 缺 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "X227",
+   "category": "factual",
+   "question": "汇川技术、泸州老窖和洋河股份2022年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "汇川技术 缺 总资产@2022"
+  },
+  {
+   "id": "X229",
+   "category": "factual",
+   "question": "汇川技术、泸州老窖和洋河股份2022年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "汇川技术 占比缺数"
+  },
+  {
+   "id": "X230",
+   "category": "factual",
+   "question": "洛阳钼业、海天味业和海尔智家2022年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "海尔智家 缺 营业收入@2022"
+  },
+  {
+   "id": "X231",
+   "category": "factual",
+   "question": "洛阳钼业、海天味业和海尔智家2022年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "海尔智家 缺 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "X232",
+   "category": "factual",
+   "question": "洛阳钼业、海天味业和海尔智家2022年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "海尔智家 缺 总资产@2022"
+  },
+  {
+   "id": "X233",
+   "category": "factual",
+   "question": "洛阳钼业、海天味业和海尔智家2022年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "海尔智家 同比缺数"
+  },
+  {
+   "id": "X234",
+   "category": "factual",
+   "question": "洛阳钼业、海天味业和海尔智家2022年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "海尔智家 占比缺数"
+  },
+  {
+   "id": "X246",
+   "category": "factual",
+   "question": "立讯精密、紫金矿业和美的集团2022年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "立讯精密 缺 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "X247",
+   "category": "factual",
+   "question": "立讯精密、紫金矿业和美的集团2022年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "美的集团 缺 总资产@2022"
+  },
+  {
+   "id": "X249",
+   "category": "factual",
+   "question": "立讯精密、紫金矿业和美的集团2022年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "立讯精密 占比缺数"
+  },
+  {
+   "id": "X265",
+   "category": "factual",
+   "question": "韦尔股份和顺丰控股2022年营业收入哪家更高？",
+   "status": "indep_missing",
+   "detail": "顺丰控股 缺 营业收入@2022"
+  },
+  {
+   "id": "X266",
+   "category": "factual",
+   "question": "韦尔股份和顺丰控股2022年归属于上市公司股东的净利润哪家更高？",
+   "status": "indep_missing",
+   "detail": "顺丰控股 缺 归属于上市公司股东的净利润@2022"
+  },
+  {
+   "id": "X291",
+   "category": "factual",
+   "question": "万华化学、万科A和三一重工2023年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "万华化学 缺 营业收入@2023"
+  },
+  {
+   "id": "X292",
+   "category": "factual",
+   "question": "万华化学、万科A和三一重工2023年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "万华化学 缺 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "X294",
+   "category": "factual",
+   "question": "万华化学、万科A和三一重工2023年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "万华化学 同比缺数"
+  },
+  {
+   "id": "X295",
+   "category": "factual",
+   "question": "万华化学、万科A和三一重工2023年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "万华化学 占比缺数"
+  },
+  {
+   "id": "X296",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2023年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 缺 营业收入@2023"
+  },
+  {
+   "id": "X299",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2023年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 同比缺数"
+  },
+  {
+   "id": "X300",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2023年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 占比缺数"
+  },
+  {
+   "id": "X303",
+   "category": "factual",
+   "question": "中兴通讯、中国中车和中国人寿2023年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国人寿 缺 总资产@2023"
+  },
+  {
+   "id": "X311",
+   "category": "factual",
+   "question": "中国电信、中国石化和中国石油2023年营业收入哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 33 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X312",
+   "category": "factual",
+   "question": "中国电信、中国石化和中国石油2023年归属于上市公司股东的净利润哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 42 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X313",
+   "category": "factual",
+   "question": "中国电信、中国石化和中国石油2023年末总资产哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 18 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X314",
+   "category": "factual",
+   "question": "中国电信、中国石化和中国石油2023年营业收入同比增长率哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 33 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X315",
+   "category": "factual",
+   "question": "中国电信、中国石化和中国石油2023年归母净利润占营业收入的比例哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 42 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X317",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2023年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 缺 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "X318",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2023年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 缺 总资产@2023"
+  },
+  {
+   "id": "X320",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2023年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 占比缺数"
+  },
+  {
+   "id": "X327",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2023年归属于上市公司股东的净利润哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [4] 与独立页码 9 不一致（交通银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X328",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2023年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "交通银行 缺 总资产@2023"
+  },
+  {
+   "id": "X330",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2023年归母净利润占营业收入的比例哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [4] 与独立页码 9 不一致（交通银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X331",
+   "category": "factual",
+   "question": "保利发展、兴业银行和农业银行2023年营业收入哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 11 不一致（农业银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X332",
+   "category": "factual",
+   "question": "保利发展、兴业银行和农业银行2023年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "农业银行 缺 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "X334",
+   "category": "factual",
+   "question": "保利发展、兴业银行和农业银行2023年营业收入同比增长率哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 11 不一致（农业银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X335",
+   "category": "factual",
+   "question": "保利发展、兴业银行和农业银行2023年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "农业银行 占比缺数"
+  },
+  {
+   "id": "X351",
+   "category": "factual",
+   "question": "宝钢股份、山西汾酒和工商银行2023年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "工商银行 缺 营业收入@2023"
+  },
+  {
+   "id": "X352",
+   "category": "factual",
+   "question": "宝钢股份、山西汾酒和工商银行2023年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "工商银行 缺 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "X353",
+   "category": "factual",
+   "question": "宝钢股份、山西汾酒和工商银行2023年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "工商银行 缺 总资产@2023"
+  },
+  {
+   "id": "X354",
+   "category": "factual",
+   "question": "宝钢股份、山西汾酒和工商银行2023年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "工商银行 同比缺数"
+  },
+  {
+   "id": "X355",
+   "category": "factual",
+   "question": "宝钢股份、山西汾酒和工商银行2023年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "工商银行 占比缺数"
+  },
+  {
+   "id": "X356",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2023年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 缺 营业收入@2023"
+  },
+  {
+   "id": "X357",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2023年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "建设银行 缺 总资产@2023"
+  },
+  {
+   "id": "X358",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2023年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 同比缺数"
+  },
+  {
+   "id": "X405",
+   "category": "factual",
+   "question": "长春高新、长江电力和陕西煤业2023年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "长春高新 缺 归属于上市公司股东的净利润@2023"
+  },
+  {
+   "id": "X408",
+   "category": "factual",
+   "question": "长春高新、长江电力和陕西煤业2023年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "长春高新 占比缺数"
+  },
+  {
+   "id": "X416",
+   "category": "factual",
+   "question": "工商银行和建设银行2023年营业收入哪家更高？",
+   "status": "indep_missing",
+   "detail": "工商银行 缺 营业收入@2023"
+  },
+  {
+   "id": "X417",
+   "category": "factual",
+   "question": "工商银行和建设银行2023年营业收入同比增长率哪家更高？",
+   "status": "indep_missing",
+   "detail": "工商银行 同比缺数"
+  },
+  {
+   "id": "X418",
+   "category": "factual",
+   "question": "中国石油和中国石化2023年营业收入哪家更高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 33 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X419",
+   "category": "factual",
+   "question": "中国石油和中国石化2023年营业收入同比增长率哪家更高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 33 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X443",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2024年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 缺 营业收入@2024"
+  },
+  {
+   "id": "X446",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2024年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 同比缺数"
+  },
+  {
+   "id": "X447",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2024年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 占比缺数"
+  },
+  {
+   "id": "X450",
+   "category": "factual",
+   "question": "中兴通讯、中国中车和中国人寿2024年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国人寿 缺 总资产@2024"
+  },
+  {
+   "id": "X458",
+   "category": "factual",
+   "question": "中国电信、中国石化和中国石油2024年营业收入哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 35 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X459",
+   "category": "factual",
+   "question": "中国电信、中国石化和中国石油2024年归属于上市公司股东的净利润哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 44 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X460",
+   "category": "factual",
+   "question": "中国电信、中国石化和中国石油2024年末总资产哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 20 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X461",
+   "category": "factual",
+   "question": "中国电信、中国石化和中国石油2024年营业收入同比增长率哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 35 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X462",
+   "category": "factual",
+   "question": "中国电信、中国石化和中国石油2024年归母净利润占营业收入的比例哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 44 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X464",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2024年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 缺 归属于上市公司股东的净利润@2024"
+  },
+  {
+   "id": "X465",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2024年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 缺 总资产@2024"
+  },
+  {
+   "id": "X467",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2024年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 占比缺数"
+  },
+  {
+   "id": "X474",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2024年归属于上市公司股东的净利润哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X477",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2024年归母净利润占营业收入的比例哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X479",
+   "category": "factual",
+   "question": "保利发展、兴业银行和农业银行2024年归属于上市公司股东的净利润哪家最高？",
+   "status": "value_mismatch",
+   "detail": "独立 winner=兴业银行 vs gold=农业银行"
+  },
+  {
+   "id": "X482",
+   "category": "factual",
+   "question": "保利发展、兴业银行和农业银行2024年归母净利润占营业收入的比例哪家最高？",
+   "status": "value_mismatch",
+   "detail": "独立 winner=兴业银行 vs gold=农业银行"
+  },
+  {
+   "id": "X494",
+   "category": "factual",
+   "question": "国泰君安、宁德时代和宁波银行2024年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "国泰君安 缺 归属于上市公司股东的净利润@2024"
+  },
+  {
+   "id": "X497",
+   "category": "factual",
+   "question": "国泰君安、宁德时代和宁波银行2024年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "国泰君安 占比缺数"
+  },
+  {
+   "id": "X503",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2024年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 缺 营业收入@2024"
+  },
+  {
+   "id": "X506",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2024年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 同比缺数"
+  },
+  {
+   "id": "X507",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2024年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 占比缺数"
+  },
+  {
+   "id": "X523",
+   "category": "factual",
+   "question": "洋河股份、洛阳钼业和海天味业2024年营业收入哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [5] 与独立页码 13 不一致（洛阳钼业2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X524",
+   "category": "factual",
+   "question": "洋河股份、洛阳钼业和海天味业2024年归属于上市公司股东的净利润哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [5] 与独立页码 13 不一致（洛阳钼业2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X526",
+   "category": "factual",
+   "question": "洋河股份、洛阳钼业和海天味业2024年营业收入同比增长率哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [5] 与独立页码 13 不一致（洛阳钼业2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X527",
+   "category": "factual",
+   "question": "洋河股份、洛阳钼业和海天味业2024年归母净利润占营业收入的比例哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [5] 与独立页码 13 不一致（洛阳钼业2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X528",
+   "category": "factual",
+   "question": "海尔智家、海康威视和海螺水泥2024年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "海康威视 缺 营业收入@2024"
+  },
+  {
+   "id": "X529",
+   "category": "factual",
+   "question": "海尔智家、海康威视和海螺水泥2024年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "海康威视 缺 归属于上市公司股东的净利润@2024"
+  },
+  {
+   "id": "X530",
+   "category": "factual",
+   "question": "海尔智家、海康威视和海螺水泥2024年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "海康威视 缺 总资产@2024"
+  },
+  {
+   "id": "X531",
+   "category": "factual",
+   "question": "海尔智家、海康威视和海螺水泥2024年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "海康威视 同比缺数"
+  },
+  {
+   "id": "X532",
+   "category": "factual",
+   "question": "海尔智家、海康威视和海螺水泥2024年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "海康威视 占比缺数"
+  },
+  {
+   "id": "X549",
+   "category": "factual",
+   "question": "迈瑞医疗、通威股份和金山办公2024年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "通威股份 缺 归属于上市公司股东的净利润@2024"
+  },
+  {
+   "id": "X552",
+   "category": "factual",
+   "question": "迈瑞医疗、通威股份和金山办公2024年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "通威股份 占比缺数"
+  },
+  {
+   "id": "X564",
+   "category": "factual",
+   "question": "中国石油和中国石化2024年营业收入哪家更高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 35 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X565",
+   "category": "factual",
+   "question": "中国石油和中国石化2024年营业收入同比增长率哪家更高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 35 不一致（中国石油2024年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X570",
+   "category": "factual",
+   "question": "海康威视和中兴通讯2024年营业收入哪家更高？",
+   "status": "indep_missing",
+   "detail": "海康威视 缺 营业收入@2024"
+  },
+  {
+   "id": "X571",
+   "category": "factual",
+   "question": "海康威视和中兴通讯2024年营业收入同比增长率哪家更高？",
+   "status": "indep_missing",
+   "detail": "海康威视 同比缺数"
+  },
+  {
+   "id": "X589",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2025年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 缺 营业收入@2025"
+  },
+  {
+   "id": "X592",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2025年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 同比缺数"
+  },
+  {
+   "id": "X593",
+   "category": "factual",
+   "question": "上汽集团、东方财富和中信证券2025年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "东方财富 占比缺数"
+  },
+  {
+   "id": "X596",
+   "category": "factual",
+   "question": "中兴通讯、中国中车和中国人寿2025年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国人寿 缺 总资产@2025"
+  },
+  {
+   "id": "X610",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2025年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 缺 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "X611",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2025年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 缺 总资产@2025"
+  },
+  {
+   "id": "X613",
+   "category": "factual",
+   "question": "中国神华、中国移动和中国银行2025年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "中国神华 占比缺数"
+  },
+  {
+   "id": "X620",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2025年归属于上市公司股东的净利润哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2025年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X621",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2025年末总资产哪家最高？",
+   "status": "value_mismatch",
+   "detail": "独立 winner=京东方A vs gold=交通银行"
+  },
+  {
+   "id": "X623",
+   "category": "factual",
+   "question": "交通银行、京东方A和伊利股份2025年归母净利润占营业收入的比例哪家最高？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 9 不一致（交通银行2025年年度报告摘要.pdf）"
+  },
+  {
+   "id": "X640",
+   "category": "factual",
+   "question": "国泰君安、宁德时代和宁波银行2025年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "国泰君安 缺 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "X643",
+   "category": "factual",
+   "question": "国泰君安、宁德时代和宁波银行2025年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "国泰君安 占比缺数"
+  },
+  {
+   "id": "X649",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2025年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 缺 营业收入@2025"
+  },
+  {
+   "id": "X650",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2025年归属于上市公司股东的净利润哪家最高？",
+   "status": "value_mismatch",
+   "detail": "独立 winner=平安银行 vs gold=建设银行"
+  },
+  {
+   "id": "X651",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2025年末总资产哪家最高？",
+   "status": "value_mismatch",
+   "detail": "独立 winner=平安银行 vs gold=建设银行"
+  },
+  {
+   "id": "X652",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2025年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 同比缺数"
+  },
+  {
+   "id": "X653",
+   "category": "factual",
+   "question": "平安银行、广发证券和建设银行2025年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "广发证券 占比缺数"
+  },
+  {
+   "id": "X684",
+   "category": "factual",
+   "question": "立讯精密、紫金矿业和美的集团2025年营业收入哪家最高？",
+   "status": "indep_missing",
+   "detail": "紫金矿业 缺 营业收入@2025"
+  },
+  {
+   "id": "X685",
+   "category": "factual",
+   "question": "立讯精密、紫金矿业和美的集团2025年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "紫金矿业 缺 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "X687",
+   "category": "factual",
+   "question": "立讯精密、紫金矿业和美的集团2025年营业收入同比增长率哪家最高？",
+   "status": "indep_missing",
+   "detail": "紫金矿业 同比缺数"
+  },
+  {
+   "id": "X688",
+   "category": "factual",
+   "question": "立讯精密、紫金矿业和美的集团2025年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "紫金矿业 占比缺数"
+  },
+  {
+   "id": "X690",
+   "category": "factual",
+   "question": "药明康德、贵州茅台和迈瑞医疗2025年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "迈瑞医疗 缺 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "X691",
+   "category": "factual",
+   "question": "药明康德、贵州茅台和迈瑞医疗2025年末总资产哪家最高？",
+   "status": "indep_missing",
+   "detail": "迈瑞医疗 缺 总资产@2025"
+  },
+  {
+   "id": "X693",
+   "category": "factual",
+   "question": "药明康德、贵州茅台和迈瑞医疗2025年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "迈瑞医疗 占比缺数"
+  },
+  {
+   "id": "X700",
+   "category": "factual",
+   "question": "长江电力、陕西煤业和隆基绿能2025年归属于上市公司股东的净利润哪家最高？",
+   "status": "indep_missing",
+   "detail": "陕西煤业 缺 归属于上市公司股东的净利润@2025"
+  },
+  {
+   "id": "X703",
+   "category": "factual",
+   "question": "长江电力、陕西煤业和隆基绿能2025年归母净利润占营业收入的比例哪家最高？",
+   "status": "indep_missing",
+   "detail": "陕西煤业 占比缺数"
+  },
+  {
+   "id": "X708",
+   "category": "factual",
+   "question": "工商银行和建设银行2025年营业收入哪家更高？",
+   "status": "indep_missing",
+   "detail": "建设银行 缺 营业收入@2025"
+  },
+  {
+   "id": "X709",
+   "category": "factual",
+   "question": "工商银行和建设银行2025年营业收入同比增长率哪家更高？",
+   "status": "indep_missing",
+   "detail": "建设银行 同比缺数"
+  },
+  {
+   "id": "C1107",
+   "category": "calc",
+   "question": "万科A2021年到2025年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=-0.19816345476292907 vs gold -0.15264697416821216"
+  },
+  {
+   "id": "C1108",
+   "category": "calc",
+   "question": "万科A近三年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=-0.31978789547596576 vs gold -0.2920386122790256"
+  },
+  {
+   "id": "C1118",
+   "category": "calc",
+   "question": "东方财富2021年到2025年营业收入趋势如何？",
+   "status": "indep_missing",
+   "detail": "东方财富 独立序列不足：0 年"
+  },
+  {
+   "id": "C1119",
+   "category": "calc",
+   "question": "东方财富2021年到2025年营业收入复合增长率是多少？",
+   "status": "indep_missing",
+   "detail": "东方财富 独立序列不足：0 年"
+  },
+  {
+   "id": "C1120",
+   "category": "calc",
+   "question": "东方财富近三年营业收入复合增长率是多少？",
+   "status": "indep_missing",
+   "detail": "东方财富 独立序列不足：0 年"
+  },
+  {
+   "id": "C1121",
+   "category": "calc",
+   "question": "东方财富近三年营业收入趋势如何？",
+   "status": "indep_missing",
+   "detail": "东方财富 独立序列不足：0 年"
+  },
+  {
+   "id": "C1138",
+   "category": "calc",
+   "question": "中国太保2021年到2025年营业收入趋势如何？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 16 不一致（中国太保2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C1139",
+   "category": "calc",
+   "question": "中国太保2021年到2025年营业收入复合增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 16 不一致（中国太保2022年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C1158",
+   "category": "calc",
+   "question": "中国石油2021年到2025年营业收入趋势如何？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 33 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C1159",
+   "category": "calc",
+   "question": "中国石油2021年到2025年营业收入复合增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 33 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C1160",
+   "category": "calc",
+   "question": "中国石油近三年营业收入复合增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 33 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C1161",
+   "category": "calc",
+   "question": "中国石油近三年营业收入趋势如何？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 33 不一致（中国石油2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C1206",
+   "category": "calc",
+   "question": "农业银行2021年到2025年营业收入趋势如何？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 11 不一致（农业银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C1207",
+   "category": "calc",
+   "question": "农业银行2021年到2025年营业收入复合增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 11 不一致（农业银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C1208",
+   "category": "calc",
+   "question": "农业银行近三年营业收入复合增长率是多少？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 11 不一致（农业银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C1209",
+   "category": "calc",
+   "question": "农业银行近三年营业收入趋势如何？",
+   "status": "citation_mismatch",
+   "detail": "gold 引用页码 [3] 与独立页码 11 不一致（农业银行2023年年度报告摘要.pdf）"
+  },
+  {
+   "id": "C1255",
+   "category": "calc",
+   "question": "工商银行2021年到2025年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=-0.03840111381447975 vs gold -0.028941344420260307"
+  },
+  {
+   "id": "C1256",
+   "category": "calc",
+   "question": "工商银行近三年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=0.02003764892559401 vs gold -0.0028508022416816603"
+  },
+  {
+   "id": "C1262",
+   "category": "calc",
+   "question": "广发证券2021年到2025年营业收入趋势如何？",
+   "status": "indep_missing",
+   "detail": "广发证券 独立序列不足：1 年"
+  },
+  {
+   "id": "C1263",
+   "category": "calc",
+   "question": "广发证券2021年到2025年营业收入复合增长率是多少？",
+   "status": "indep_missing",
+   "detail": "广发证券 独立序列不足：1 年"
+  },
+  {
+   "id": "C1264",
+   "category": "calc",
+   "question": "广发证券近三年营业收入复合增长率是多少？",
+   "status": "indep_missing",
+   "detail": "广发证券 独立序列不足：0 年"
+  },
+  {
+   "id": "C1265",
+   "category": "calc",
+   "question": "广发证券近三年营业收入趋势如何？",
+   "status": "indep_missing",
+   "detail": "广发证券 独立序列不足：0 年"
+  },
+  {
+   "id": "C1266",
+   "category": "calc",
+   "question": "建设银行2021年到2025年营业收入趋势如何？",
+   "status": "value_mismatch",
+   "detail": "独立 trend=750151000000.0 vs gold 761049000000.0"
+  },
+  {
+   "id": "C1267",
+   "category": "calc",
+   "question": "建设银行2021年到2025年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=952.9946125974127 vs gold 29.99837607445034"
+  },
+  {
+   "id": "C1268",
+   "category": "calc",
+   "question": "建设银行近三年营业收入复合增长率是多少？",
+   "status": "indep_missing",
+   "detail": "建设银行 独立序列不足：1 年"
+  },
+  {
+   "id": "C1269",
+   "category": "calc",
+   "question": "建设银行近三年营业收入趋势如何？",
+   "status": "indep_missing",
+   "detail": "建设银行 独立序列不足：1 年"
+  },
+  {
+   "id": "C1283",
+   "category": "calc",
+   "question": "新华保险2021年到2025年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=-0.1081606602620594 vs gold -0.08226991465065747"
+  },
+  {
+   "id": "C1315",
+   "category": "calc",
+   "question": "海尔智家2021年到2025年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=0.09935746404758472 vs gold 0.0736289091339064"
+  },
+  {
+   "id": "C1319",
+   "category": "calc",
+   "question": "海康威视2021年到2025年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=0.04347564483946176 vs gold 0.0324326673849642"
+  },
+  {
+   "id": "C1320",
+   "category": "calc",
+   "question": "海康威视近三年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=0.03545941672346209 vs gold 0.01757526341959692"
+  },
+  {
+   "id": "C1346",
+   "category": "calc",
+   "question": "紫金矿业2021年到2025年营业收入趋势如何？",
+   "status": "value_mismatch",
+   "detail": "独立 trend=303639957153.0 vs gold 349079082852.0"
+  },
+  {
+   "id": "C1347",
+   "category": "calc",
+   "question": "紫金矿业2021年到2025年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=0.10490822979708425 vs gold 0.1159272491538006"
+  },
+  {
+   "id": "C1348",
+   "category": "calc",
+   "question": "紫金矿业近三年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=0.03488957441161111 vs gold 0.09076064060054412"
+  },
+  {
+   "id": "C1349",
+   "category": "calc",
+   "question": "紫金矿业近三年营业收入趋势如何？",
+   "status": "value_mismatch",
+   "detail": "独立 trend=303639957153.0 vs gold 349079082852.0"
+  },
+  {
+   "id": "C1371",
+   "category": "calc",
+   "question": "金山办公2021年到2025年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=0.15130949034388608 vs gold 0.15949873979619156"
+  },
+  {
+   "id": "C1391",
+   "category": "calc",
+   "question": "顺丰控股2021年到2025年营业收入复合增长率是多少？",
+   "status": "value_mismatch",
+   "detail": "独立 cagr=0.14157068194605982 vs gold 0.10440179785863868"
+  }
+ ]
+}

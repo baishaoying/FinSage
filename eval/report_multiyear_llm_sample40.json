@@ -1,0 +1,798 @@
+{
+  "dataset": "FinSage 多年份真实年报评测集 · 75 家 A 股上市公司 2021–2025 年年度报告摘要（371 份）",
+  "document": "sample_data/demo_report.md",
+  "pipeline": "llm",
+  "total": 40,
+  "dataset_total": 4336,
+  "sampled": true,
+  "overall_accuracy": 1.0,
+  "answer_accuracy": 1.0,
+  "accuracy_by_category": {
+    "numeric": 1.0,
+    "calc": 1.0,
+    "compare": 1.0,
+    "unanswerable": 1.0
+  },
+  "numeric_accuracy": 1.0,
+  "factual_accuracy": null,
+  "abstention_accuracy": 1.0,
+  "citation_accuracy": 1.0,
+  "citation_cell_accuracy": 1.0,
+  "modes": {
+    "llm": 29,
+    "abstain": 3,
+    "extractive": 8
+  },
+  "latency_ms": {
+    "mean": 1001.2,
+    "p50": 962.4,
+    "p95": 1717.4,
+    "total": 40049.1
+  },
+  "llm_usage": {
+    "calls": 30,
+    "failures": 0,
+    "prompt_tokens": 66710,
+    "completion_tokens": 1824,
+    "total_tokens": 68534
+  },
+  "agent_stats": {},
+  "results": [
+    {
+      "id": "N052",
+      "category": "numeric",
+      "question": "中国平安2021年归属于上市公司股东的净利润是多少？",
+      "gold": "101,618百万元",
+      "pred": "中国平安2021年归属于母公司股东的净利润为101,618.00百万元（约1,016.18亿元）[来源3][来源4]。",
+      "mode": "llm",
+      "answer_value": 101618.0,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "中国平安2021年年度报告摘要.pdf · 第4页 · 表《表1》 · 2021年列第2行"
+      ],
+      "latency_ms": 3232.7,
+      "agent": null
+    },
+    {
+      "id": "C055",
+      "category": "calc",
+      "question": "中芯国际2021年营业收入同比增长率是多少？",
+      "gold": "29.70%",
+      "pred": "中芯国际2021年营业收入同比增长率为29.70%。\n\n算式：(35,630,634 - 27,470,709) / |27,470,709| = 29.70%\n\n[来源1][来源6]",
+      "mode": "llm",
+      "answer_value": 0.29704093185217756,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "中芯国际2021年年度报告摘要.pdf · 第6页 · 表《表1》 · 2020年列第3行",
+        "中芯国际2021年年度报告摘要.pdf · 第6页 · 表《表1》 · 2021年列第3行"
+      ],
+      "latency_ms": 1578.3,
+      "agent": null
+    },
+    {
+      "id": "C062",
+      "category": "calc",
+      "question": "五粮液2021年归属于上市公司股东的净利润同比增长率是多少？",
+      "gold": "17.15%",
+      "pred": "五粮液2021年归属于上市公司股东的净利润同比增长率为17.15%。\n\n算式：(23,377,074,353.40 - 19,954,809,594.52) / |19,954,809,594.52| = 17.15%\n\n[来源1]",
+      "mode": "llm",
+      "answer_value": 0.17150074735966536,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "五粮液2021年年度报告摘要.pdf · 第2页 · 表《表2》 · 2020年列第2行",
+        "五粮液2021年年度报告摘要.pdf · 第2页 · 表《表2》 · 2021年列第2行"
+      ],
+      "latency_ms": 1725.7,
+      "agent": null
+    },
+    {
+      "id": "C066",
+      "category": "calc",
+      "question": "交通银行2021年归母净利润占营业收入的比例是多少？",
+      "gold": "32.51%",
+      "pred": "2021年归属于母公司股东的净利润为87,581百万元，营业收入为269,390百万元，占比为32.51%（87,581 ÷ 269,390 = 32.51%）。[来源1]",
+      "mode": "llm",
+      "answer_value": 0.32510857864063253,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "交通银行2021年年度报告摘要.pdf · 第3页 · 表《表3》 · 2021年列第3行",
+        "交通银行2021年年度报告摘要.pdf · 第3页 · 表《表3》 · 2021年列第1行"
+      ],
+      "latency_ms": 1152.9,
+      "agent": null
+    },
+    {
+      "id": "N179",
+      "category": "numeric",
+      "question": "宁波银行2021年末归属于上市公司股东的净资产是多少？",
+      "gold": "149,424百万元",
+      "pred": "宁波银行2021年末归属于上市公司股东的净资产（归属于母公司股东的权益）为 149,424.00 百万元（即约1,494.24亿元）。[来源2][来源4]",
+      "mode": "llm",
+      "answer_value": 149424.0,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "宁波银行2021年年度报告摘要.pdf · 第2页 · 表《表2》 · 2021年末列第13行"
+      ],
+      "latency_ms": 1033.3,
+      "agent": null
+    },
+    {
+      "id": "N210",
+      "category": "numeric",
+      "question": "建设银行2021年基本每股收益是多少？",
+      "gold": "1.06元/股",
+      "pred": "建设银行2021年基本和稀释每股收益为1.06元（资料表2中\"基本和稀释每股收益\"2021年列示为1.06，2020年为1.19，增减12.26%）。[来源1][来源5]",
+      "mode": "llm",
+      "answer_value": 1.06,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "建设银行2021年年度报告摘要.pdf · 第4页 · 表《表2》 · 2021年列第15行"
+      ],
+      "latency_ms": 1097.5,
+      "agent": null
+    },
+    {
+      "id": "N229",
+      "category": "numeric",
+      "question": "新华保险2021年末归属于上市公司股东的净资产是多少？",
+      "gold": "108,497百万元",
+      "pred": "新华保险2021年末归属于母公司股东的股东权益为108,497.00百万元（即约1,084.97亿元）。[来源1][来源5]",
+      "mode": "llm",
+      "answer_value": 108497.0,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "新华保险2021年年度报告摘要.pdf · 第3页 · 表《表2》 · 2021年末列第2行"
+      ],
+      "latency_ms": 817.3,
+      "agent": null
+    },
+    {
+      "id": "N286",
+      "category": "numeric",
+      "question": "爱尔眼科2021年末总资产是多少？",
+      "gold": "21,849,010,103.36元",
+      "pred": "爱尔眼科2021年末总资产为 21,849,010,103.36 元。[来源1][来源2]",
+      "mode": "llm",
+      "answer_value": 21849010103.36,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "爱尔眼科2021年年度报告摘要.pdf · 第5页 · 表《表1》 · 2021年末列第1行"
+      ],
+      "latency_ms": 794.7,
+      "agent": null
+    },
+    {
+      "id": "C192",
+      "category": "calc",
+      "question": "药明康德2021年归属于上市公司股东的净利润同比增长率是多少？",
+      "gold": "72.19%",
+      "pred": "药明康德2021年归属于上市公司股东的净利润同比增长率为72.19%。\n\n算式：(5,097,155,283.68 - 2,960,235,495.88) / |2,960,235,495.88| = 72.19%\n\n[来源1]",
+      "mode": "llm",
+      "answer_value": 0.7218749287933763,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "药明康德2021年年度报告摘要.pdf · 第5页 · 表《表1》 · 2020年列第4行",
+        "药明康德2021年年度报告摘要.pdf · 第5页 · 表《表1》 · 2021年列第4行"
+      ],
+      "latency_ms": 962.4,
+      "agent": null
+    },
+    {
+      "id": "N458",
+      "category": "numeric",
+      "question": "中芯国际2022年基本每股收益是多少？",
+      "gold": "1.53元/股",
+      "pred": "中芯国际2022年基本每股收益为1.53元／股。[来源1]",
+      "mode": "llm",
+      "answer_value": 1.53,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "中芯国际2022年年度报告摘要.pdf · 第6页 · 表《表1》 · 2022年列第8行"
+      ],
+      "latency_ms": 743.8,
+      "agent": null
+    },
+    {
+      "id": "N502",
+      "category": "numeric",
+      "question": "分众传媒2022年末归属于上市公司股东的净资产是多少？",
+      "gold": "16,948,889,697.69元",
+      "pred": "分众传媒2022年末归属于上市公司股东的净资产为16,948,889,697.69元。[来源1]",
+      "mode": "llm",
+      "answer_value": 16948889697.69,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "分众传媒2022年年度报告摘要.pdf · 第3页 · 表《表2》 · 2022年末列第2行"
+      ],
+      "latency_ms": 995.4,
+      "agent": null
+    },
+    {
+      "id": "U113",
+      "category": "unanswerable",
+      "question": "平安银行2022年的研发人员数量是多少人？",
+      "gold": "资料中未披露相关信息，应拒答",
+      "pred": "资料中未找到相关信息，无法回答该问题。",
+      "mode": "abstain",
+      "answer_value": null,
+      "correct": true,
+      "metric": "abstention",
+      "citation_page_ok": null,
+      "citation_cell_ok": null,
+      "citations": [],
+      "latency_ms": 377.5,
+      "agent": null
+    },
+    {
+      "id": "N564",
+      "category": "numeric",
+      "question": "广发证券2022年营业收入是多少？",
+      "gold": "394,973,000,000元",
+      "pred": "根据【确定性计算结果】，2022年末营业收入为 394,973,000,000.00 元（来源：表1）。\n\n注：该数值对应资料[7]中中国证券业协会公布的2022年全行业140家证券公司营业收入3,949.73亿元（3,949.73亿元 × 100,000,000 = 394,973,000,000元），为行业数据而非广发证券单体数据；广发证券2022年营业总收入为15,164,938,113.93元 [来源5][来源7]。",
+      "mode": "llm",
+      "answer_value": 394973000000.0,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "广发证券2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年末列第1行"
+      ],
+      "latency_ms": 1715.1,
+      "agent": null
+    },
+    {
+      "id": "C408",
+      "category": "calc",
+      "question": "药明康德2022年营业收入同比增长率是多少？",
+      "gold": "71.84%",
+      "pred": "药明康德2022年营业收入同比增长率为71.84%。\n\n算式：(39,354,777,805.53 - 22,902,385,129.11) / |22,902,385,129.11| = 71.84%\n\n[来源1]",
+      "mode": "llm",
+      "answer_value": 0.7183702738239364,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "药明康德2022年年度报告摘要.pdf · 第5页 · 表《表1》 · 2021年列第2行",
+        "药明康德2022年年度报告摘要.pdf · 第5页 · 表《表1》 · 2022年列第2行"
+      ],
+      "latency_ms": 912.8,
+      "agent": null
+    },
+    {
+      "id": "C448",
+      "category": "calc",
+      "question": "三一重工2023年归属于上市公司股东的净利润同比增长率是多少？",
+      "gold": "5.53%",
+      "pred": "三一重工2023年归属于上市公司股东的净利润同比增长率为5.53%。\n\n算式：(4,527,498 - 4,290,386) / |4,290,386| = 5.53% [来源1]",
+      "mode": "llm",
+      "answer_value": 0.05526588982902704,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "三一重工2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年（调整后）列第4行",
+        "三一重工2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第4行"
+      ],
+      "latency_ms": 831.4,
+      "agent": null
+    },
+    {
+      "id": "C477",
+      "category": "calc",
+      "question": "中国电信2023年营业收入同比增长率是多少？",
+      "gold": "6.92%",
+      "pred": "中国电信2023年营业收入同比增长率为6.92%。\n\n算式：(507,842,674,997.4 − 474,967,243,497.96) / |474,967,243,497.96| = 6.92%\n\n[来源8]",
+      "mode": "llm",
+      "answer_value": 0.06921620795852042,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "中国电信2023年年度报告摘要.pdf · 第5页 · 表《表1》 · 2022年列第3行",
+        "中国电信2023年年度报告摘要.pdf · 第5页 · 表《表1》 · 2023年列第3行"
+      ],
+      "latency_ms": 1099.9,
+      "agent": null
+    },
+    {
+      "id": "N865",
+      "category": "numeric",
+      "question": "兴业银行2023年末总资产是多少？",
+      "gold": "10,158,326百万元",
+      "pred": "兴业银行2023年末总资产为 10,158,326.00 百万元（即约10.16万亿元）。[来源5]",
+      "mode": "llm",
+      "answer_value": 10158326.0,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "兴业银行2023年年度报告摘要.pdf · 第5页 · 表《表2》 · 2023年12月31日列第1行"
+      ],
+      "latency_ms": 981.2,
+      "agent": null
+    },
+    {
+      "id": "N1117",
+      "category": "numeric",
+      "question": "万科A2024年基本每股收益是多少？",
+      "gold": "-4.17元/股",
+      "pred": "万科A 2024年基本每股收益（亏损）为 -4.17 元。[来源1]",
+      "mode": "llm",
+      "answer_value": -4.17,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "万科A2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第7行"
+      ],
+      "latency_ms": 827.6,
+      "agent": null
+    },
+    {
+      "id": "U230",
+      "category": "unanswerable",
+      "question": "中兴通讯2024年的独立董事人数是多少？",
+      "gold": "资料中未披露相关信息，应拒答",
+      "pred": "资料中未找到相关信息，无法回答该问题。",
+      "mode": "abstain",
+      "answer_value": null,
+      "correct": true,
+      "metric": "abstention",
+      "citation_page_ok": null,
+      "citation_cell_ok": null,
+      "citations": [],
+      "latency_ms": 449.6,
+      "agent": null
+    },
+    {
+      "id": "N1210",
+      "category": "numeric",
+      "question": "五粮液2024年末总资产是多少？",
+      "gold": "188,252,218,704.17元",
+      "pred": "五粮液2024年末总资产为 188,252,218,704.17 元。[来源1]",
+      "mode": "llm",
+      "answer_value": 188252218704.17,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "五粮液2024年年度报告摘要.pdf · 第2页 · 表《表1》 · 2024年末列第1行"
+      ],
+      "latency_ms": 960.3,
+      "agent": null
+    },
+    {
+      "id": "N1310",
+      "category": "numeric",
+      "question": "广发证券2024年末归属于上市公司股东的净资产是多少？",
+      "gold": "147,601,915,206.29元",
+      "pred": "广发证券2024年末归属于上市公司股东的净资产为 147,601,915,206.29 元。[来源2]",
+      "mode": "llm",
+      "answer_value": 147601915206.29,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "广发证券2024年年度报告摘要.pdf · 第12页 · 表《表2》 · 2024年末列第3行"
+      ],
+      "latency_ms": 783.2,
+      "agent": null
+    },
+    {
+      "id": "N1386",
+      "category": "numeric",
+      "question": "海螺水泥2024年末总资产是多少？",
+      "gold": "254,635,244千元",
+      "pred": "海螺水泥2024年末总资产为254,635,244.00千元（约2,546.35亿元）。[来源7]",
+      "mode": "llm",
+      "answer_value": 254635244.0,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "海螺水泥2024年年度报告摘要.pdf · 第2页 · 表《表2》 · 2024年12月31日列第1行"
+      ],
+      "latency_ms": 1177.8,
+      "agent": null
+    },
+    {
+      "id": "C860",
+      "category": "calc",
+      "question": "迈瑞医疗2024年营业收入同比增长率是多少？",
+      "gold": "5.14%",
+      "pred": "迈瑞医疗2024年营业收入同比增长率为5.14%。\n\n算式：(36,725,749,548 - 34,931,900,884) / |34,931,900,884| = 5.14% [来源5]",
+      "mode": "llm",
+      "answer_value": 0.05135273542533277,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "迈瑞医疗2024年年度报告摘要.pdf · 第54页 · 表《表1》 · 2023年列第1行",
+        "迈瑞医疗2024年年度报告摘要.pdf · 第54页 · 表《表1》 · 2024年列第1行"
+      ],
+      "latency_ms": 1146.6,
+      "agent": null
+    },
+    {
+      "id": "U302",
+      "category": "unanswerable",
+      "question": "东方财富2025年的研发费用是多少？",
+      "gold": "资料中未披露相关信息，应拒答",
+      "pred": "资料中未找到相关信息，无法回答该问题。",
+      "mode": "abstain",
+      "answer_value": null,
+      "correct": true,
+      "metric": "abstention",
+      "citation_page_ok": null,
+      "citation_cell_ok": null,
+      "citations": [],
+      "latency_ms": 360.9,
+      "agent": null
+    },
+    {
+      "id": "N1509",
+      "category": "numeric",
+      "question": "中国中车2025年营业收入是多少？",
+      "gold": "273,063,098千元",
+      "pred": "中国中车2025年营业收入为273,063,098.00千元（即2,730.63亿元），较上年同期增长10.79%。[来源3][来源1]",
+      "mode": "llm",
+      "answer_value": 273063098.0,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "中国中车2025年年度报告摘要.pdf · 第7页 · 表《表1》 · 2025年列第3行"
+      ],
+      "latency_ms": 796.3,
+      "agent": null
+    },
+    {
+      "id": "N1517",
+      "category": "numeric",
+      "question": "中国人寿2025年末归属于上市公司股东的净资产是多少？",
+      "gold": "595,205百万元",
+      "pred": "2025年归属于母公司股东的股东权益为 595,205.00 百万元（来源：表1）\n\n依据：《中国人寿2025年年度报告摘要.pdf》第4页 · 表1。",
+      "mode": "extractive",
+      "answer_value": 595205.0,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "中国人寿2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2025年列第3行"
+      ],
+      "latency_ms": 1002.2,
+      "agent": null
+    },
+    {
+      "id": "N1519",
+      "category": "numeric",
+      "question": "中国太保2025年营业收入是多少？",
+      "gold": "435,156百万元",
+      "pred": "中国太保2025年营业收入为435,156.00百万元（即4,351.56亿元）。[来源2][来源3]",
+      "mode": "llm",
+      "answer_value": 435156.0,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "中国太保2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2025年列第1行"
+      ],
+      "latency_ms": 846.7,
+      "agent": null
+    },
+    {
+      "id": "C1035",
+      "category": "calc",
+      "question": "泸州老窖2025年归属于上市公司股东的净利润同比增长率是多少？",
+      "gold": "-19.61%",
+      "pred": "泸州老窖2025年归属于上市公司股东的净利润为10,830,713,936.14元，2024年为13,472,986,476.01元，同比增长率为-19.61%。\n\n算式：(10,830,713,936.14 - 13,472,986,476.01) / |13,472,986,476.01| = -19.61%\n\n[来源1][来源7]",
+      "mode": "llm",
+      "answer_value": -0.1961163209489471,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "泸州老窖2025年年度报告摘要.pdf · 第2页 · 表《表2》 · 2024年列第2行",
+        "泸州老窖2025年年度报告摘要.pdf · 第2页 · 表《表2》 · 2025年列第2行"
+      ],
+      "latency_ms": 1171.1,
+      "agent": null
+    },
+    {
+      "id": "N1828",
+      "category": "numeric",
+      "question": "陕西煤业2025年基本每股收益是多少？",
+      "gold": "1.73元/股",
+      "pred": "陕西煤业2025年基本每股收益为1.73元／股。[来源1]",
+      "mode": "llm",
+      "answer_value": 1.73,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "陕西煤业2025年年度报告摘要.pdf · 第5页 · 表《表1》 · 2025年列第7行"
+      ],
+      "latency_ms": 1188.1,
+      "agent": null
+    },
+    {
+      "id": "X007",
+      "category": "compare",
+      "question": "上汽集团、东方财富和中信证券2021年归属于上市公司股东的净利润哪家最高？",
+      "gold": "上汽集团最高",
+      "pred": "按统一口径（亿元）对比 2021年归属于上市公司股东的净利润：\n- 上汽集团：245.33 亿元（原始披露 24,533,097,943.83 元）\n- 东方财富：85.53 亿元（原始披露 8,552,927,696.06 元）\n- 中信证券：231.00 亿元（原始披露 23,099,624,927.77 元）\n结论：上汽集团最高（245.33 亿元 > 中信证券 231.00 亿元、东方财富 85.53 亿元）。",
+      "mode": "extractive",
+      "answer_value": null,
+      "correct": true,
+      "metric": "compare",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "上汽集团2021年年度报告摘要.pdf · 第4页 · 表《表1》 · 2021年列第4行",
+        "东方财富2021年年度报告摘要.pdf · 第3页 · 表《表2》 · 2021年列第2行",
+        "中信证券2021年年度报告摘要.pdf · 第3页 · 表《表1》 · 2021年列第4行"
+      ],
+      "latency_ms": 490.9,
+      "agent": null
+    },
+    {
+      "id": "X160",
+      "category": "compare",
+      "question": "中国平安、中国建筑和中国电信2022年营业收入哪家最高？",
+      "gold": "中国建筑最高",
+      "pred": "按统一口径（亿元）对比 2022年营业收入：\n- 中国平安：11,105.68 亿元（原始披露 1,110,568.00 百万元）\n- 中国建筑：20,550.52 亿元（原始披露 2,055,052,070.00 千元）\n- 中国电信：4,749.67 亿元（原始披露 474,967,243,497.96 元）\n结论：中国建筑最高（20,550.52 亿元 > 中国平安 11,105.68 亿元、中国电信 4,749.67 亿元）。",
+      "mode": "extractive",
+      "answer_value": null,
+      "correct": true,
+      "metric": "compare",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "中国平安2022年年度报告摘要.pdf · 第3页 · 表《表2》 · 2022年列第1行",
+        "中国建筑2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第3行",
+        "中国电信2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第3行"
+      ],
+      "latency_ms": 504.4,
+      "agent": null
+    },
+    {
+      "id": "X164",
+      "category": "compare",
+      "question": "中国平安、中国建筑和中国电信2022年归母净利润占营业收入的比例哪家最高？",
+      "gold": "中国平安最高",
+      "pred": "对比 2022年归属于上市公司股东的净利润占比：\n- 中国平安：7.54%\n- 中国建筑：2.48%\n- 中国电信：5.81%\n结论：中国平安最高（7.54% > 中国电信 5.81%、中国建筑 2.48%）。",
+      "mode": "extractive",
+      "answer_value": null,
+      "correct": true,
+      "metric": "compare",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "中国平安2022年年度报告摘要.pdf · 第3页 · 表《表2》 · 2022年列第2行",
+        "中国平安2022年年度报告摘要.pdf · 第3页 · 表《表2》 · 2022年列第1行",
+        "中国建筑2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第4行",
+        "中国建筑2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第3行",
+        "中国电信2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第4行",
+        "中国电信2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第3行"
+      ],
+      "latency_ms": 458.8,
+      "agent": null
+    },
+    {
+      "id": "X285",
+      "category": "compare",
+      "question": "隆基绿能和通威股份2022年营业收入哪家更高？",
+      "gold": "通威股份更高",
+      "pred": "按统一口径（亿元）对比 2022年营业收入：\n- 隆基绿能：1,289.98 亿元（原始披露 128,998,111,551.18 元）\n- 通威股份：1,424.23 亿元（原始披露 142,422,517,994.99 元）\n结论：通威股份更高（1,424.23 亿元 > 隆基绿能 1,289.98 亿元）。",
+      "mode": "extractive",
+      "answer_value": null,
+      "correct": true,
+      "metric": "compare",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "隆基绿能2022年年度报告摘要.pdf · 第6页 · 表《表1》 · 2022年列第3行",
+        "通威股份2022年年度报告摘要.pdf · 第6页 · 表《表1》 · 2022年列第3行"
+      ],
+      "latency_ms": 389.7,
+      "agent": null
+    },
+    {
+      "id": "X349",
+      "category": "compare",
+      "question": "国泰君安、宁德时代和宁波银行2023年营业收入同比增长率哪家最高？",
+      "gold": "宁德时代最高",
+      "pred": "对比 2023年营业收入同比增长率：\n- 国泰君安：1.89%\n- 宁德时代：22.01%\n- 宁波银行：6.40%\n结论：宁德时代最高（22.01% > 宁波银行 6.40%、国泰君安 1.89%）。",
+      "mode": "extractive",
+      "answer_value": null,
+      "correct": true,
+      "metric": "compare",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "国泰君安2023年年度报告摘要.pdf · 第17页 · 表《表1》 · 2022年（调整后）列第3行",
+        "国泰君安2023年年度报告摘要.pdf · 第17页 · 表《表1》 · 2023年列第3行",
+        "宁德时代2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2022年（调整后）列第1行",
+        "宁德时代2023年年度报告摘要.pdf · 第3页 · 表《表1》 · 2023年列第1行",
+        "宁波银行2023年年度报告摘要.pdf · 第2页 · 表《表1》 · 2022年列第1行",
+        "宁波银行2023年年度报告摘要.pdf · 第2页 · 表《表1》 · 2023年列第1行"
+      ],
+      "latency_ms": 461.1,
+      "agent": null
+    },
+    {
+      "id": "X433",
+      "category": "compare",
+      "question": "隆基绿能和通威股份2023年营业收入同比增长率哪家更高？",
+      "gold": "隆基绿能更高",
+      "pred": "对比 2023年营业收入同比增长率：\n- 隆基绿能：0.39%\n- 通威股份：-2.33%\n结论：隆基绿能更高（0.39% > 通威股份 -2.33%）。",
+      "mode": "extractive",
+      "answer_value": null,
+      "correct": true,
+      "metric": "compare",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "隆基绿能2023年年度报告摘要.pdf · 第6页 · 表《表1》 · 2022年列第3行",
+        "隆基绿能2023年年度报告摘要.pdf · 第6页 · 表《表1》 · 2023年列第3行",
+        "通威股份2023年年度报告摘要.pdf · 第6页 · 表《表1》 · 2022年（调整后）列第3行",
+        "通威股份2023年年度报告摘要.pdf · 第6页 · 表《表1》 · 2023年列第3行"
+      ],
+      "latency_ms": 403.3,
+      "agent": null
+    },
+    {
+      "id": "X715",
+      "category": "compare",
+      "question": "美的集团和格力电器2025年营业收入同比增长率哪家更高？",
+      "gold": "美的集团更高",
+      "pred": "对比 2025年营业收入同比增长率：\n- 美的集团：12.11%\n- 格力电器：-9.89%\n结论：美的集团更高（12.11% > 格力电器 -9.89%）。",
+      "mode": "extractive",
+      "answer_value": null,
+      "correct": true,
+      "metric": "compare",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "美的集团2025年年度报告摘要.pdf · 第5页 · 表《表1》 · 2024年列第1行",
+        "美的集团2025年年度报告摘要.pdf · 第5页 · 表《表1》 · 2025年列第1行",
+        "格力电器2025年年度报告摘要.pdf · 第2页 · 表《表2》 · 2024年列第1行",
+        "格力电器2025年年度报告摘要.pdf · 第2页 · 表《表2》 · 2025年列第1行"
+      ],
+      "latency_ms": 395.7,
+      "agent": null
+    },
+    {
+      "id": "C1117",
+      "category": "calc",
+      "question": "上汽集团近三年营业收入趋势如何？",
+      "gold": "最新年度 646,152,101,889.30元",
+      "pred": "上汽集团近三年营业收入呈先降后升趋势：\n\n- 2023年：726,199,110,369.74 元\n- 2024年：614,074,061,818.13 元，同比下降 15.44%\n- 2025年：646,152,101,889.30 元，同比增长 5.22%\n\n2023年至2025年两年复合增长率（CAGR）为 -5.67%。整体看，2024年营业收入明显下滑，2025年有所回升，但仍低于2023年水平。[来源2][来源3]",
+      "mode": "llm",
+      "answer_value": 646152101889.3,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "上汽集团2023年年度报告摘要.pdf · 第4页 · 表《表1》 · 2023年列第3行",
+        "上汽集团2024年年度报告摘要.pdf · 第3页 · 表《表1》 · 2024年列第3行",
+        "上汽集团2025年年度报告摘要.pdf · 第4页 · 表《表1》 · 2025年列第3行"
+      ],
+      "latency_ms": 1561.1,
+      "agent": null
+    },
+    {
+      "id": "C1150",
+      "category": "calc",
+      "question": "中国电信2021年到2025年营业收入趋势如何？",
+      "gold": "最新年度 523,924,731,368.75元",
+      "pred": "中国电信2021—2025年营业收入呈持续增长但增速逐年放缓的趋势：\n\n- 2021年：434,158,923,222.12 元\n- 2022年：474,967,243,497.96 元（同比 +9.40%）\n- 2023年：507,842,674,997.40 元（同比 +6.92%）\n- 2024年：523,568,920,041.49 元（同比 +3.10%）\n- 2025年：523,924,731,368.75 元（同比 +0.07%）\n\n2021→2025年复合增长",
+      "mode": "llm",
+      "answer_value": 523924731368.75,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "中国电信2021年年度报告摘要.pdf · 第5页 · 表《表1》 · 2021年列第3行",
+        "中国电信2022年年度报告摘要.pdf · 第4页 · 表《表1》 · 2022年列第3行",
+        "中国电信2023年年度报告摘要.pdf · 第5页 · 表《表1》 · 2023年列第3行",
+        "中国电信2024年年度报告摘要.pdf · 第6页 · 表《表1》 · 2024年列第3行",
+        "中国电信2025年年度报告摘要.pdf · 第6页 · 表《表1》 · 2025年列第3行"
+      ],
+      "latency_ms": 1717.4,
+      "agent": null
+    },
+    {
+      "id": "C1233",
+      "category": "calc",
+      "question": "同花顺近三年营业收入趋势如何？",
+      "gold": "最新年度 6,028,985,966.48元",
+      "pred": "同花顺近三年营业收入呈持续增长趋势：\n\n- 2023年：3,564,260,219.05 元\n- 2024年：4,186,794,650.06 元（同比 +17.47%）\n- 2025年：6,028,985,966.48 元（同比 +44.00%）\n\n2023→2025年复合增长率（CAGR）为 30.06%（2年）。2025年增速明显加快，公司称主要因加大人工智能等领域投入、推进产品与大模型技术融合创新，同时资本市场活跃度回升带动金融信息服务需求增强。[来源2][来源5][",
+      "mode": "llm",
+      "answer_value": 6028985966.48,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "同花顺2023年年度报告摘要.pdf · 第5页 · 表《表2》 · 2023年列第1行",
+        "同花顺2024年年度报告摘要.pdf · 第4页 · 表《表1》 · 2024年列第1行",
+        "同花顺2025年年度报告摘要.pdf · 第4页 · 表《表2》 · 2025年列第1行"
+      ],
+      "latency_ms": 1647.5,
+      "agent": null
+    },
+    {
+      "id": "C1331",
+      "category": "calc",
+      "question": "片仔癀2021年到2025年营业收入复合增长率是多少？",
+      "gold": "2.92%",
+      "pred": "片仔癀2021–2025年营业收入复合增长率（CAGR）为 **2.92%**（4年，2021年营业收入8,021,550,451.33元 → 2025年营业收入9,001,411,806.06元）。\n\n[来源2]",
+      "mode": "llm",
+      "answer_value": 0.029231519827749297,
+      "correct": true,
+      "metric": "numeric",
+      "citation_page_ok": true,
+      "citation_cell_ok": true,
+      "citations": [
+        "片仔癀2021年年度报告摘要.pdf · 第7页 · 表《表1》 · 2021年列第3行",
+        "片仔癀2022年年度报告摘要.pdf · 第6页 · 表《表1》 · 2022年列第3行",
+        "片仔癀2023年年度报告摘要.pdf · 第7页 · 表《表1》 · 2023年列第3行",
+        "片仔癀2024年年度报告摘要.pdf · 第6页 · 表《表1》 · 2024年列第3行",
+        "片仔癀2025年年度报告摘要.pdf · 第7页 · 表《表1》 · 2025年列第3行"
+      ],
+      "latency_ms": 1256.9,
+      "agent": null
+    }
+  ]
+}

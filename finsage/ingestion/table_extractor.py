@@ -12,6 +12,17 @@ _UNIT_HINTS = [
     ("百万", "百万"), ("元", "元"), ("万", "万"), ("%", "%"),
 ]
 _UNIT_EXPLICIT = re.compile(r"单位\s*[：:]\s*([^\s，,。；;（(]+)")
+# 金额单位说明的其他常见写法：「单位为人民币百万元」「（除另有标明外，人民币百万元）」
+_UNIT_STATEMENT_RES = (
+    re.compile(r"单位\s*[：:]\s*([^\s，,。；;（(]+)"),
+    re.compile(r"单位(?:为|是)?\s*(?:人民币)?\s*(百万元|千万元|十亿元|亿元|万元|千元|元)"),
+    re.compile(
+        r"[（(][^（）()]{0,16}?(?:人民币|单位|除|金额)[^（）()]{0,12}?"
+        r"(百万元|千万元|十亿元|亿元|万元|千元|元)[^（）()]{0,16}[)）]"
+    ),
+)
+# 增减/同比/占比类表头里的「%」不是金额单位，识别单位时先剔除
+_CHANGE_HEADER_RE = re.compile(r"(增减|同比|变动|变化|增长|下降|比例|占比|收益率|百分|百分点|\bpp\b)")
 
 
 def detect_unit(text: str) -> str:
@@ -42,11 +53,43 @@ def _explicit_unit(text: str) -> str | None:
     return ""
 
 
+def _unit_from_text(text: str) -> str:
+    """从一段文字里识别金额单位说明（「单位：万元」「单位为人民币元」「（除另有标明外，人民币百万元）」）。"""
+    for rx in _UNIT_STATEMENT_RES:
+        m = rx.search(text or "")
+        if not m:
+            continue
+        token = m.group(1)
+        if "元" not in token:
+            continue
+        if rx is _UNIT_STATEMENT_RES[0]:
+            return detect_unit("单位：" + token)
+        return token
+    return ""
+
+
 def structure_table(table: TableBlock, title_hint: str = "") -> TableBlock:
-    """规范化表头、补充单位信息。"""
-    unit = _explicit_unit(title_hint)
-    if unit is None:
-        unit = detect_unit(" ".join(table.headers) + " " + (table.name or ""))
+    """规范化表头、补充单位信息；解析阶段已显式给出单位（如文本行表格）时保留该单位。"""
+    unit = table.unit or ""
+    if not unit:
+        hint = _explicit_unit(title_hint)
+        if hint is None:
+            # 页面/表格行里的其他单位说明写法
+            hint = _unit_from_text(title_hint) or None
+        if hint is not None:
+            unit = hint
+        else:
+            # 表头里的「增减(%)」「同比变化」等列名不代表整张表的金额单位
+            plain_headers = [h for h in table.headers if not _CHANGE_HEADER_RE.search(h or "")]
+            unit = detect_unit(" ".join(plain_headers) + " " + (table.name or ""))
+    if not unit:
+        # 单位说明可能作为表格首行出现（如「全年业绩（除另有标明外，人民币百万元）」）
+        for row in table.rows[:3]:
+            if row and row[0]:
+                u = _unit_from_text(row[0])
+                if u:
+                    unit = u
+                    break
     if not unit:
         # 兼容表内「单位」列（如示例 Markdown 表格的最后一列）
         for i, h in enumerate(table.headers):

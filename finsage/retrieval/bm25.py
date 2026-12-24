@@ -48,13 +48,17 @@ class BM25Index:
         self.avg_len = sum(self.doc_len) / n if n else 0.0
         return self
 
-    def search(self, query: str, top_k: int = 10) -> list[tuple[Chunk, float]]:
+    def search(self, query: str, top_k: int = 10, source: str | None = None) -> list[tuple[Chunk, float]]:
+        """检索 top_k；source 不为空时只在该来源文档内检索（多文档语料的来源过滤）。"""
         if not self.chunks:
             return []
         q_terms = tokenize(query)
         n = len(self.chunks)
         scores: list[float] = []
         for i in range(n):
+            if source is not None and self.chunks[i].source != source:
+                scores.append(0.0)
+                continue
             tf = self.doc_tf[i]
             dl = self.doc_len[i]
             score = 0.0

@@ -33,6 +33,16 @@ class TestStrictJudges(unittest.TestCase):
         # LLM 风格答案只看首行主值
         self.assertTrue(judge_numeric(Answer(text="同比增长率为 25.00%（1.25e9/1e9）"), gold))
 
+    def test_numeric_converts_units_before_compare(self):
+        # 同一金额可能按不同口径披露（gold 以百万元计、答案以元输出）：换算到元后再比才判对
+        gold = _gold(answer="154,078 百万元", answer_value=154078.0, unit="百万元", tolerance=1e-6)
+        self.assertTrue(judge_numeric(
+            Answer(text="归母净利润为 154,078,000,000 元", answer_value=154_078_000_000.0, answer_unit="元"), gold,
+        ))
+        self.assertFalse(judge_numeric(
+            Answer(text="归母净利润为 154,078,000 元", answer_value=154_078_000.0, answer_unit="元"), gold,
+        ))
+
     def test_citation_checks_row_and_col(self):
         gold = _gold(answer="1", answer_value=1.0, citations=[
             {"source": "a.pdf", "page": 4, "table_name": "表1", "row": 3, "col": "2025年"},

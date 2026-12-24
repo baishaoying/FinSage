@@ -139,3 +139,4 @@ class QAGold:
     category: str = "numeric"   # numeric（查表）| calc（计算）| factual（事实）| unanswerable（拒答）
     tolerance: float = 0.01     # 数值相对误差容忍度
     aliases: list[str] = field(default_factory=list)   # 事实题可接受的等价答案
+    meta: dict[str, Any] = field(default_factory=dict)  # 题目元信息（kind/source/year/metric 等）

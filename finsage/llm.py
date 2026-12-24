@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import logging
-from typing import Any
+from typing import Any, Iterator
 
 from .config import LLMConfig
 
@@ -141,6 +141,53 @@ class LLMClient:
             {"role": "user", "content": build_user_prompt(question, context, calc_text)},
         ]
         return self.chat(messages)
+
+    def chat_stream(
+        self,
+        messages: list[dict[str, Any]],
+        temperature: float | None = None,
+    ) -> Iterator[str]:
+        """流式调用 Chat Completions，逐段产出文本增量。
+
+        未配置 Key 时直接结束；网络 / 鉴权 / 超时等异常记一次失败并结束（上层降级为抽取式）。
+        若服务端在最后一个 chunk 里带 usage（如 stream_options.include_usage），一并累计。
+        """
+        if not self.enabled:
+            return
+        try:
+            client = self._get_client()
+            kwargs: dict[str, Any] = {
+                "model": self.config.model,
+                "temperature": self.config.temperature if temperature is None else temperature,
+                "messages": messages,
+                "stream": True,
+            }
+            stream = client.chat.completions.create(**kwargs)
+            self.usage["calls"] += 1
+            for chunk in stream:
+                usage = getattr(chunk, "usage", None)
+                if usage is not None:
+                    self.usage["prompt_tokens"] += int(getattr(usage, "prompt_tokens", 0) or 0)
+                    self.usage["completion_tokens"] += int(getattr(usage, "completion_tokens", 0) or 0)
+                    self.usage["total_tokens"] += int(getattr(usage, "total_tokens", 0) or 0)
+                choices = getattr(chunk, "choices", None) or []
+                if not choices:
+                    continue
+                delta = getattr(choices[0], "delta", None)
+                text = getattr(delta, "content", None) if delta is not None else None
+                if text:
+                    yield text
+        except Exception as exc:  # 网络 / 鉴权 / 超时 / 限流统一降级
+            self.usage["failures"] += 1
+            logger.warning("LLM 流式调用失败，降级为抽取式：%s", exc)
+
+    def ask_stream(self, question: str, context: str, calc_text: str = "") -> Iterator[str]:
+        """带财报问答系统提示词的单轮流式问答。"""
+        messages = [
+            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "user", "content": build_user_prompt(question, context, calc_text)},
+        ]
+        yield from self.chat_stream(messages)
 
 
 def ask_llm(question: str, context: str, calc_text: str = "") -> str | None:

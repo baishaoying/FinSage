@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import threading
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -81,6 +82,8 @@ class _Handler(BaseHTTPRequestHandler):
 def _responder(tool: str | None, args: dict | None = None, content: str = ""):
     """模拟真实模型：首轮（尚无工具结果）返回工具调用；看到工具结果后返回 content（默认空 → 确定性汇总）。"""
     def respond(body):
+        if body.get("tool_choice") == "none":
+            return _ok(content)
         if "tools" not in body:
             return _ok(content)
         if _has_tool_result(body):
@@ -115,6 +118,33 @@ class TestAgent(unittest.TestCase):
         engine.ingest_file("sample_data/demo_report.md")
         return FinSageAgent(engine, use_graph=use_graph, **kwargs)
 
+    def _multi_agent(self, responder, use_graph: bool = True, **kwargs) -> FinSageAgent:
+        """两份年报同时在索引里：贵州茅台（元）与美的集团（千元）。"""
+        self.server.responder = responder
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        d = Path(tmp.name)
+        (d / "贵州茅台2025年年度报告摘要.md").write_text(
+            "# 贵州茅台 2025 年年度报告摘要\n\n## 主要财务数据\n\n"
+            "| 项目 | 2025年 | 2024年 | 单位 |\n| --- | --- | --- | --- |\n"
+            "| 营业收入 | 1,000,000,000 | 900,000,000 | 元 |\n"
+            "| 归母净利润 | 500,000,000 | 450,000,000 | 元 |\n\n"
+            "## 其他\n\n公司董事会秘书为张三。\n",
+            encoding="utf-8",
+        )
+        (d / "美的集团2025年年度报告摘要.md").write_text(
+            "# 美的集团 2025 年年度报告摘要\n\n## 主要财务数据\n\n"
+            "| 项目 | 2025年 | 2024年 | 单位 |\n| --- | --- | --- | --- |\n"
+            "| 营业收入 | 2,000,000 | 1,500,000 | 千元 |\n"
+            "| 归母净利润 | 200,000 | 180,000 | 千元 |\n\n"
+            "## 其他\n\n公司董事会秘书为李四。\n",
+            encoding="utf-8",
+        )
+        engine = FinSageEngine(llm=LLMConfig(api_key="test-key", base_url=self.base_url, model="mock-model"))
+        engine.ingest_file(str(d / "贵州茅台2025年年度报告摘要.md"))
+        engine.ingest_file(str(d / "美的集团2025年年度报告摘要.md"))
+        return FinSageAgent(engine, use_graph=use_graph, **kwargs)
+
     # ---------- 单轮工具 ----------
     def test_lookup_tool(self):
         agent = self._agent(_responder("lookup_table", {"metric": "营业收入", "period": "2025年"}))
@@ -142,6 +172,53 @@ class TestAgent(unittest.TestCase):
         ans = agent.run("2025年研发费用占营业收入的比例是多少？")
         self.assertEqual(ans.mode, "agent")
         self.assertAlmostEqual(ans.answer_value, 0.15, places=4)
+
+    def test_trend_tool_via_agent(self):
+        agent = self._agent(_responder("compute_metric", {
+            "op": "cagr", "metric": "营业收入", "period": "2024-2025",
+        }))
+        ans = agent.run("2024年到2025年营业收入复合增长率是多少？")
+        self.assertEqual(ans.mode, "agent")
+        self.assertAlmostEqual(ans.answer_value, 0.25, places=4)
+        self.assertEqual(ans.answer_unit, "%")
+        self.assertIn("复合增长率", ans.text)
+        self.assertGreaterEqual(len(ans.citations), 2)  # 两年单元格引用
+        # trend 结果的主答案取最新一期数值
+        agent2 = self._agent(_responder("compute_metric", {
+            "op": "trend", "metric": "营业收入", "period": "近三年",
+        }))
+        ans2 = agent2.run("近三年营业收入趋势如何？")
+        self.assertEqual(ans2.mode, "agent")
+        self.assertAlmostEqual(ans2.answer_value, 1_250_000_000.0)
+        self.assertIn("2024年", ans2.text)
+
+    def test_agent_conversation_followup(self):
+        from finsage.session import Conversation
+
+        questions: list[str] = []
+
+        def respond(body):
+            if "tools" not in body:
+                return _ok("")
+            if _has_tool_result(body):
+                return _ok("")
+            questions.append(body["messages"][-1]["content"])
+            return _tool_call("lookup_table", {"metric": "营业收入", "period": "2025年"})
+
+        conv = Conversation()
+        agent = self._agent(respond)
+        a1 = agent.run("2025年营业收入是多少？", conversation=conv)
+        self.assertEqual(a1.mode, "agent")
+        self.assertEqual(conv.last_resolved, "2025年营业收入是多少？")
+        agent.run("那2024年呢？", conversation=conv)
+        self.assertEqual(conv.last_resolved, "2024年营业收入是多少？")
+        self.assertIn("2024年营业收入是多少", questions[-1])
+        ans3 = conv.ask(agent, "同比增长率呢？")
+        self.assertEqual(ans3.mode, "agent")
+        self.assertEqual(conv.last_resolved, "2024年营业收入同比增长率是多少？")
+        self.assertIn("2024年营业收入同比增长率是多少", questions[-1])
+        self.assertEqual(len(conv.turns), 3)
+        self.assertEqual(conv.turns[0].metric, "营业收入")
 
     def test_search_tool_then_generate(self):
         agent = self._agent(_responder("search_documents", {"query": "实际控制人"},
@@ -199,6 +276,11 @@ class TestAgent(unittest.TestCase):
         self.assertEqual([m["tool_call_id"] for m in tool_msgs], ["call_0", "call_1"])
         self.assertIn("营业收入", tool_msgs[0]["content"])
         self.assertIn("净利润", tool_msgs[1]["content"])
+        # 单题运行统计（评测/可观测性）
+        self.assertEqual(agent.last_run_stats["rounds"], 1)
+        self.assertEqual(agent.last_run_stats["tool_calls"], 2)
+        self.assertEqual(agent.last_run_stats["parallel_rounds"], 1)
+        self.assertEqual(agent.last_run_stats["tools"], {"lookup_table": 2})
 
     def test_model_abstain_text_overrides_tool_value(self):
         # 模型查到营业收入后仍判断「海外收入未披露」→ 必须拒答，不能拿营业收入顶替
@@ -214,6 +296,122 @@ class TestAgent(unittest.TestCase):
         self.assertEqual(ans.mode, "abstain")
         self.assertTrue(ans.abstained)
         self.assertIsNone(ans.answer_value)
+
+    def test_long_explanatory_abstain_without_tool_value(self):
+        # 工具没查到确定值（lookup 未命中、只有检索片段）时，模型用 120 字以上的话解释「未单独披露」
+        # 也应判为拒答（招商银行无研发费用科目，真实 DeepSeek 曾因超过 120 字上限被漏判）
+        long_text = (
+            "招商银行2025年年报摘要中未单独披露“研发费用”这一报表项目（银行报表格式中不含该科目），"
+            "仅披露了信息科技投入129.01亿元（占本公司营业收入4.31%）及研发人员11,051人等科技投入相关信息，"
+            "因此无法给出研发费用的具体金额，也无法与同业研发费用直接对比。"
+        )
+        self.assertGreater(len(long_text), 120)
+        self.assertLessEqual(len(long_text), 300)
+
+        def respond(body):
+            if "tools" not in body:
+                return _ok("")
+            if _has_tool_result(body):
+                return _ok(long_text)
+            return _tool_calls([
+                ("lookup_table", {"metric": "短期借款", "period": "2025年"}),
+                ("search_documents", {"query": "短期借款 研发费用 披露"}),
+            ])
+
+        agent = self._agent(respond)
+        ans = agent.run("2025年公司的短期借款是多少？")
+        self.assertEqual(ans.mode, "abstain")
+        self.assertTrue(ans.abstained)
+
+    def test_long_answer_with_tool_value_not_treated_as_abstain(self):
+        # 已有确定性数值结论时不启用 relaxed：长答案里顺带提到「未单独披露」不能被误判为拒答
+        long_text = (
+            "2025年公司营业收入为1,250,000,000元，该数据来自年报摘要合并利润表。"
+            "需要说明的是，年报摘要未单独披露海外收入与分季度明细数据，"
+            "但营业收入总额等主要指标均已完整披露，可据此分析公司整体经营与收入规模情况，"
+            "相关数据均可在年报摘要的合并利润表中核对，便于投资者判断经营趋势与盈利能力变化。"
+        )
+        self.assertGreater(len(long_text), 120)
+
+        def respond(body):
+            if "tools" not in body:
+                return _ok("")
+            if _has_tool_result(body):
+                return _ok(long_text)
+            return _tool_call("lookup_table", {"metric": "营业收入", "period": "2025年"})
+
+        agent = self._agent(respond)
+        ans = agent.run("2025年营业收入是多少？")
+        self.assertNotEqual(ans.mode, "abstain")
+        self.assertIn("1,250,000,000", ans.text)
+
+    def test_explicit_abstain_phrase_with_explanation_overrides_values(self):
+        # 模型查到总资产后仍明确拒答（固定话术 + 120 字以上解释）→ 必须拒答，不能把总资产当答案
+        explicit = (
+            "资料中未找到相关信息，无法回答该问题。\n\n"
+            "（说明：年报摘要披露了 2025 年末总资产 2,000,000,000 元，但未披露负债合计或资产负债率，"
+            "仅凭总资产无法推算该指标；摘要中亦未单独列示负债总额与资产负债率数据，因此无法给出该指标的数值，"
+            "建议查阅完整年度报告中的合并资产负债表与相关附注。）"
+        )
+        self.assertGreater(len(explicit), 120)
+        self.assertLessEqual(len(explicit), 500)
+
+        def respond(body):
+            if "tools" not in body:
+                return _ok("")
+            if _has_tool_result(body):
+                return _ok(explicit)
+            return _tool_call("lookup_table", {"metric": "总资产", "period": "2025年"})
+
+        agent = self._agent(respond)
+        ans = agent.run("2025年的资产负债率是多少？")
+        self.assertEqual(ans.mode, "abstain")
+        self.assertTrue(ans.abstained)
+        self.assertIsNone(ans.answer_value)
+
+    def test_guarded_metric_not_substituted_by_other_tool_values(self):
+        # 问「毛利率」但工具只查到营业收入/营业成本（毛利率未披露）→ 不能拿营业收入顶替作答，直接拒答
+        def respond(body):
+            if "tools" not in body:
+                return _ok("")
+            if _has_tool_result(body):
+                return _ok("")
+            return _tool_calls([
+                ("lookup_table", {"metric": "营业收入", "period": "2025年"}),
+                ("lookup_table", {"metric": "营业成本", "period": "2025年"}),
+            ])
+
+        agent = self._agent(respond)
+        ans = agent.run("2025年毛利率是多少？")
+        self.assertEqual(ans.mode, "abstain")
+        self.assertTrue(ans.abstained)
+        self.assertIsNone(ans.answer_value)
+
+    def test_guarded_metric_answer_kept_when_value_matches(self):
+        # 工具结果本身就是问的指标（销售费用）时正常作答，不被守卫误拦
+        def respond(body):
+            if "tools" not in body:
+                return _ok("")
+            if _has_tool_result(body):
+                return _ok("")
+            return _tool_call("lookup_table", {"metric": "销售费用", "period": "2025年"})
+
+        agent = self._agent(respond)
+        ans = agent.run("2025年销售费用是多少？")
+        self.assertNotEqual(ans.mode, "abstain")
+        self.assertAlmostEqual(ans.answer_value, 100_000_000.0)
+        self.assertIn("销售费用", ans.text)
+
+    def test_looks_like_abstain_relaxed_boundaries(self):
+        short = "资料中未找到相关信息，无法回答该问题。"
+        long_plain = "公司2025年营业收入为1,250,000,000元，" + "经营情况整体保持稳定，" * 10
+        long_explain = "年报中未单独披露研发费用科目，" + "银行报表格式与一般工商企业不同，" * 10
+        self.assertTrue(FinSageEngine._looks_like_abstain(short))
+        self.assertFalse(FinSageEngine._looks_like_abstain(long_plain, relaxed=True))
+        self.assertTrue(FinSageEngine._looks_like_abstain(long_explain, relaxed=True))
+        self.assertFalse(FinSageEngine._looks_like_abstain(long_explain, relaxed=False))
+        # 超过 300 字的超长解释不再按拒答处理（避免误伤长答案）
+        self.assertFalse(FinSageEngine._looks_like_abstain(long_explain * 3, relaxed=True))
 
     def test_parallel_disabled_keeps_same_answer(self):
         calls = [
@@ -257,10 +455,12 @@ class TestAgent(unittest.TestCase):
         self.assertIn("assistant", roles)
         self.assertEqual(second["messages"][-1]["role"], "tool")
         self.assertEqual(second["messages"][-1]["tool_call_id"], "call_0")
+        self.assertEqual(agent.last_run_stats["rounds"], 2)
+        self.assertEqual(agent.last_run_stats["tools"], {"lookup_table": 1, "compute_metric": 1})
 
     def test_max_rounds_caps_tool_loop(self):
         def respond(body):
-            if "tools" not in body:
+            if "tools" not in body or body.get("tool_choice") == "none":
                 return _ok("")
             return _tool_call("lookup_table", {"metric": "营业收入", "period": "2025年"})
 
@@ -268,8 +468,86 @@ class TestAgent(unittest.TestCase):
         ans = agent.run("2025年营业收入是多少？")
         self.assertEqual(ans.mode, "agent")
         self.assertAlmostEqual(ans.answer_value, 1_250_000_000.0)
-        self.assertEqual(agent.llm.usage["calls"], 3)  # 2 轮工具 + 1 次无工具总结（不传 tools）
-        self.assertNotIn("tools", self.server.requests[-1])
+        self.assertEqual(agent.llm.usage["calls"], 3)  # 2 轮工具 + 1 次总结
+        self.assertEqual(self.server.requests[-1].get("tool_choice"), "none")  # 总结轮显式禁用工具
+
+    def test_dsml_tool_markup_not_leaked(self):
+        # 模型把工具调用标记当正文输出（DeepSeek DSML 泄漏）时丢弃，回退引擎管线
+        markup = '<｜｜DSML｜｜ calls><｜｜DSML｜｜ invoke name="search_documents"><｜｜DSML｜｜ parameter name="query">员工总数'
+
+        def respond(body):
+            if body.get("tool_choice") == "none" or _has_tool_result(body):
+                return _ok(markup)
+            return _tool_call("search_documents", {"query": "员工总数"})
+
+        agent = self._agent(respond)
+        ans = agent.run("公司2025年的员工总数是多少人？")
+        self.assertNotIn("DSML", ans.text)
+        self.assertEqual(ans.mode, "abstain")
+
+    # ---------- 工具结果缓存与上下文压缩 ----------
+    def test_repeat_tool_call_uses_cache_and_short_circuits(self):
+        def respond(body):
+            if "tools" not in body:
+                return _ok("")
+            n_tool = sum(1 for m in body.get("messages", []) if m.get("role") == "tool")
+            if n_tool == 0:
+                return _tool_call("lookup_table", {"metric": "营业收入", "period": "2025年"})
+            if n_tool == 1:
+                return _tool_call("lookup_table", {"metric": "营业收入", "period": "2025年"})  # 完全重复
+            return _ok("2025年营业收入为 1,250,000,000 元 [来源1]。")
+
+        agent = self._agent(respond)
+        ans = agent.run("2025年营业收入是多少？")
+        self.assertEqual(ans.mode, "agent")
+        self.assertAlmostEqual(ans.answer_value, 1_250_000_000.0)
+        third = self.server.requests[2]
+        tool_msgs = [m for m in third["messages"] if m["role"] == "tool"]
+        self.assertEqual(len(tool_msgs), 2)
+        self.assertIn("完全相同", tool_msgs[1]["content"])
+        self.assertNotIn("1,250,000,000", tool_msgs[1]["content"])  # 重复调用不再塞入完整结果
+        self.assertEqual(agent.last_run_stats["cache_hits"], 1)
+        self.assertEqual(agent.last_run_stats["repeat_calls"], 1)
+        self.assertEqual(agent.last_run_stats["tool_calls"], 2)
+
+    def test_tool_cache_reused_across_questions(self):
+        agent = self._agent(_responder("lookup_table", {"metric": "营业收入", "period": "2025年"}))
+        a1 = agent.run("2025年营业收入是多少？")
+        a2 = agent.run("公司2025年营业收入是多少？")
+        self.assertAlmostEqual(a1.answer_value, 1_250_000_000.0)
+        self.assertAlmostEqual(a2.answer_value, 1_250_000_000.0)
+        self.assertEqual(agent.last_run_stats["cache_hits"], 1)   # 第 2 题命中缓存
+        self.assertEqual(agent.last_run_stats["repeat_calls"], 0)  # 跨题命中不算本次重复
+
+    def test_cache_can_be_disabled(self):
+        agent = self._agent(_responder("lookup_table", {"metric": "营业收入", "period": "2025年"}), cache_size=0)
+        agent.run("2025年营业收入是多少？")
+        agent.run("2025年营业收入是多少？")
+        self.assertEqual(agent.last_run_stats["cache_hits"], 0)
+
+    def test_history_compression_shrinks_old_tool_results(self):
+        def respond(body):
+            if "tools" not in body:
+                return _ok("")
+            n_tool = sum(1 for m in body.get("messages", []) if m.get("role") == "tool")
+            if n_tool == 0:
+                return _tool_call("search_documents", {"query": "实际控制人"})
+            if n_tool == 1:
+                return _tool_call("lookup_table", {"metric": "营业收入", "period": "2025年"})
+            return _ok("")
+
+        agent = self._agent(respond, history_budget=200)
+        ans = agent.run("公司的实际控制人是谁？2025年营业收入是多少？")
+        self.assertEqual(ans.mode, "agent")
+        second_tool = [m for m in self.server.requests[1]["messages"] if m["role"] == "tool"][0]
+        third_tools = [m for m in self.server.requests[2]["messages"] if m["role"] == "tool"]
+        self.assertEqual(len(third_tools), 2)
+        # 更早一轮的检索结果被压成一行摘要；最近一轮的查表结果保持完整
+        self.assertLess(len(third_tools[0]["content"]), len(second_tool["content"]))
+        self.assertIn("已压缩", third_tools[0]["content"])
+        self.assertIn("1,250,000,000", third_tools[1]["content"])
+        self.assertGreater(agent.last_run_stats["compressed_chars"], 0)
+        self.assertEqual(agent.last_run_stats["rounds"], 2)
 
     # ---------- 图 / 顺序一致性 ----------
     def test_graph_and_sequential_paths_agree(self):
@@ -301,12 +579,84 @@ class TestAgent(unittest.TestCase):
         with self.assertRaises(ValueError):
             FinSageAgent(engine)
 
+    # ---------- 多文档：company 过滤与 compare_metric ----------
+    def test_company_scoped_lookup(self):
+        agent = self._multi_agent(_responder("lookup_table", {
+            "metric": "营业收入", "period": "2025年", "company": "美的集团",
+        }))
+        ans = agent.run("美的集团2025年营业收入是多少？")
+        self.assertEqual(ans.mode, "agent")
+        self.assertAlmostEqual(ans.answer_value, 2_000_000.0)  # 千元，不是茅台的 10 亿元
+        self.assertEqual(ans.answer_unit, "千元")
+        self.assertIn("美的集团", ans.citations[0].source)
+
+    def test_company_scoped_search(self):
+        agent = self._multi_agent(_responder(
+            "search_documents", {"query": "董事会秘书", "company": "美的集团"},
+            content="公司董事会秘书为李四 [来源1]。",
+        ))
+        ans = agent.run("美的集团的董事会秘书是谁？")
+        self.assertEqual(ans.mode, "agent")
+        self.assertIn("李四", ans.text)
+        self.assertEqual(ans.citations[0].source, "美的集团2025年年度报告摘要.md")
+
+    def test_compare_metric_tool(self):
+        agent = self._multi_agent(_responder("compare_metric", {
+            "metric": "营业收入", "period": "2025年", "op": "value",
+            "companies": ["贵州茅台", "美的集团"],
+        }))
+        ans = agent.run("贵州茅台和美的集团2025年营业收入哪家更高？")
+        self.assertEqual(ans.mode, "agent")
+        self.assertIn("美的集团更高", ans.text)  # 20 亿元 > 10 亿元（千元/元 统一口径）
+        self.assertIsNone(ans.answer_value)      # 对比题没有单一数值答案
+        self.assertEqual({c.source for c in ans.citations}, {"贵州茅台2025年年度报告摘要.md", "美的集团2025年年度报告摘要.md"})
+
+    def test_compare_metric_infers_companies_from_question(self):
+        # 模型漏传 companies 时只对比问题里提到的公司（不能把索引里其他公司也算进来）
+        self.server.responder = _responder("compare_metric", {"metric": "营业收入", "period": "2025年", "op": "value"})
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        d = Path(tmp.name)
+        for name, rev in (("贵州茅台", "1,000,000,000"), ("美的集团", "2,000,000"), ("五粮液", "3,000,000,000")):
+            unit = "千元" if name == "美的集团" else "元"
+            (d / f"{name}2025年年度报告摘要.md").write_text(
+                f"# {name} 2025 年年度报告摘要\n\n| 项目 | 2025年 | 单位 |\n| --- | --- | --- |\n"
+                f"| 营业收入 | {rev} | {unit} |\n",
+                encoding="utf-8",
+            )
+        engine = FinSageEngine(llm=LLMConfig(api_key="test-key", base_url=self.base_url, model="mock-model"))
+        for f in sorted(d.glob("*.md")):
+            engine.ingest_file(str(f))
+        agent = FinSageAgent(engine)
+        ans = agent.run("贵州茅台和美的集团2025年营业收入哪家更高？")
+        self.assertIn("美的集团更高", ans.text)
+        self.assertNotIn("五粮液", ans.text)
+        self.assertEqual(
+            {c.source for c in ans.citations},
+            {"贵州茅台2025年年度报告摘要.md", "美的集团2025年年度报告摘要.md"},
+        )
+
+    def test_compare_metric_ignores_llm_rewrite(self):
+        # 对比题：即使模型在总结里改了结论，也以确定性对比结果为准
+        def respond(body):
+            if "tools" not in body:
+                return _ok("")
+            if _has_tool_result(body):
+                return _ok("贵州茅台更高。")
+            return _tool_call("compare_metric", {"metric": "营业收入", "period": "2025年"})
+
+        agent = self._multi_agent(respond)
+        ans = agent.run("贵州茅台和美的集团2025年营业收入哪家更高？")
+        self.assertEqual(ans.mode, "agent")
+        self.assertIn("美的集团更高", ans.text)
+        self.assertNotIn("贵州茅台更高", ans.text)
+
     def test_planner_request_carries_tool_schemas(self):
         agent = self._agent(_responder("lookup_table", {"metric": "营业收入", "period": "2025年"}))
         agent.run("2025年营业收入是多少？")
         body = self.server.requests[0]
         names = sorted(t["function"]["name"] for t in body["tools"])
-        self.assertEqual(names, ["abstain", "compute_metric", "lookup_table", "search_documents"])
+        self.assertEqual(names, ["abstain", "compare_metric", "compute_metric", "lookup_table", "search_documents"])
         self.assertEqual(body["tool_choice"], "auto")
 
     # ---------- 失败模式回归 ----------
