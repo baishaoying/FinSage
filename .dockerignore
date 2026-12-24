@@ -1,0 +1,40 @@
+# 版本控制与本地环境
+.git
+.gitignore
+.venv
+venv
+env
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.mypy_cache
+.ruff_cache
+*.egg-info
+build
+dist
+
+# 密钥与本地配置
+.env
+.env.*
+!.env.example
+*.key
+credentials.json
+
+# 大数据产物（通过卷挂载或构建期下载）
+corpus/
+index/
+data/
+*.faiss
+*.pkl
+*.sqlite3
+*.db
+*.pdf
+*.log
+
+# 前端/文档/CI 元数据
+.github
+*.md
+!README.md
+docs/
+screenshots/

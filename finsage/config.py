@@ -72,9 +72,20 @@ class Settings:
     agent_parallel_tools: bool = field(
         default_factory=lambda: os.getenv("AGENT_PARALLEL_TOOLS", "1").strip().lower() not in ("0", "false", "no", "off")
     )
+    # 多轮上下文压缩：历史工具结果总字符数超过预算时，把更早轮次的工具结果压成一行摘要（0 = 关闭）
+    agent_history_budget: int = field(default_factory=lambda: _int("AGENT_HISTORY_BUDGET", 1500))
+    # 工具结果缓存条数：确定性工具在同一索引上结果可复用（LRU，0 = 关闭）
+    agent_cache_size: int = field(default_factory=lambda: _int("AGENT_CACHE_SIZE", 128))
+    # 扫描件 OCR 兜底：none（只检测并记录疑似扫描页）/ tesseract（需 pip install pytesseract + 系统 tesseract）
+    ocr_backend: str = field(default_factory=lambda: os.getenv("OCR_BACKEND", "none").strip().lower())
+    ocr_lang: str = field(default_factory=lambda: os.getenv("OCR_LANG", "chi_sim+eng"))
+    ocr_min_chars: int = field(default_factory=lambda: _int("OCR_MIN_CHARS", 20))
 
     api_host: str = field(default_factory=lambda: os.getenv("API_HOST", "127.0.0.1"))
     api_port: int = field(default_factory=lambda: _int("API_PORT", 8000))
+    # 运维：可选 API Key 鉴权（空 = 不鉴权）；可选 SQLite 会话持久化（空 = 纯内存 LRU）
+    api_key: str = field(default_factory=lambda: os.getenv("FINSAGE_API_KEY", "").strip())
+    session_db: str = field(default_factory=lambda: os.getenv("FINSAGE_SESSION_DB", "").strip())
 
     corpus_dir: Path = field(default_factory=lambda: Path(os.getenv("CORPUS_DIR", "./corpus")))
     index_path: Path = field(default_factory=lambda: Path(os.getenv("INDEX_PATH", "./index/store.json")))

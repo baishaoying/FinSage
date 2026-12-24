@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FinSage · 中文财报智能问答</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">FS</span>
+      <div>
+        <div class="brand-name">FinSage</div>
+        <div class="brand-sub">中文财报智能问答 · 可溯源 · Agentic RAG</div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-view="chat">对话</button>
+      <button class="tab" data-view="evals">评测看板</button>
+      <button class="tab" data-view="ops">运维指标</button>
+    </nav>
+    <div class="status-group">
+      <span class="pill" id="health-pill" title="服务状态">连接中…</span>
+      <input id="api-key" class="key-input hidden" type="password" placeholder="API Key（FINSAGE_API_KEY）" />
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ 对话 ============ -->
+    <section id="view-chat" class="view active">
+      <div class="chat-layout">
+        <aside class="sidebar">
+          <div class="card">
+            <div class="card-title">示例问题</div>
+            <div class="examples" id="examples"></div>
+          </div>
+          <div class="card">
+            <div class="card-title">会话</div>
+            <div class="session-row">
+              <code id="session-id">—</code>
+            </div>
+            <div class="row gap">
+              <button class="btn ghost" id="btn-new-session">新会话</button>
+              <button class="btn ghost" id="btn-clear-chat">清空屏幕</button>
+            </div>
+            <label class="check">
+              <input type="checkbox" id="opt-agent" />
+              <span>Agent 模式（LLM 工具调用，需配置 LLM_API_KEY）</span>
+            </label>
+            <div class="hint" id="agent-hint">未开启时为确定性抽取 / LLM 直答（流式）。</div>
+          </div>
+          <div class="card">
+            <div class="card-title">语料</div>
+            <div class="kv" id="corpus-info"><span>加载中…</span></div>
+          </div>
+        </aside>
+
+        <div class="chat-main">
+          <div class="messages" id="messages">
+            <div class="welcome" id="welcome">
+              <h2>问一句，答案可回溯到年报的哪一页、哪张表、哪一行</h2>
+              <p>覆盖 75 家 A 股上市公司 2021–2025 年年度报告摘要（371 份公开 PDF）。支持查表、同比 / 占比 / 差额、跨年趋势与 CAGR、跨公司对比、多轮追问与无答案拒答。</p>
+            </div>
+          </div>
+          <form class="composer" id="composer">
+            <textarea id="question" rows="2" placeholder="例如：贵州茅台2021年到2025年营业收入的变化趋势和复合增长率是多少？（Enter 发送，Shift+Enter 换行）"></textarea>
+            <button type="submit" class="btn primary" id="btn-send">发送</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 评测看板 ============ -->
+    <section id="view-evals" class="view">
+      <div class="section-head">
+        <div>
+          <h2>评测看板</h2>
+          <p class="muted">读取 eval/ 目录下的评测报告、交叉校验报告与数据集统计（实时读取，无需重启服务）。</p>
+        </div>
+        <button class="btn ghost" id="btn-refresh-evals">刷新</button>
+      </div>
+      <div id="evals-body"><div class="empty">加载中…</div></div>
+    </section>
+
+    <!-- ============ 运维指标 ============ -->
+    <section id="view-ops" class="view">
+      <div class="section-head">
+        <div>
+          <h2>运维指标</h2>
+          <p class="muted">来自 /health 与 /metrics：请求量、延迟分位、召回分数、回答模式分布、Agent 工具调用统计。</p>
+        </div>
+        <button class="btn ghost" id="btn-refresh-ops">刷新</button>
+      </div>
+      <div id="ops-body"><div class="empty">加载中…</div></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
