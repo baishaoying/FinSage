@@ -190,5 +190,77 @@ class TestCommonPhrasings(unittest.TestCase):
         self.assertIn("2026", ans.text)
 
 
+class TestEnglishAbbrevAndCrossShare(unittest.TestCase):
+    """英文指标缩写（ROE/ROA/EPS/P/E/gross margin）、跨公司占比与倍数问法。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        d = Path(cls.tmp.name)
+        cls.engine = FinSageEngine(use_llm=False)
+        doc = """# {c}股份有限公司 {y} 年年度报告摘要
+
+| 项目 | {y}年 | {p}年 | 单位 |
+| --- | --- | --- | --- |
+| 营业收入 | {rev:,} | {prev:,} | 元 |
+| 归属于上市公司股东的净利润 | {np:,} | {np:,} | 元 |
+| 基本每股收益 | 5.00 | 4.00 | 元/股 |
+| 加权平均净资产收益率 | {roe}% | {roe2}% | % |
+"""
+        for c, rev, np, roe in (("贵州茅台", 100_000_000_000, 50_000_000_000, "12.00"),
+                                ("五粮液", 40_000_000_000, 10_000_000_000, "8.00")):
+            p = d / f"{c}2025年年度报告摘要.md"
+            p.write_text(doc.format(c=c, y=2025, p=2024, rev=rev, prev=rev // 2, np=np, roe=roe, roe2=roe),
+                         encoding="utf-8")
+            cls.engine.ingest_file(p)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_roe_maps_to_net_asset_return_rate(self):
+        ans = self.engine.answer("贵州茅台2025年ROE是多少？")
+        self.assertNotEqual(ans.mode, "abstain")
+        self.assertIn("净资产收益率", ans.text)
+        self.assertIn("12.00%", ans.text)
+
+    def test_eps_maps_to_basic_eps(self):
+        ans = self.engine.answer("贵州茅台2025年EPS是多少？")
+        self.assertIn("基本每股收益", ans.text)
+        self.assertIn("5.00", ans.text)
+
+    def test_undisclosed_english_metrics_abstain(self):
+        for q in ("贵州茅台2025年ROA是多少？", "贵州茅台2025年P/E是多少？",
+                  "贵州茅台2025年gross margin是多少？", "贵州茅台2025年研发开支是多少？"):
+            ans = self.engine.answer(q)
+            self.assertEqual(ans.mode, "abstain", q)
+            self.assertNotIn("100,000,000,000", ans.text, q)
+
+    def test_compare_roe_between_companies(self):
+        ans = self.engine.answer("贵州茅台和五粮液2025年ROE谁高？")
+        self.assertNotEqual(ans.mode, "abstain")
+        self.assertIn("净资产收益率", ans.text)
+        self.assertIn("贵州茅台更高", ans.text)
+
+    def test_cross_company_share(self):
+        ans = self.engine.answer("贵州茅台2025年营业收入占五粮液的比重是多少？")
+        self.assertNotEqual(ans.mode, "abstain")
+        self.assertIn("250.00%", ans.text)
+        self.assertIn("400.00 亿元", ans.text)
+        # 反向提问：分子分母按出现顺序互换
+        rev = self.engine.answer("五粮液2025年营业收入占贵州茅台的比重是多少？")
+        self.assertIn("40.00%", rev.text)
+
+    def test_cross_company_times(self):
+        ans = self.engine.answer("贵州茅台2025年营业收入是五粮液的多少倍？")
+        self.assertNotEqual(ans.mode, "abstain")
+        self.assertIn("2.50 倍", ans.text)
+
+    def test_same_company_share_still_works(self):
+        ans = self.engine.answer("贵州茅台2025年净利润占营业收入的比重是多少？")
+        self.assertNotEqual(ans.mode, "abstain")
+        self.assertIn("50.00%", ans.text)
+
+
 if __name__ == "__main__":
     unittest.main()

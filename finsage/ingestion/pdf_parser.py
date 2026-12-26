@@ -20,9 +20,18 @@ logger = logging.getLogger(__name__)
 
 # 期间型表头：首列为空、其余列大多是年份/季度等期间标签（如 2025年 / 2025年末 / 第一季度）
 _PERIOD_LABEL_RE = re.compile(r"(20\d{2}\s*年|年末|期末|季度|^[Qq][1-4]\b|1-\d{1,2}月份|4-\d{1,2}月份)")
-_YEAR_TOKEN_RE = re.compile(r"(20\d{2})\s*年?")
+_YEAR_TOKEN_RE = re.compile(r"(?<![\d.])(20\d{2})(?!\d)")
 _TEXT_FOOTNOTE_RE = re.compile(r"^(?:注\s*\d*|[（(]\s*\d{1,2}\s*[)）]|[①-⑩])$")
 _TEXT_PLACEHOLDERS = ("-", "—", "–", "不适用", "两期为负")
+# 文本表格里的合法数值单元格：纯数字（可带千分位/括号负数/百分号/单位后缀），
+# 用来挡住把叙述性句子（如「3,949.73亿元，同比下降」）当成表格数据的误解析
+_TEXT_NUM_TOKEN_RE = re.compile(
+    r"^[（(]?[+\-＋－−]?[\d,]+(?:\.\d+)?(?:[)）][%％]?|[%％][)）]?)?"
+    r"(?:个百分点|亿元|百万元|千万元|十亿元|万元|千元|元/股|元|亿股|万股|股|倍|个|人|家|户)?$"
+)
+_CHANGE_HEADER_HINTS = ("增减", "变动", "变化", "同比", "比上年", "比年初", "比上期", "增长", "下降", "增幅", "减幅")
+# 年报里的「按…会计准则编制」小节标题（同一页可能出现国际/中国两套准则的同名指标）
+_SECTION_HEADING_RE = re.compile(r"会计准则|准则编制")
 _TEXT_UNIT_RES = (
     re.compile(r"单位\s*[：:]\s*([^\s，,。；;（(]+)"),
     re.compile(r"单位(?:为|是)?\s*(?:人民币)?\s*(百万元|千万元|十亿元|亿元|万元|千元|元)"),
@@ -34,6 +43,9 @@ _TEXT_UNIT_RES = (
 )
 _FRAGMENT_STOP = ("增减", "变动", "变化", "增长", "上年", "单位", "人民币", "百分比", "季度",
                   "年度报告", "其中：", "主要", "项目", "经营", "业绩", "指标")
+# 被换行截断的行标签：续接行常见的首字 / 前半段常见的尾字（用于把「归属于上市公」+「司股东的净资」拼回去）
+_LABEL_CONT_START = ("的", "司", "产", "润", "益", "额", "率", "金", "量", "份", "东", "公", "性", "后", "前", "计", "值", "期")
+_LABEL_CONT_END = ("的", "公", "司", "东", "性", "后", "前", "及", "和", "与", "于", "在", "为", "按", "从", "对", "中", "内", "外", "股", "每")
 
 
 def _clean_cell(value: Any) -> str:
@@ -401,11 +413,31 @@ def _infer_headerless(
         if not nums or sum(1 for v in nums if v >= 1000) < 0.5 * len(nums):
             return None
     y0, y1, y2 = doc_year, doc_year - 1, doc_year - 2
+    # 5/6 列版式是「本年 + 上年（调整前/调整后双列）+ 增减 + 上上年」：披露的增减(%) 按调整后口径计算，
+    # 用「本年相对哪一列的同比更接近增减列」判断两列口径顺序（大多数公司调整后列在前，不能写死）
+    q_first, q_second = "调整后", "调整前"
+    if k >= 5:
+        errs: list[float | None] = []
+        for col in (data_cols[1], data_cols[2]):
+            err = 0.0
+            cnt = 0
+            for r in pad:
+                v0 = parse_number(r[data_cols[0]])
+                v1 = parse_number(r[col])
+                ch = parse_number(r[data_cols[ci]])
+                if v0 is None or v1 is None or ch is None or not v1:
+                    continue
+                err += abs((v0 / v1 - 1) * 100 - ch)
+                cnt += 1
+            errs.append(err / cnt if cnt else None)
+        if errs[0] is not None and errs[1] is not None and errs[0] > errs[1]:
+            q_first, q_second = "调整前", "调整后"
     patterns = {
         3: [f"{y0}年", f"{y1}年", "增减(%)"],
         4: [f"{y0}年", f"{y1}年", "增减(%)", f"{y2}年"],
-        5: [f"{y0}年", f"{y1}年（调整前）", f"{y1}年（调整后）", "增减(%)", f"{y2}年"],
-        6: [f"{y0}年", f"{y1}年（调整前）", f"{y1}年（调整后）", "增减(%)", f"{y2}年（调整前）", f"{y2}年（调整后）"],
+        5: [f"{y0}年", f"{y1}年（{q_first}）", f"{y1}年（{q_second}）", "增减(%)", f"{y2}年"],
+        6: [f"{y0}年", f"{y1}年（{q_first}）", f"{y1}年（{q_second}）", "增减(%)",
+            f"{y2}年（{q_first}）", f"{y2}年（{q_second}）"],
     }
     headers = [""] + patterns[k]
     out_rows = []
@@ -610,11 +642,34 @@ def _is_text_value(tok: str) -> bool:
         return False
     if tok in _TEXT_PLACEHOLDERS:
         return True
+    if not _TEXT_NUM_TOKEN_RE.match(tok):
+        return False
     return parse_number(tok) is not None
+
+
+def _unit_from_split_lines(lines: list[str], idx: int) -> str:
+    """识别被换行拆成两行的金额单位说明（如「…以人民币百万」/「元列示） 2021年…」）。"""
+    best = ""
+    for j in (idx - 1, idx):
+        if not (0 <= j < len(lines) - 1):
+            continue
+        joined = re.sub(r"\s+", "", lines[j] + lines[j + 1])
+        if not re.search(r"单位|列示", joined):
+            continue
+        for rx in _TEXT_UNIT_RES[:3]:
+            m = rx.search(joined)
+            if m and "元" in m.group(1):
+                tok = detect_unit("单位：" + m.group(1)) if rx is _TEXT_UNIT_RES[0] else m.group(1)
+                if len(tok) > len(best):
+                    best = tok
+    return best
 
 
 def _text_unit_near(lines: list[str], idx: int) -> str:
     """在表头行前后几行内识别金额单位（单位说明可能排在表头行上方或下方）。"""
+    unit = _unit_from_split_lines(lines, idx)
+    if unit:
+        return unit
     unit = _text_unit(lines[max(0, idx - 8):idx + 1])
     if not unit:
         unit = _text_unit(lines[idx + 1:idx + 5][::-1])
@@ -659,13 +714,48 @@ def _text_header_block(lines: list[str], i: int) -> list[str]:
     return block
 
 
-def _text_change_index(vals_mat: list[list[str]], k: int) -> int | None:
-    """文本表格里「增减(%)」列位置：数值明显偏小（百分比）的那一列。"""
+def _text_change_index(
+    vals_mat: list[list[str]],
+    k: int,
+    years_count: int | None = None,
+    header_text: str = "",
+) -> int | None:
+    """文本表格里「增减(%)」列位置。
+
+    判定顺序（避免把每股收益/比率这类数值本身就很小的年份列误当成增减列）：
+    1. 表头已列出 ≥k 个不同年份 → 列数正好由年份占满，不存在增减列；
+    2. 某一列多数单元格带 % / 百分点 → 该列是增减列；
+    3. 没有百分比线索时，仅在表头出现增减/变动/同比等字样时，取「数值量级明显偏小」的列里
+       平均绝对值最小的一列（如建设银行「变化+/(-)」列全是 ±0.0x 的小数）。
+    """
     if k < 3:
         return None
-    best_p, best_frac = None, 0.0
+    if years_count is not None and years_count >= k:
+        return None
+    # 1) 百分比形态的列优先
+    best_p, best_pct = None, 0.0
+    for p in range(k):
+        tot = pct = 0
+        for vals in vals_mat:
+            if p >= len(vals):
+                continue
+            v = vals[p]
+            if v in _TEXT_PLACEHOLDERS:
+                continue
+            tot += 1
+            if "%" in v or "％" in v or "百分点" in v:
+                pct += 1
+        if tot and pct / tot > best_pct:
+            best_p, best_pct = p, pct / tot
+    if best_p is not None and best_pct >= 0.5:
+        return best_p
+    # 2) 无百分比线索：表头必须明确提示有增减/变化列
+    if not any(h in (header_text or "") for h in _CHANGE_HEADER_HINTS):
+        return None
+    scored: list[tuple[int, float, float]] = []  # (列号, 小值占比, 平均绝对值)
     for p in range(k):
         tot = small = 0
+        sabs = 0.0
         for vals in vals_mat:
             if p >= len(vals):
                 continue
@@ -674,22 +764,36 @@ def _text_change_index(vals_mat: list[list[str]], k: int) -> int | None:
                 continue
             tot += 1
             num = parse_number(v)
-            if "%" in v or num is None or abs(num) < 1000:
+            if num is not None:
+                sabs += abs(num)
+            if num is None or abs(num) < 1000:
                 small += 1
-        frac = small / tot if tot else 0.0
-        if frac > best_frac:
-            best_p, best_frac = p, frac
-    return best_p if best_frac >= 0.6 else None
+        if tot:
+            scored.append((p, small / tot, sabs / tot))
+    cand = [s for s in scored if s[1] >= 0.6]
+    if not cand:
+        return None
+    return min(cand, key=lambda s: (s[2], s[0]))[0]
 
 
 _TEXT_QUAL_RE = re.compile(r"(调整前|调整后|重述前|重述后|追溯前|追溯后|合并前|合并后)")
 
 
-def _build_text_cols(block_text: str, k: int, doc_year: int | None, vals_mat: list[list[str]]) -> list[str] | None:
-    """按表头文本 + 数据行值个数 k 生成文本表格列名（含增减列位置与调整前/后口径）。"""
-    change_idx = _text_change_index(vals_mat, k)
-    year_slots = k - (1 if change_idx is not None else 0)
+def _build_text_cols(
+    block_text: str, k: int, doc_year: int | None, vals_mat: list[list[str]],
+    forced_change_idx: int | None = None,
+) -> list[str] | None:
+    """按表头文本 + 数据行值个数 k 生成文本表格列名（含增减列位置与调整前/后口径）。
+
+    forced_change_idx 用于跨页续表：沿用上一页同一张表已识别出的增减列位置，
+    避免只剩「基本每股收益」这类数值都很小的行时把年份列误判成增减列。
+    """
     years_all = [int(y) for y in _YEAR_TOKEN_RE.findall(block_text)]
+    if forced_change_idx is not None and 0 <= forced_change_idx < k:
+        change_idx = forced_change_idx
+    else:
+        change_idx = _text_change_index(vals_mat, k, years_count=len(set(years_all)), header_text=block_text)
+    year_slots = k - (1 if change_idx is not None else 0)
     if not years_all and doc_year:
         if any(w in block_text for w in ("本报告期", "本期", "报告期")):
             years_all = [doc_year, doc_year - 1]
@@ -762,15 +866,24 @@ def _parse_text_tables(
     table_no = start_no
     block_text: str | None = carry.get("block_text") if carry is not None else None  # type: ignore[assignment]
     unit: str = (carry.get("unit") or "") if carry is not None else ""  # type: ignore[assignment]
+    section: str = (carry.get("section") or "") if carry is not None else ""  # type: ignore[assignment]
+    last_unit: str = unit  # 本页最近一次显式单位说明（同一小节多张表共用，如「单位：人民币百万元」）
+    carried: bool = block_text is not None  # 本页开头的表头是否由上一页跨页延续而来
+    change_col: int | None = None  # 当前 block_text 下已确定的增减列下标（跨页续表沿用）
     rows: list[list[str]] = []
     k_cur = 0
 
     def flush() -> None:
-        nonlocal table_no, rows, k_cur
-        if block_text and len(rows) >= 2:
+        nonlocal table_no, rows, k_cur, carried, change_col
+        if block_text and len(rows) >= (1 if carried else 2):
             k = len(rows[0]) - 1
             vals_mat = [r[1:] for r in rows]
-            cols = _build_text_cols(block_text, k, doc_year, vals_mat)
+            forced = change_col
+            if forced is None and carry is not None:
+                saved = carry.get("change_idx")
+                if isinstance(saved, dict) and saved.get("k") == k:
+                    forced = saved.get("idx")
+            cols = _build_text_cols(block_text, k, doc_year, vals_mat, forced_change_idx=forced)
             if cols is not None:
                 table_no += 1
                 tables.append(
@@ -781,9 +894,16 @@ def _parse_text_tables(
                         headers=["项目"] + cols,
                         rows=rows,
                         unit=unit,
+                        section=section,
                     )
                 )
-        rows, k_cur = [], 0
+                if "增减(%)" in cols:
+                    change_col = cols.index("增减(%)")
+                    if carry is not None:
+                        carry["change_idx"] = {"k": k, "idx": change_col}
+                else:
+                    change_col = None
+        rows, k_cur, carried = [], 0, False
 
     def parse_row(line: str, i: int) -> list[str] | None:
         toks = line.split()
@@ -802,6 +922,9 @@ def _parse_text_tables(
                 return None
             nxt = lines[i + 1] if i + 1 < len(lines) else ""
             label = prev + (nxt if _is_label_fragment(nxt) else "")
+            # 标签跨 3 行时（「归属于上市公」/「司股东的扣除」/ 数值行 /「非经常性损益」）再向上拼一行
+            if i >= 2 and prev and prev[0] in _LABEL_CONT_START and _is_label_fragment(lines[i - 2]):
+                label = lines[i - 2] + label
             raw_vals = toks
         if label in _TEXT_PLACEHOLDERS:
             return None
@@ -810,7 +933,11 @@ def _parse_text_tables(
             return None
         if sum(1 for v in vals if parse_number(v) is not None) < 2:
             return None
-        if len(re.findall(r"[\u4e00-\u9fff]", label)) <= 2 and i > 0 and _is_label_fragment(lines[i - 1]):
+        # 行标签被换行截断：上一行是前半段（「归属于上市公」）且当前标签以续接字开头（「司股东的净资」）
+        if (i > 0 and _is_label_fragment(lines[i - 1]) and not label.startswith(lines[i - 1])
+                and (label[0] in _LABEL_CONT_START or lines[i - 1][-1] in _LABEL_CONT_END)):
+            label = lines[i - 1] + label
+        elif len(re.findall(r"[\u4e00-\u9fff]", label)) <= 2 and i > 0 and _is_label_fragment(lines[i - 1]):
             label = lines[i - 1] + label
         if re.sub(r"\s+", "", label) in existing:
             return None
@@ -819,6 +946,17 @@ def _parse_text_tables(
     for i, line in enumerate(lines):
         if not line:
             continue
+        # 编号小节标题（如「2.1 按国际财务报告会计准则编制的主要财务数据」）：记录/清空准则标签，
+        # 供引擎在同页存在国际/中国两套准则的同名指标时优先取中国准则口径
+        if len(line) <= 40 and re.match(r"^\d+(?:\.\d+)*\s*[\u4e00-\u9fff]", line) and not re.search(r"\d[\d,]{3,}", line):
+            flush()
+            section = line.strip() if _SECTION_HEADING_RE.search(line) else ""
+            if carry is not None:
+                carry["section"] = section
+        if re.search(r"单位\s*[：:]|列示", line):
+            u = _line_unit(line) or _unit_from_split_lines(lines, i)
+            if u:
+                last_unit = u
         distinct: list[str] = []
         for y in _YEAR_TOKEN_RE.findall(line):
             if y not in distinct:
@@ -826,15 +964,19 @@ def _parse_text_tables(
         if len(distinct) >= 2:
             flush()
             block_text = "\n".join(_text_header_block(lines, i))
-            unit = _text_unit_near(lines, i) or _text_unit(lines)
+            unit = _text_unit_near(lines, i) or last_unit or _text_unit(lines)
+            change_col = None
             if carry is not None:
                 carry["block_text"], carry["unit"] = block_text, unit
+                carry["change_idx"] = None
             continue
         if "季度" in line or "分季度" in line:
             flush()
             block_text = None
+            change_col = None
             if carry is not None:
                 carry["block_text"] = None
+                carry["change_idx"] = None
             continue
         if block_text is None:
             # 版式异常时表头可能排在数据行下方：向前找几行内的年份表头
@@ -855,6 +997,10 @@ def _parse_text_tables(
                 continue
         row = parse_row(line, i)
         if row is None:
+            # 行标签被换行拆断时，末尾 1–2 字残片（如「产」「润」「额」）拼回上一行标签
+            if (rows and len(line) <= 2 and re.fullmatch(r"[\u4e00-\u9fff]+", line)
+                    and line not in _FRAGMENT_STOP and line != "注"):
+                rows[-1][0] = rows[-1][0] + line
             continue
         k = len(row) - 1
         if rows and k != k_cur:
@@ -931,7 +1077,7 @@ def parse_pdf(path: str | Path) -> dict[str, Any]:
     doc_year = _doc_year(source)
     pages: list[dict[str, Any]] = []
     inherited_headers: dict[int, tuple[list[str], int, list[int]]] = {}
-    text_carry: dict[str, object] = {"block_text": None, "unit": ""}
+    text_carry: dict[str, object] = {"block_text": None, "unit": "", "section": ""}
     last_table: TableBlock | None = None
     with pdfplumber.open(str(path)) as pdf:
         for idx, page in enumerate(pdf.pages, start=1):

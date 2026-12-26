@@ -42,6 +42,7 @@ class TableBlock:
     headers: list[str] = field(default_factory=list)
     rows: list[list[str]] = field(default_factory=list)
     unit: str = ""              # 单位，如「元」「万元」
+    section: str = ""           # 所在小节标题（如「按中国企业会计准则编制的主要财务数据」）
 
     def get_cell(self, row_idx: int, col_name: str) -> str | None:
         if col_name not in self.headers:

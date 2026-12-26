@@ -57,8 +57,11 @@ _QUARTER_WORDS = ("第一季度", "第二季度", "第三季度", "第四季度"
 _COMPARE_CUES = ("哪家", "哪个", "哪一", "谁更", "谁最", "更高", "最高", "比较", "对比", "分别", "谁高", "谁多", "谁大", "哪家高", "哪家多", "谁强")
 _COMPARE_METRICS = (
     ("归属于上市公司股东的净利润", ("归属于上市公司股东的净利润", "归母净利润", "净利润")),
+    # 比率类指标含「净资产 / 总资产」字样，必须排在金额类之前，否则「净资产收益率」会被误认成「净资产」
+    ("净资产收益率", ("净资产收益率", "加权平均净资产收益率", "ROE")),
+    ("总资产收益率", ("总资产收益率", "总资产回报率", "ROA")),
     ("归属于上市公司股东的净资产", ("归属于上市公司股东的净资产", "归母净资产", "净资产")),
-    ("基本每股收益", ("基本每股收益", "每股收益")),
+    ("基本每股收益", ("基本每股收益", "每股收益", "EPS")),
     ("营业收入", ("营业收入", "营业总收入", "营收")),
     ("总资产", ("总资产", "资产总额")),
 )
@@ -71,11 +74,14 @@ _CHANGE_HEADER_RE = re.compile(r"(增减|变动|同比|比上年|比年初|比�
 # 指标名守卫：数值类问题里点名的指标若在召回片段中完全没出现（例如摘要只有「研发投入」「信息科技投入」
 # 而没有「研发费用」，只有总资产/总负债而没有「资产负债率」），覆盖率再高也不能拿无关段落硬答
 _GUARD_METRICS: tuple[tuple[str, ...], ...] = (
-    ("研发费用",),
+    ("研发费用", "研发开支", "研发支出"),
     ("研发投入",),
-    ("资产负债率",),
+    ("资产负债率", "负债率"),
     ("毛利率",),
     ("净利率", "净利润率", "归母净利润率", "利润率"),
+    # 摘要通常不披露的比率类指标：问到时若原文没有该词，不拿总资产/净利润金额硬答
+    ("总资产收益率", "总资产回报率", "资产回报率"),
+    ("市盈率", "市净率", "股息率", "股息收益率", "投入资本回报率", "分红率", "派息率"),
     ("员工总数", "员工人数", "在职员工"),
     ("商誉",),
     ("海外收入", "境外收入"),
@@ -205,6 +211,36 @@ def _apply_profit_phrases(text: str) -> str:
     for w in _PROFIT_PHRASES:
         s = s.replace(w, "净利润是多少")
     return re.sub(r"盈利(?!能力|水平|质量|状况|情况|模式|预测|同比|增长)", "净利润是多少", s)
+
+
+# 英文缩写 / 口语指标名 → 中文指标名（英文按词边界匹配，避免误伤单词内部；中文用前后缀约束）
+_METRIC_SYNONYMS: tuple[tuple[str, str], ...] = (
+    (r"(?<![a-z0-9])roic(?![a-z0-9])", "投入资本回报率"),
+    (r"(?<![a-z0-9])roe(?![a-z0-9])", "净资产收益率"),
+    (r"(?<![a-z0-9])roa(?![a-z0-9])", "总资产收益率"),
+    (r"(?<![a-z0-9])bvps(?![a-z0-9])", "每股净资产"),
+    (r"(?<![a-z0-9])eps(?![a-z0-9])", "基本每股收益"),
+    (r"(?<![a-z0-9])p\s*/\s*e(?![a-z0-9])", "市盈率"),
+    (r"(?<![a-z0-9])p\s*/\s*b(?![a-z0-9])", "市净率"),
+    (r"(?<![a-z0-9])gross\s+(?:profit\s+)?margin(?![a-z0-9])", "毛利率"),
+    (r"(?<![a-z0-9])net\s+(?:profit\s+)?margin(?![a-z0-9])", "净利率"),
+    (r"(?<![a-z0-9])operating\s+margin(?![a-z0-9])", "营业利润率"),
+    (r"(?<![a-z0-9])dividend\s+yield(?![a-z0-9])", "股息率"),
+    (r"(?<![a-z0-9])debt[\s-]*(?:to[\s-]*)?asset(?:\s+ratio)?(?![a-z0-9])", "资产负债率"),
+    (r"研发开支|研发支出", "研发费用"),
+    (r"净资产回报率|股东权益回报率", "净资产收益率"),
+    (r"(?<!总)资产回报率", "总资产收益率"),
+    (r"每股盈利|每股利润", "基本每股收益"),
+    (r"(?<!资产)负债率", "资产负债率"),
+)
+
+
+def _apply_metric_synonyms(text: str) -> str:
+    """把英文指标缩写（ROE / ROA / EPS / P/E / gross margin…）与口语指标名归一成中文标准指标名。"""
+    s = text or ""
+    for pattern, repl in _METRIC_SYNONYMS:
+        s = re.sub(pattern, repl, s, flags=re.IGNORECASE)
+    return s
 
 
 def _metric_key(text: str) -> str:
@@ -542,11 +578,14 @@ class FinSageEngine:
         return None
 
     def _try_compare(self, question: str) -> dict | None:
-        """识别「A 和 B 哪家更高」类跨公司对比问句并直接调用 compare_metric（无 LLM 也能确定性作答）。"""
+        """识别「A 和 B 哪家更高 / A 的指标占 B 的比重 / A 的指标是 B 的多少倍」类跨公司问句并直接调用 compare_metric。"""
         if len(self.sources) < 2:
             return None
         q = _norm(question)
-        if not any(c in q for c in _COMPARE_CUES) and not any(k in q for k in _DIFF_WORDS):
+        is_share = "占" in q and any(k in q for k in ("比例", "占比", "比重", "百分之"))
+        is_times = "倍" in q
+        if not (any(c in q for c in _COMPARE_CUES) or any(k in q for k in _DIFF_WORDS)
+                or is_share or is_times):
             return None
         companies = self.companies_in_question(question)
         if len(companies) < 2:
@@ -557,11 +596,21 @@ class FinSageEngine:
         if any(k in q for k in ("同比增长率", "同比", "增速", "增长率")):
             op = "yoy"
             metric = self._metric_from_text(q)
-        elif "占" in q and any(k in q for k in ("比例", "占比", "比重")):
-            op = "ratio"
+        elif is_share:
             left, _, right = q.partition("占")
             metric = self._metric_from_text(left)
             denominator = self._metric_from_text(right)
+            left_hits = self._company_hits(left)
+            right_hits = self._company_hits(right)
+            cross = bool(left_hits and right_hits and left_hits[0][1] != right_hits[0][1])
+            if metric and cross:
+                # 跨公司占比：A 的指标 ÷ B 的同指标（「茅台营业收入占五粮液的比重」）
+                op, denominator = "share", None
+            elif metric and denominator:
+                op = "ratio"
+        elif is_times:
+            metric = self._metric_from_text(q)
+            op = "times"
         else:
             metric = self._metric_from_text(q)
             if metric and any(k in q for k in _DIFF_WORDS):
@@ -569,7 +618,9 @@ class FinSageEngine:
         if not metric or (op == "ratio" and not denominator):
             return None
         res = self.compare_metric(metric, period, op=op, denominator=denominator, companies=companies)
-        if not res or not res.get("winner"):
+        if not res:
+            return None
+        if op not in ("share", "times") and not res.get("winner"):
             return None
         return res
 
@@ -804,6 +855,7 @@ class FinSageEngine:
         """
         question = self._expand_relative_years(question)
         question = _apply_profit_phrases(question)
+        question = _apply_metric_synonyms(question)
         if source is None:
             source = self.infer_source(question)
         tr = trace_var.get()
@@ -1083,6 +1135,7 @@ class FinSageEngine:
         for it in table_items[:4]:
             tb = structure_table(_chunk_to_table(it.chunk))
             tb.unit = it.chunk.meta.get("unit") or tb.unit
+            tb.section = it.chunk.meta.get("section") or tb.section or ""
             tables.append(tb)
         return self._calc_from_question_tables(q_clean, tables)
 
@@ -1150,13 +1203,19 @@ class FinSageEngine:
         return ""
 
     def _calc_from_tables(self, tables: list, question: str, op: str, allow_lcs: bool):
-        for tb in tables:
-            if op == "lookup":
+        if op == "lookup":
+            # 同名指标可能在国际/中国两套准则小节各出现一次：按小节优先级（中国准则优先）挑，而非取第一张表
+            hits: list[tuple[int, tuple]] = []
+            for tb in tables:
                 res = self._lookup_cell(tb, question, allow_lcs=allow_lcs,
                                         want_unit=self._requested_money_unit(question))
                 if res is not None:
-                    return res
-                continue
+                    hits.append((self._section_rank(getattr(tb, "section", "")), res))
+            if hits:
+                hits.sort(key=lambda h: h[0])
+                return hits[0][1]
+            return None
+        for tb in tables:
             if op in ("trend", "cagr"):
                 metric = self._metric_phrase(question)
                 if not metric:
@@ -1253,6 +1312,10 @@ class FinSageEngine:
             label_unit = ""
             if re.search(r"元[/／]股", label):
                 label_unit = "元/股"
+            elif "每股收益" in label or "每股盈利" in label:
+                label_unit = "元/股"  # 银行/保险表格的「基本每股收益」行标签常不带单位，不能沿用表头的「百万元」
+            elif "每股" in label:
+                label_unit = "元"
             else:
                 for u in ("百万元", "千万元", "十亿元", "亿元", "万元", "千元", "元"):
                     if u in label:
@@ -1287,20 +1350,34 @@ class FinSageEngine:
             tb = structure_table(_chunk_to_table(ch))
             tb.headers = _normalize_headers(tb.headers)
             tb.unit = ch.meta.get("unit") or tb.unit
+            tb.section = ch.meta.get("section") or tb.section or ""
             yield tb
+
+    @staticmethod
+    def _section_rank(section: str) -> int:
+        """同名指标在国际/中国两套准则小节重复出现时的优先级：中国准则 > 无小节标签 > 国际准则。"""
+        s = section or ""
+        if not s:
+            return 1
+        if "中国" in s and "国际" not in s:
+            return 0
+        return 2
 
     def lookup_metric(self, metric: str, period: str | None = None, source: str | None = None) -> dict | None:
         """查表工具：返回指定指标在指定期间（年度/季度）的精确单元格值 + 单元格级引用。"""
-        metric = (metric or "").strip()
+        metric = _apply_metric_synonyms((metric or "").strip())
         if not metric:
             return None
         q = f"{metric} {period or ''}".strip()
         for allow_lcs in (False, True):
+            hits: list[tuple[int, tuple]] = []
             for tb in self._table_blocks(source=source):
                 res = self._lookup_cell(tb, q, require_period=bool(period), allow_lcs=allow_lcs)
-                if res is None:
-                    continue
-                text, exprs, cits, val, unit = res
+                if res is not None:
+                    hits.append((self._section_rank(getattr(tb, "section", "")), res))
+            if hits:
+                hits.sort(key=lambda h: h[0])
+                text, exprs, cits, val, unit = hits[0][1]
                 return {
                     "kind": "value",
                     "text": text,
@@ -1356,7 +1433,7 @@ class FinSageEngine:
         返回 {"kind": "value", "text", "expressions", "citations", "value", "unit", "series", "cagr"}。
         """
         op = (op or "trend").strip().lower()
-        metric = (metric or "").strip()
+        metric = _apply_metric_synonyms((metric or "").strip())
         if op not in ("trend", "cagr") or not metric:
             return None
         srcs = self._trend_sources(source)
@@ -1517,7 +1594,8 @@ class FinSageEngine:
     ) -> dict | None:
         """计算工具：op ∈ {yoy, ratio, delta, trend, cagr}，返回精确值、算式与参与计算的原始单元格引用。"""
         op = (op or "").strip().lower()
-        metric = (metric or "").strip()
+        metric = _apply_metric_synonyms((metric or "").strip())
+        denominator = _apply_metric_synonyms((denominator or "").strip()) or None
         if op not in ("yoy", "ratio", "delta", "trend", "cagr") or not metric:
             return None
         if op in ("trend", "cagr"):
@@ -1766,9 +1844,10 @@ class FinSageEngine:
         指定公司不存在、口径不一致且无法换算）时返回 None 或不可排序的清单。
         """
         op = (op or "value").strip().lower()
-        if op not in ("value", "yoy", "ratio", "diff"):
+        if op not in ("value", "yoy", "ratio", "diff", "share", "times"):
             return None
-        metric = (metric or "").strip()
+        metric = _apply_metric_synonyms((metric or "").strip())
+        denominator = _apply_metric_synonyms((denominator or "").strip()) or None
         if not metric:
             return None
 
@@ -1796,7 +1875,7 @@ class FinSageEngine:
 
         rows: list[dict] = []
         for src in sources:
-            if op in ("value", "diff"):
+            if op in ("value", "diff", "share", "times"):
                 hit = self.lookup_metric(metric, period, source=src)
             elif op == "yoy":
                 hit = self.compute_metric("yoy", metric, period, source=src)
@@ -1806,8 +1885,8 @@ class FinSageEngine:
                 # 参与对比的任一家缺数时不排名（否则可能漏掉真正最高的一家），交给上层回退/拒答
                 return None
             val, unit = hit["value"], hit["unit"]
-            mult = _UNIT_TO_YUAN.get(unit) if op in ("value", "diff") else None
-            comparable = val * mult if mult else (val if op in ("yoy", "ratio") else None)
+            mult = _UNIT_TO_YUAN.get(unit) if op in ("value", "diff", "share", "times") else None
+            comparable = val * mult if mult else (val if op in ("yoy", "ratio") or unit == "%" else None)
             rows.append({
                 "source": src,
                 "name": _company_short_name(src),
@@ -1816,16 +1895,68 @@ class FinSageEngine:
                 "comparable": comparable,
                 "citations": list(hit.get("citations") or []),
             })
-        if len(rows) < 2 or (op == "diff" and len(rows) != 2):
+        if len(rows) < 2 or (op in ("diff", "share", "times") and len(rows) != 2):
             return None
 
-        label = {"value": metric, "yoy": f"{metric}同比增长率", "ratio": f"{metric}占比", "diff": f"{metric}差额"}[op]
         period_txt = f"{period}" if period else ""
+        if op in ("share", "times"):
+            # 跨公司占比 / 倍数：A 的同指标 ÷ B 的同指标（按出现顺序，A 在前）
+            if any(r["comparable"] is None for r in rows) or not rows[1]["comparable"]:
+                return None
+            num, den = rows[0], rows[1]
+            ratio = num["comparable"] / den["comparable"]
+            if all(r["unit"] == "%" for r in rows):
+                lines = [f"- {r['name']}：{r['value']:.2f}%" for r in rows]
+                expr = f"{num['value']:.2f}% ÷ {den['value']:.2f}% = {ratio:.4f}"
+            else:
+                max_abs = max(abs(r["comparable"]) for r in rows)
+                if max_abs >= 1e8:
+                    disp_unit, div = "亿元", 1e8
+                elif max_abs >= 1e4:
+                    disp_unit, div = "万元", 1e4
+                else:
+                    disp_unit, div = "元", 1.0
+                lines = [
+                    f"- {r['name']}：{r['comparable'] / div:,.2f} {disp_unit}（原始披露 {r['value']:,.2f} {r['unit']}）".strip()
+                    for r in rows
+                ]
+                expr = f"{num['comparable']:,.2f} ÷ {den['comparable']:,.2f} = {ratio:.4f}"
+            header = f"按统一口径对比 {period_txt}{metric}：" if period else f"按统一口径对比{metric}："
+            if op == "share":
+                concl = (f"结论：{num['name']}{period_txt}{metric}占{den['name']}同指标的 {ratio * 100:.2f}%"
+                         f"（算式：{expr}，即 {ratio * 100:.2f}%）。")
+            else:
+                concl = (f"结论：{num['name']}{period_txt}{metric}是{den['name']}的 {ratio:.2f} 倍"
+                         f"（算式：{expr}）。")
+            return {
+                "kind": "compare",
+                "text": "\n".join([header, *lines, concl]),
+                "expressions": [expr],
+                "citations": [c for r in rows for c in r["citations"]],
+                "items": [
+                    {"source": r["source"], "name": r["name"], "value": r["value"], "unit": r["unit"],
+                     "display": f"{r['value'] * 100:.2f}%" if r["unit"] == "%" else f"{r['value']:,.2f} {r['unit']}".strip()}
+                    for r in rows
+                ],
+                "winner": None,
+                "winner_name": None,
+            }
+
+        label = {"value": metric, "yoy": f"{metric}同比增长率", "ratio": f"{metric}占比", "diff": f"{metric}差额"}[op]
         can_rank = all(r["comparable"] is not None for r in rows)
+        pct_mode = can_rank and all(r["unit"] == "%" for r in rows)
         lines: list[str] = []
         winner = None
         ranked: list[dict] = []
-        if op in ("value", "diff") and can_rank:
+        if op in ("value", "diff") and can_rank and pct_mode:
+            # 比率类指标（净资产收益率等，单位 %）：直接按百分数比高低
+            for r in rows:
+                r["display"] = f"{r['value']:.2f}%"
+                lines.append(f"- {r['name']}：{r['display']}")
+            header = f"对比 {period_txt}{label}："
+            ranked = sorted(rows, key=lambda r: r["comparable"], reverse=True)
+            winner = ranked[0] if ranked[0]["comparable"] > ranked[1]["comparable"] else None
+        elif op in ("value", "diff") and can_rank:
             # 先统一换算到元，再按量级决定展示单位（亿元 / 万元 / 元）
             max_abs = max(abs(r["comparable"]) for r in rows)
             if max_abs >= 1e8:
@@ -1864,7 +1995,7 @@ class FinSageEngine:
         else:
             concl = "结论：披露口径不一致，无法直接比较高低。"
 
-        if op == "diff" and can_rank and len(ranked) == 2:
+        if op == "diff" and can_rank and len(ranked) == 2 and not pct_mode:
             hi, lo = ranked[0], ranked[1]
             diff_amt = hi["comparable"] - lo["comparable"]
             header = f"按统一口径（{disp_unit}）对比 {period_txt}{metric}："
@@ -2017,11 +2148,26 @@ class FinSageEngine:
             if len(re.findall(r"[\u4e00-\u9fff]", raw_label)) < 2 or _PERIOD_ROW_RE.match(raw_label):
                 continue
             rows.append((idx, FinSageEngine._label_norm(row[0]), raw_label))
+        # 「归属于本行普通股股东的股东权益」扣除了其他权益工具，口径不同于「归属于上市公司股东的净资产」；
+        # 表里同时有「股东权益」这类非普通股权益行时（如平安银行），问净资产不能用普通股行顶替；
+        # 只有普通股权益一行时（如中兴通讯）仍按市场惯例沿用
+        equity_q = (
+            any(k in q for k in ("净资产", "股东权益", "所有者权益", "权益"))
+            and "净利润" not in q and "普通股" not in q and "每股" not in q
+        )
+        has_plain_equity = any(
+            "普通股" not in rl and "每股" not in rl
+            and any(k in rl for k in ("股东权益", "所有者权益", "净资产"))
+            for _i, _l, rl in rows
+        )
+        skip_common = equity_q and has_plain_equity
         best: tuple[tuple[int, int, int], int] | None = None
         for idx, label, raw_label in rows:
             if not label:
                 continue
             if q_asks_rate and "率" not in label:
+                continue
+            if skip_common and "普通股" in raw_label:
                 continue
             matched = [
                 v for v in variants
@@ -2040,6 +2186,8 @@ class FinSageEngine:
             if not label:
                 continue
             if q_asks_rate and "率" not in label:
+                continue
+            if skip_common and "普通股" in _raw_label:
                 continue
             compat = [v for v in variants if FinSageEngine._row_compatible(label, v, allow_truncated=True)]
             if not compat:

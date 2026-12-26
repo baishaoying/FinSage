@@ -36,7 +36,8 @@ def build_chunks(parsed: dict[str, Any], max_chars: int = 500) -> list[Chunk]:
                     page=page_no,
                     table_name=table.name,
                     kind="table",
-                    meta={"headers": table.headers, "unit": table.unit, "n_rows": len(table.rows)},
+                    meta={"headers": table.headers, "unit": table.unit, "n_rows": len(table.rows),
+                          "section": table.section},
                 )
             )
         text = (page.get("text") or "").strip()

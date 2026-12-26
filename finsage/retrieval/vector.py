@@ -20,15 +20,31 @@ _DIM = 256
 
 _MODEL_CACHE: dict[str, tuple] = {}
 _MODEL_LOCK = threading.Lock()
+# 词项 → (投影维度, 符号) 的记忆化缓存：同一词项在 1.7 万切片里反复出现，
+# 缓存后冷启动构建哈希向量无需对每个词重复做 md5
+_TOKEN_PROJ: dict[str, tuple[int, float]] = {}
+_TOKEN_PROJ_LOCK = threading.Lock()
+_TOKEN_PROJ_MAX = 500_000
+
+
+def _token_projection(tok: str, dim: int) -> tuple[int, float]:
+    if dim == _DIM:
+        hit = _TOKEN_PROJ.get(tok)
+        if hit is not None:
+            return hit
+    h = int(hashlib.md5(tok.encode("utf-8")).hexdigest(), 16)
+    proj = (h % dim, 1.0 if (h >> 8) & 1 else -1.0)
+    if dim == _DIM and len(_TOKEN_PROJ) < _TOKEN_PROJ_MAX:
+        with _TOKEN_PROJ_LOCK:
+            _TOKEN_PROJ.setdefault(tok, proj)
+    return proj
 
 
 def hash_embed(text: str, dim: int = _DIM) -> list[float]:
     """确定性哈希向量（字符 n-gram 投影），无需模型即可跑通向量通道。"""
     vec = [0.0] * dim
     for tok in tokenize(text):
-        h = int(hashlib.md5(tok.encode("utf-8")).hexdigest(), 16)
-        idx = h % dim
-        sign = 1.0 if (h >> 8) & 1 else -1.0
+        idx, sign = _token_projection(tok, dim)
         vec[idx] += sign
     norm = math.sqrt(sum(v * v for v in vec)) or 1.0
     return [v / norm for v in vec]
