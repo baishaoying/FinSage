@@ -90,6 +90,7 @@ python eval/evaluate.py --dataset eval/dataset_adversarial.json --no-llm --index
 
 - 独立第二路径 `scripts/independent_extract.py` 不共享主引擎代码（另一套 pdfplumber 表头/文本行解析），用于生成留出集 gold 与交叉校验；结果缓存到 `data/`（已忽略）。
 - 对抗集 53 题全为应拒答：年份越界 20 / 未披露指标 18 / 未知公司 5 / 未知公司对比 5 / 趋势越界 5。
+- 复现守卫前后差异：`python scripts/repro_guard_ablation.py`（只在内存里临时关掉守卫重跑，不改数据与 gold）：74 家集 74 道拒答题关守卫 63/74（硬答 11）→ 开守卫 74/74，可答题 730/730 不变；对抗集关守卫 27/53 → 开守卫 53/53。
 
 ## API 与运维
 
@@ -115,7 +116,7 @@ python eval/evaluate.py --dataset eval/dataset_adversarial.json --no-llm --index
 | 五年自动集 | 4,336 | **99.98%**（4,335/4,336） | 可回答题 100%、拒答 370/371、引用 99.97%、0.36s/题（p95 0.46s） |
 | 双路径一致子集 | 3,778 | **99.97%** | 引用页/表级与单元格级 100% |
 | 独立留出集 | 99 | **100%** | 引用 100%、0.33s/题 |
-| 扰动/对抗集 | 53 | **100%**（守卫前 24/53） | 全部正确拒答、0.31s/题 |
+| 扰动/对抗集 | 53 | **100%**（关掉未知公司 / 年份越界两个守卫重跑为 27/53） | 全部正确拒答、0.31s/题 |
 | LLM 抽样（DeepSeek `deepseek-chat`） | 40 | **100%** | 1.00s/题，30 次调用 / 68,534 tokens |
 | Agent 重复方差（24 题 × 3） | 72 次运行 | **100.0% ± 0.0%** | 1.49s/题，154 次调用 / 297,459 tokens，工具调用 29/27/28 |
 | Agent 全量（2025 单年 804 题） | 804 | **100%** | 1.37s/题，1,753 次调用 / 2,939,770 tokens，1,004 次工具调用 |
@@ -123,7 +124,7 @@ python eval/evaluate.py --dataset eval/dataset_adversarial.json --no-llm --index
 口径与局限（请和数字一起读）：
 
 - 语料为**摘要级**（4–20 页），非完整年报；以上说明的是「查表/计算 → 单元格引用 → 拒答」及「来源过滤 + 同口径对比 + 年份消歧」这条确定性链路在 75 家 × 5 年真实摘要上可用，不代表开放域。
-- 唯一错题 U110：宝钢股份 2022 现金分红总额——摘要披露了「拟派发现金股利…预计分红 22.16 亿元」但无该字样，系统按事实题作答，数据集标注为应拒答（指标名守卫依赖字面短语的边界）。
+- 唯一错题 U110：宝钢股份 2022 现金分红总额——摘要第 2 页披露了「2022 年下半年拟派发现金股利 0.10 元/股……预计分红 2,215,635,574.90 元」和「2022 年度预计分红总额 6,203,819,491.60 元」，但全文没有「现金分红总额」字样；数据集按字面判定该指标未披露（应拒答），系统按事实题摘录了第 2 页原文（含全年 62.04 亿元）。属标注口径与字面短语守卫的边界，未改 gold。
 - 交叉校验 87.13% 是「两条独立路径能互相印证的比例」，不是错误率：不一致 558 题中 `indep_missing` 412（第二路径漏抽）、`citation_mismatch` 80（同值多处定位不同）、`value_mismatch` 66（口径不同）；未人工裁定。
 - 抽取校验 360/371 份 9 项全过，剩余 11 份极端版式/扫描件为已知局限；LLM/Agent 为 `temperature=0` 抽样结果，4,336 题未跑全量 LLM/Agent。
 
@@ -155,6 +156,7 @@ finsage/
   web/（index.html + static/app.js + styles.css，原生前端）
 scripts/   fetch_batch.py fetch_cninfo.py validate_extraction.py build_dataset_big.py build_index.py
            independent_extract.py build_independent_set.py build_adversarial.py verify_dataset.py
+           repro_guard_ablation.py
 eval/      evaluate.py ablation.py dataset_*.json report_*.json verification_report.json
 tests/     9 个测试文件 138 项
 docs/screenshots/  Dockerfile  .github/workflows/ci.yml  .env.example  README.md  LICENSE
