@@ -74,7 +74,7 @@ _GUARD_METRICS: tuple[tuple[str, ...], ...] = (
     ("研发投入",),
     ("资产负债率",),
     ("毛利率",),
-    ("净利率",),
+    ("净利率", "净利润率", "归母净利润率", "利润率"),
     ("员工总数", "员工人数", "在职员工"),
     ("商誉",),
     ("海外收入", "境外收入"),
@@ -172,6 +172,38 @@ _COMPANY_ALIASES: dict[str, str] = {
     "迈瑞": "迈瑞医疗", "讯飞": "科大讯飞", "顺丰": "顺丰控股", "汇川": "汇川技术",
     "恒瑞": "恒瑞医药",
 }
+
+# 6 位 A 股代码 → 公司简称（与 scripts/fetch_batch.py 的下载名单一致；只在语料里有该公司时生效）
+_STOCK_CODES: dict[str, str] = {
+    "600519": "贵州茅台", "000333": "美的集团", "000858": "五粮液", "600036": "招商银行", "601318": "中国平安",
+    "300750": "宁德时代", "002594": "比亚迪", "000651": "格力电器", "600887": "伊利股份", "600276": "恒瑞医药",
+    "000002": "万科A", "600900": "长江电力", "601088": "中国神华", "603288": "海天味业", "601012": "隆基绿能",
+    "300760": "迈瑞医疗", "600030": "中信证券", "002352": "顺丰控股", "600690": "海尔智家", "000568": "泸州老窖",
+    "601166": "兴业银行", "600309": "万华化学", "000063": "中兴通讯", "002415": "海康威视", "601899": "紫金矿业",
+    "600028": "中国石化", "601857": "中国石油", "000001": "平安银行", "600104": "上汽集团", "601668": "中国建筑",
+    "601398": "工商银行", "601288": "农业银行", "601988": "中国银行", "601939": "建设银行", "601328": "交通银行",
+    "600016": "民生银行", "002142": "宁波银行", "601601": "中国太保", "601628": "中国人寿", "601336": "新华保险",
+    "000538": "云南白药", "600436": "片仔癀", "002304": "洋河股份", "000596": "古井贡酒", "600809": "山西汾酒",
+    "000895": "双汇发展", "002714": "牧原股份", "600438": "通威股份", "688981": "中芯国际", "603501": "韦尔股份",
+    "002371": "北方华创", "300124": "汇川技术", "300059": "东方财富", "601211": "国泰君安", "601688": "华泰证券",
+    "000776": "广发证券", "600048": "保利发展", "600019": "宝钢股份", "603993": "洛阳钼业", "601225": "陕西煤业",
+    "600941": "中国移动", "601728": "中国电信", "000725": "京东方A", "002475": "立讯精密", "603259": "药明康德",
+    "300015": "爱尔眼科", "000661": "长春高新", "002027": "分众传媒", "601766": "中国中车", "600031": "三一重工",
+    "002230": "科大讯飞", "688111": "金山办公", "300033": "同花顺", "600570": "恒生电子", "600585": "海螺水泥",
+}
+# 摘要只有全年数与分季度表，没有「上半年 / 前三季度」累计数：问句出现这些期间词时不能拿全年数作答
+_PARTIAL_PERIOD_WORDS = ("上半年", "下半年", "半年度", "半年报", "前三季度", "前三个季度", "前两季度", "前二季度")
+# 口语化盈利问法 → 净利润（未指明口径时再按归母口径处理）
+_PROFIT_PHRASES = ("赚了多少钱", "赚多少钱", "赚了多少", "赚多少", "挣了多少钱", "挣多少钱", "挣了多少", "挣多少",
+                   "盈利是多少", "盈利多少")
+
+
+def _apply_profit_phrases(text: str) -> str:
+    """把「赚了多少钱 / 盈利多少」等口语盈利问法换成「净利润是多少」（「盈利能力」等非金额问法不动）。"""
+    s = text or ""
+    for w in _PROFIT_PHRASES:
+        s = s.replace(w, "净利润是多少")
+    return re.sub(r"盈利(?!能力|水平|质量|状况|情况|模式|预测|同比|增长)", "净利润是多少", s)
 
 
 def _metric_key(text: str) -> str:
@@ -441,6 +473,12 @@ class FinSageEngine:
                 pos = q.find(alias)
                 if pos >= 0:
                     hits[canon] = pos
+        # 6 位 A 股代码（如「600519」→「贵州茅台」）；只在语料里有该公司时生效，且要求前后不是数字
+        for code, canon in _STOCK_CODES.items():
+            if canon in names and canon not in hits:
+                m = re.search(rf"(?<!\d){code}(?!\d)", q)
+                if m:
+                    hits[canon] = m.start()
         return sorted(((pos, n) for n, pos in hits.items()), key=lambda x: x[0])
 
     def infer_source(self, question: str) -> str | None:
@@ -650,6 +688,13 @@ class FinSageEngine:
         names = {n for n in (_company_short_name(s) for s in self.sources) if n}
         tokens = [t.strip(" 　的") for t in _COMPANY_SPLIT_RE.split(prefix) if t.strip(" 　的")]
         for tok in tokens:
+            # 6 位股票代码：在映射表且语料里有该公司才算已知，否则按未知公司拒答
+            mcode = re.fullmatch(r"(?:sh|sz|bj)?(\d{6})(?:\.(?:sh|sz|bj))?", tok, flags=re.IGNORECASE)
+            if mcode:
+                code = mcode.group(1)
+                if _STOCK_CODES.get(code) in names:
+                    continue
+                return f"资料中未包含股票代码「{code}」的财报数据（当前语料覆盖 {len(names)} 家 A 股上市公司），无法回答该问题。"
             if not re.search(r"[\u4e00-\u9fffA-Za-z]", tok):
                 continue
             if any(tok == n or tok in n or n in tok for n in names):
@@ -741,6 +786,7 @@ class FinSageEngine:
         "value", "unit"}；answer() 与 answer_stream() 共用，保证流式与非流式结论一致。
         """
         question = self._expand_relative_years(question)
+        question = _apply_profit_phrases(question)
         if source is None:
             source = self.infer_source(question)
         tr = trace_var.get()
@@ -753,6 +799,16 @@ class FinSageEngine:
                 tr["route"] = "abstain"
                 tr["abstain_reason"] = "unknown_company"
             return {"source": source, "abstain": unknown}
+        # 摘要只有全年数与分季度表，没有「上半年 / 前三季度」累计数 → 拒答，不拿全年数顶替
+        partial = next((w for w in _PARTIAL_PERIOD_WORDS if w in question), None)
+        if partial is not None:
+            if tr is not None:
+                tr["route"] = "abstain"
+                tr["abstain_reason"] = "partial_period"
+            return {
+                "source": source,
+                "abstain": f"资料只披露全年数与分季度数据，没有「{partial}」累计口径，无法回答该问题；请改问全年或具体季度。",
+            }
         # 问句点名的年份超出语料覆盖范围（如 2018 年 / 2026 年）→ 拒答，不拿相邻年份数字顶替
         oor = self._out_of_range_reason(question, source)
         if oor is not None:
@@ -1018,6 +1074,9 @@ class FinSageEngine:
         for alias, canon in _COMPANY_ALIASES.items():
             if canon in names and alias in q:
                 q = q.replace(alias, "")
+        for code, canon in _STOCK_CODES.items():
+            if canon in names:
+                q = re.sub(rf"(?<!\d){code}(?!\d)", "", q)
         return q
 
     def _calc_from_question_tables(self, question: str, tables: list):
@@ -1912,6 +1971,11 @@ class FinSageEngine:
         标签与问题口径冲突（净利润/净资产、基本/稀释、扣非/非扣非）时跳过。
         """
         q = _norm(question)
+        # 问「净利润率 / 毛利率」等比率时不能落到金额行（如「净利润」）；「同比增长率 / 复合增长率」是增速问法，不算
+        q_rate = q
+        for w in ("复合增长率", "增长率"):
+            q_rate = q_rate.replace(w, "")
+        q_asks_rate = "率" in q_rate
         q_syn = q
         for alias in sorted(_ROW_SYNONYMS, key=len, reverse=True):
             canonical = _ROW_SYNONYMS[alias]
@@ -1934,6 +1998,8 @@ class FinSageEngine:
         for idx, label, raw_label in rows:
             if not label:
                 continue
+            if q_asks_rate and "率" not in label:
+                continue
             matched = [
                 v for v in variants
                 if label in v and FinSageEngine._row_compatible(label, v, allow_truncated=allow_lcs)
@@ -1949,6 +2015,8 @@ class FinSageEngine:
         best_lcs = (0, None)
         for idx, label, _raw_label in rows:
             if not label:
+                continue
+            if q_asks_rate and "率" not in label:
                 continue
             compat = [v for v in variants if FinSageEngine._row_compatible(label, v, allow_truncated=True)]
             if not compat:
