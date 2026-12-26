@@ -13,9 +13,10 @@
 - **引用溯源**：每个答案数字定位到单元格（source / page / table / row / col），计算题引用参与计算的原始单元格；评测分页/表级与单元格级两档统计。
 - **五年公开语料**：75 家 A 股上市公司 2021–2025 年年度报告摘要 **371 份公开 PDF**（247MB / 17,719 切片，语料不入仓库）；同一公司按问句年份消歧（缺年退到其后最近年度），跨年趋势/CAGR 汇总多份文档。
 - **四层拒答**：覆盖率阈值、指标名守卫（未披露指标不用相近词冒充）、未知公司守卫、年份越界守卫（不拿相邻年份或未来计划列顶替）。
+- **口语化问法**：公司俗称（茅台 / 招行 / 宁德…）、营收增速、只问「净利润」（默认归母口径并注明）、「谁高 / 相差多少」、「是多少亿元」、「去年 / 前年」等常见说法都走确定性路径。
 - **Agentic RAG**：5 个确定性工具（lookup / compute / compare / search / abstain）+ Function Calling 多轮规划 + 同轮并行 + 工具结果缓存 + 历史压缩 + LangGraph 状态机 + 数字 grounding 校验。
 - **评测自洽**：4,336 题自动集 + 独立第二抽取路径交叉校验（87.13% 一致）+ 独立留出集 99 题 + 扰动对抗集 53 题 + Agent 重复方差。
-- **前端与运维**：原生 HTML/JS 三视图（对话 / 评测 / 运维，零构建）；JSON 日志、`/metrics`、可选 API Key 鉴权、SQLite 会话持久化、Docker、GitHub Actions CI（3.10–3.13 矩阵，138 项测试）。
+- **前端与运维**：原生 HTML/JS 三视图（对话 / 评测 / 运维，零构建）；JSON 日志、`/metrics`、可选 API Key 鉴权、SQLite 会话持久化、Docker、GitHub Actions CI（3.10–3.13 矩阵，151 项测试）。
 - **轻量自包含**：核心仅依赖 pdfplumber，不填任何 API Key 也能跑通抽取式全流程；LLM 为可选增强。
 
 ## 演示
@@ -29,7 +30,7 @@
 ```bash
 pip install -e ".[api,llm,eval,dev]"    # 本地 BGE 向量/精排另装 .[local]；全量 .[all]
 cp .env.example .env                    # 可选：填 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL（OpenAI 兼容）
-pytest -q                               # 138 passed
+pytest -q                               # 151 passed
 python eval/evaluate.py --brief         # 示例集自检（虚构数据，零依赖）
 ```
 
@@ -158,7 +159,7 @@ scripts/   fetch_batch.py fetch_cninfo.py validate_extraction.py build_dataset_b
            independent_extract.py build_independent_set.py build_adversarial.py verify_dataset.py
            repro_guard_ablation.py
 eval/      evaluate.py ablation.py dataset_*.json report_*.json verification_report.json
-tests/     9 个测试文件 138 项
+tests/     10 个测试文件 151 项
 docs/screenshots/  Dockerfile  .github/workflows/ci.yml  .env.example  README.md  LICENSE
 ```
 

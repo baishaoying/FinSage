@@ -35,7 +35,7 @@ _ABSTAIN_EXTRA_HINTS = (
 )
 # 固定拒答话术：模型明确拒答时即使后面附了 500 字以内的解释（如「未披露负债合计，无法计算」）也算拒答
 _EXPLICIT_ABSTAIN_HINTS = (ABSTAIN_PHRASE, "资料中未披露相关信息", "无法回答该问题")
-_YOY_WORDS = ("同比", "增长率", "增长", "增长了多少")
+_YOY_WORDS = ("同比", "增长率", "增长", "增长了多少", "增速", "涨幅", "增幅", "增长幅度")
 # 多年份趋势 / 复合增长率（CAGR）问句识别
 _TREND_WORDS = ("趋势", "近三年", "近3年", "近两年", "近2年", "近四年", "近4年", "三年", "历年", "逐年", "各年", "复合增长率", "年复合", "cagr")
 _CAGR_WORDS = ("复合增长率", "年复合", "cagr")
@@ -47,11 +47,13 @@ _METRIC_STRIP_WORDS = (
     "请问", "帮我", "查一下", "一下", "的", "是", "了", "呢", "吗", "从", "到", "至", "年",
     "？", "?", "，", ",", "、", " ",
 )
-_DELTA_WORDS = ("差额", "增加", "减少", "变化")
+_DELTA_WORDS = ("差额", "增加", "减少", "变化", "相差", "差多少", "差值", "多多少", "少多少")
+# 跨公司差额问法（「A 和 B 的营收相差多少」→ 对比工具求差）
+_DIFF_WORDS = ("相差", "差多少", "差额", "差值", "多多少", "少多少")
 _LOOKUP_HINTS = ("多少", "是多少", "为多少", "金额", "数值", "几")
 _QUARTER_WORDS = ("第一季度", "第二季度", "第三季度", "第四季度", "一季度", "二季度", "三季度", "四季度", "q1", "q2", "q3", "q4")
 # 跨公司对比问句识别（无 LLM 的抽取式路径与 Agent 兜底共用）
-_COMPARE_CUES = ("哪家", "哪个", "哪一", "谁更", "谁最", "更高", "最高", "比较", "对比", "分别")
+_COMPARE_CUES = ("哪家", "哪个", "哪一", "谁更", "谁最", "更高", "最高", "比较", "对比", "分别", "谁高", "谁多", "谁大", "哪家高", "哪家多", "谁强")
 _COMPARE_METRICS = (
     ("归属于上市公司股东的净利润", ("归属于上市公司股东的净利润", "归母净利润", "净利润")),
     ("归属于上市公司股东的净资产", ("归属于上市公司股东的净资产", "归母净资产", "净资产")),
@@ -155,6 +157,29 @@ _ROW_SYNONYMS = {
     "每股收益": "基本每股收益",
     "营收": "营业收入",
 }
+# 公司俗称 → 摘要文件名里的公司简称（仅在语料里确实有该公司时生效；全称/简称本身仍走原有匹配）
+_COMPANY_ALIASES: dict[str, str] = {
+    "茅台": "贵州茅台", "汾酒": "山西汾酒", "老窖": "泸州老窖", "洋河": "洋河股份", "白药": "云南白药",
+    "招行": "招商银行", "工行": "工商银行", "建行": "建设银行", "农行": "农业银行", "中行": "中国银行",
+    "交行": "交通银行", "太保": "中国太保", "人寿": "中国人寿",
+    "万科": "万科A", "京东方": "京东方A", "中兴": "中兴通讯", "中车": "中国中车",
+    "中石油": "中国石油", "中石化": "中国石化", "神华": "中国神华", "中移动": "中国移动", "中电信": "中国电信",
+    "宁德": "宁德时代", "海螺": "海螺水泥", "隆基": "隆基绿能", "通威": "通威股份",
+    "格力": "格力电器", "美的": "美的集团", "海尔": "海尔智家", "海康": "海康威视",
+    "海天": "海天味业", "药明": "药明康德", "立讯": "立讯精密", "万华": "万华化学",
+    "三一": "三一重工", "上汽": "上汽集团", "爱尔": "爱尔眼科", "古井": "古井贡酒",
+    "紫金": "紫金矿业", "宝钢": "宝钢股份", "双汇": "双汇发展", "伊利": "伊利股份",
+    "迈瑞": "迈瑞医疗", "讯飞": "科大讯飞", "顺丰": "顺丰控股", "汇川": "汇川技术",
+    "恒瑞": "恒瑞医药",
+}
+
+
+def _metric_key(text: str) -> str:
+    """指标名归一（口语别名 + 行标签写法），用于判断两个指标是否同一口径（如「营收」与「营业总收入」）。"""
+    s = re.sub(r"\s+", "", str(text or ""))
+    for alias in sorted(_ROW_SYNONYMS, key=len, reverse=True):
+        s = s.replace(alias, _ROW_SYNONYMS[alias])
+    return _canon_label(s)
 
 
 def _norm(text: str) -> str:
@@ -398,6 +423,26 @@ class FinSageEngine:
             return dated[-1][1]
         return matched[0]
 
+    def _company_hits(self, text: str) -> list[tuple[int, str]]:
+        """按出现顺序列出文本里提到的公司（值为文件名里的公司简称），支持全称与常见俗称（如「茅台」→「贵州茅台」）。"""
+        q = text or ""
+        names: list[str] = []
+        for s in self.sources:
+            n = _company_short_name(s)
+            if n and n not in names:
+                names.append(n)
+        hits: dict[str, int] = {}
+        for n in names:
+            pos = q.find(n)
+            if pos >= 0:
+                hits[n] = pos
+        for alias, canon in _COMPANY_ALIASES.items():
+            if canon in names and canon not in hits:
+                pos = q.find(alias)
+                if pos >= 0:
+                    hits[canon] = pos
+        return sorted(((pos, n) for n, pos in hits.items()), key=lambda x: x[0])
+
     def infer_source(self, question: str) -> str | None:
         """多文档语料下从问题文本推断公司对应的文档来源（模型/调用方漏传 company 时的兜底）。
 
@@ -406,41 +451,29 @@ class FinSageEngine:
         if len(self.sources) <= 1:
             return None
         q = question or ""
-        hits: list[tuple[int, str]] = []
-        for s in self.sources:
-            name = _company_short_name(s)
-            if name and name in q:
-                hits.append((q.find(name), s))
+        hits = self._company_hits(q)
         if not hits:
+            # 公司全称/带后缀的写法：取简称前缀在问句里的最长命中（如「贵州茅台酒股份有限公司」）
             for s in self.sources:
                 name = _company_short_name(s)
                 for end in range(len(name), 1, -1):
                     if name[:end] in q:
-                        hits.append((q.find(name[:end]), s))
+                        hits.append((q.find(name[:end]), name))
                         break
         if not hits:
             return None
         hits.sort(key=lambda x: x[0])
-        company = _company_short_name(hits[0][1])
         m = re.search(r"(20\d{2})", q)
         period = f"{m.group(1)}年" if m else None
-        return self.resolve_source(company, period=period)
+        return self.resolve_source(hits[0][1], period=period)
 
     def companies_in_question(self, question: str) -> list[str]:
         """按出现顺序列出问题里提到的公司对应的文档来源（多公司对比题用；多年份时按问句年份选文档）。"""
         q = question or ""
         m = re.search(r"(20\d{2})", q)
         period = f"{m.group(1)}年" if m else None
-        found: dict[str, tuple[int, str]] = {}
-        for s in self.sources:
-            name = _company_short_name(s)
-            if name and name in q:
-                pos = q.find(name)
-                if name not in found or pos < found[name][0]:
-                    found[name] = (pos, s)
-        ordered = sorted(found.items(), key=lambda kv: kv[1][0])
         out: list[str] = []
-        for name, _ in ordered:
+        for _pos, name in self._company_hits(q):
             src = self.resolve_source(name, period=period)
             if src and src not in out:
                 out.append(src)
@@ -458,7 +491,7 @@ class FinSageEngine:
         if len(self.sources) < 2:
             return None
         q = _norm(question)
-        if not any(c in q for c in _COMPARE_CUES):
+        if not any(c in q for c in _COMPARE_CUES) and not any(k in q for k in _DIFF_WORDS):
             return None
         companies = self.companies_in_question(question)
         if len(companies) < 2:
@@ -476,6 +509,8 @@ class FinSageEngine:
             denominator = self._metric_from_text(right)
         else:
             metric = self._metric_from_text(q)
+            if metric and any(k in q for k in _DIFF_WORDS):
+                op = "diff"
         if not metric or (op == "ratio" and not denominator):
             return None
         res = self.compare_metric(metric, period, op=op, denominator=denominator, companies=companies)
@@ -619,6 +654,9 @@ class FinSageEngine:
                 continue
             if any(tok == n or tok in n or n in tok for n in names):
                 continue
+            # 常见俗称（「茅台」「招行」等）能解析到语料里的公司，不算未知公司
+            if any(alias in tok and canon in names for alias, canon in _COMPANY_ALIASES.items()):
+                continue
             if any(k in tok for k in ("营业收入", "净利润", "总资产", "净资产", "每股", "同比", "增长", "占比", "趋势", "多少", "哪家", "哪些")):
                 continue
             return f"资料中未包含「{tok}」的财报数据（当前语料覆盖 {len(names)} 家 A 股上市公司），无法回答该问题。"
@@ -668,12 +706,41 @@ class FinSageEngine:
             return False
         return all(any(_num_close(abs(n), abs(a)) for a in allowed) for n in nums)
 
+    def _latest_year(self) -> int | None:
+        """语料里最新的报告年度。"""
+        years = [y for y in (_source_year(s) for s in self.sources) if y]
+        return max(years) if years else None
+
+    def _expand_relative_years(self, question: str) -> str:
+        """把「去年 / 前年 / 今年」等相对年份换成具体年份（以语料最新年度为锚点；问句已有 20xx 年份时不改）。"""
+        q = question or ""
+        if re.search(r"20\d{2}", q):
+            return q
+        latest = self._latest_year()
+        if latest is None:
+            return q
+        for word, year in (("前年", latest - 1), ("去年", latest), ("上年", latest),
+                           ("今年", latest + 1), ("明年", latest + 2)):
+            if word in q:
+                q = q.replace(word, f"{year}年")
+        return q
+
+    def _ratio_same_metric(self, question: str) -> bool:
+        """「A 占 B 的比例」中 A 与 B 归一后是同一指标（如营业收入占营业总收入）→ 占比恒为 100%，不应作答。"""
+        m = re.search(r"(.+?)\s*占\s*(.+?)\s*的?(?:比例|比|占比)", question or "")
+        if not m:
+            return False
+        a = _metric_key(self._strip_company_names(re.sub(r"20\d{2}\s*年?(?:末|度)?", "", m.group(1))))
+        b = _metric_key(self._strip_company_names(re.sub(r"20\d{2}\s*年?(?:末|度)?", "", m.group(2))))
+        return bool(a) and a == b
+
     def _prepare(self, question: str, source: str | None = None) -> dict:
         """问答前半段（确定性部分）：对比直答 / 召回 / 查表计算 / 拒答判定。
 
         返回 {"source", "cmp_res"?, "abstain"?, "items"?, "calc_text", "calc_exprs", "calc_cits",
         "value", "unit"}；answer() 与 answer_stream() 共用，保证流式与非流式结论一致。
         """
+        question = self._expand_relative_years(question)
         if source is None:
             source = self.infer_source(question)
         tr = trace_var.get()
@@ -710,6 +777,16 @@ class FinSageEngine:
                 tr["route"] = "abstain"
                 tr["abstain_reason"] = "no_recall"
             return {"source": source, "abstain": _ABSTAIN_TEXT}
+
+        if self._ratio_same_metric(question):
+            if tr is not None:
+                tr["route"] = "abstain"
+                tr["abstain_reason"] = "ratio_same_metric"
+            return {
+                "source": source,
+                "items": items,
+                "abstain": "分子与分母是同一指标（口径归一后相同），占比恒为 100%，无法计算；请确认两项指标的口径是否不同。",
+            }
 
         calc = self._try_trend(question, source)
         if calc is None:
@@ -933,10 +1010,14 @@ class FinSageEngine:
     def _strip_company_names(self, text: str) -> str:
         """去掉问题里的公司简称，避免行标签匹配被公司名干扰（如「泸州老窖集团有限责任公司」）。"""
         q = text or ""
+        names = {_company_short_name(s) for s in self.sources if _company_short_name(s)}
         for s in self.sources:
             name = _company_short_name(s)
             if name and name in q:
                 q = q.replace(name, "")
+        for alias, canon in _COMPANY_ALIASES.items():
+            if canon in names and alias in q:
+                q = q.replace(alias, "")
         return q
 
     def _calc_from_question_tables(self, question: str, tables: list):
@@ -989,7 +1070,8 @@ class FinSageEngine:
     def _calc_from_tables(self, tables: list, question: str, op: str, allow_lcs: bool):
         for tb in tables:
             if op == "lookup":
-                res = self._lookup_cell(tb, question, allow_lcs=allow_lcs)
+                res = self._lookup_cell(tb, question, allow_lcs=allow_lcs,
+                                        want_unit=self._requested_money_unit(question))
                 if res is not None:
                     return res
                 continue
@@ -1049,7 +1131,17 @@ class FinSageEngine:
             return text, exprs, cits, val, unit
         return None
 
-    def _lookup_cell(self, tb, question: str, require_period: bool = False, allow_lcs: bool = True):
+    @staticmethod
+    def _requested_money_unit(question: str) -> str | None:
+        """问句是否指定了金额单位（如「是多少亿元」「折合多少万元」），返回目标单位或 None。"""
+        m = re.search(r"(?:多少|几|折合|换算成?|换成)\s*(亿|千万|百万|万|千)?\s*元", question or "")
+        if not m:
+            return None
+        pre = m.group(1)
+        return {"亿": "亿元", "千万": "千万元", "百万": "百万元", "万": "万元", "千": "千元", None: "元"}[pre]
+
+    def _lookup_cell(self, tb, question: str, require_period: bool = False, allow_lcs: bool = True,
+                     want_unit: str | None = None):
         """单单元格查表：问题命中某行标签 + 某列（年份/季度），直接返回该单元格数值。"""
         q = _norm(question)
         wants_quarter = any(k in q for k in _QUARTER_WORDS)
@@ -1089,9 +1181,18 @@ class FinSageEngine:
             else:
                 unit_out = tb.unit
                 shown = f"{val:,.2f}{(' ' + unit_out) if unit_out else ''}"
-        text = f"{col}{label}为 {shown}（来源：{tb.name}）"
         cit = Citation(source=tb.source, page=tb.page, table_name=tb.name, row=row_idx + 1, col=col, snippet=raw)
-        return text, [f"查表：{label} @ {col}"], [cit], val, unit_out
+        exprs = [f"查表：{label} @ {col}"]
+        note = ""
+        if ("净利润" in q and "归属于上市公司股东的净利润" in label
+                and not any(k in q for k in ("归母", "归属于", "扣非", "合并", "母公司", "少数股东"))):
+            note = "（问题未指明口径，默认按归母口径）"
+        if want_unit and want_unit != unit_out and unit_out in _UNIT_TO_YUAN and want_unit in _UNIT_TO_YUAN:
+            conv = val * _UNIT_TO_YUAN[unit_out] / _UNIT_TO_YUAN[want_unit]
+            text = f"{col}{label}为 {conv:,.2f} {want_unit}（原披露 {shown}，来源：{tb.name}）{note}"
+            return text, exprs, [cit], conv, want_unit
+        text = f"{col}{label}为 {shown}（来源：{tb.name}）{note}"
+        return text, exprs, [cit], val, unit_out
 
     # ---------- 结构化工具（供 Agent 调用）----------
     def _table_blocks(self, source: str | None = None):
@@ -1340,7 +1441,7 @@ class FinSageEngine:
         if op in ("trend", "cagr"):
             # period 在这里当作年份范围写法（如「2023-2025」「近三年」；留空取近三年）
             return self.trend_metric(metric, period, source=source, op=op)
-        if op == "ratio" and (not denominator or _norm(metric) == _norm(denominator)):
+        if op == "ratio" and (not denominator or _metric_key(metric) == _metric_key(denominator)):
             # 分子分母同义时占比恒为 100%，通常是规划器把带限定词的指标（如「海外营业收入」）
             # 退化成标准行标签，直接判定未命中。
             return None
@@ -1583,7 +1684,7 @@ class FinSageEngine:
         指定公司不存在、口径不一致且无法换算）时返回 None 或不可排序的清单。
         """
         op = (op or "value").strip().lower()
-        if op not in ("value", "yoy", "ratio"):
+        if op not in ("value", "yoy", "ratio", "diff"):
             return None
         metric = (metric or "").strip()
         if not metric:
@@ -1613,7 +1714,7 @@ class FinSageEngine:
 
         rows: list[dict] = []
         for src in sources:
-            if op == "value":
+            if op in ("value", "diff"):
                 hit = self.lookup_metric(metric, period, source=src)
             elif op == "yoy":
                 hit = self.compute_metric("yoy", metric, period, source=src)
@@ -1623,7 +1724,7 @@ class FinSageEngine:
                 # 参与对比的任一家缺数时不排名（否则可能漏掉真正最高的一家），交给上层回退/拒答
                 return None
             val, unit = hit["value"], hit["unit"]
-            mult = _UNIT_TO_YUAN.get(unit) if op == "value" else None
+            mult = _UNIT_TO_YUAN.get(unit) if op in ("value", "diff") else None
             comparable = val * mult if mult else (val if op in ("yoy", "ratio") else None)
             rows.append({
                 "source": src,
@@ -1633,16 +1734,16 @@ class FinSageEngine:
                 "comparable": comparable,
                 "citations": list(hit.get("citations") or []),
             })
-        if len(rows) < 2:
+        if len(rows) < 2 or (op == "diff" and len(rows) != 2):
             return None
 
-        label = {"value": metric, "yoy": f"{metric}同比增长率", "ratio": f"{metric}占比"}[op]
+        label = {"value": metric, "yoy": f"{metric}同比增长率", "ratio": f"{metric}占比", "diff": f"{metric}差额"}[op]
         period_txt = f"{period}" if period else ""
         can_rank = all(r["comparable"] is not None for r in rows)
         lines: list[str] = []
         winner = None
         ranked: list[dict] = []
-        if op == "value" and can_rank:
+        if op in ("value", "diff") and can_rank:
             # 先统一换算到元，再按量级决定展示单位（亿元 / 万元 / 元）
             max_abs = max(abs(r["comparable"]) for r in rows)
             if max_abs >= 1e8:
@@ -1680,6 +1781,13 @@ class FinSageEngine:
             concl = f"结论：各公司{label}相同（{same_txt}）。"
         else:
             concl = "结论：披露口径不一致，无法直接比较高低。"
+
+        if op == "diff" and can_rank and len(ranked) == 2:
+            hi, lo = ranked[0], ranked[1]
+            diff_amt = hi["comparable"] - lo["comparable"]
+            header = f"按统一口径（{disp_unit}）对比 {period_txt}{metric}："
+            concl = (f"结论：{hi['name']}比{lo['name']}多 {diff_amt / div:,.2f} {disp_unit}"
+                     f"（{hi['comparable'] / div:,.2f} − {lo['comparable'] / div:,.2f}）。")
 
         text = "\n".join([header, *lines, concl])
         return {
@@ -1809,6 +1917,9 @@ class FinSageEngine:
             canonical = _ROW_SYNONYMS[alias]
             if alias in q_syn and canonical not in q_syn:
                 q_syn = q_syn.replace(alias, canonical)
+        # 只问「净利润」、没指明口径时默认按归母口径（与对比工具一致），避免只回退成整段摘录
+        if "净利润" in q_syn and not any(k in q_syn for k in ("归母", "归属于", "扣非", "合并", "母公司", "少数股东")):
+            q_syn = q_syn.replace("净利润", "归属于上市公司股东的净利润")
         variants = tuple({q, q_syn, _canon_label(q), _canon_label(q_syn)})
         rows: list[tuple[int, str, str]] = []  # (idx, label, raw_label)
         for idx, row in enumerate(tb.rows):
@@ -1867,7 +1978,9 @@ class FinSageEngine:
             num_row = FinSageEngine._match_row(tb, num_kw, allow_lcs=allow_lcs)
         if den_row is None:
             den_row = FinSageEngine._match_row(tb, den_kw, allow_lcs=allow_lcs)
-        return (num_row, den_row) if num_row is not None and den_row is not None else None
+        if num_row is None or den_row is None or num_row == den_row:
+            return None
+        return num_row, den_row
 
     @staticmethod
     def _best_snippet(question: str, chunk: Chunk, max_chars: int = 300) -> str:
