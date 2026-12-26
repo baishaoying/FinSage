@@ -8,6 +8,7 @@ from __future__ import annotations
 import json
 import logging
 import math
+import os
 import re
 import time
 from pathlib import Path
@@ -16,7 +17,7 @@ from ..citation import locate_citations
 from ..config import LLMConfig, RetrievalConfig, settings
 from ..ingestion import build_chunks, parse_markdown, parse_pdf, structure_table
 from ..ingestion.table_extractor import find_row_by_label
-from ..llm import ABSTAIN_PHRASE, LLMClient
+from ..llm import ABSTAIN_PHRASE, LLMClient, LLMStreamInterrupted
 from ..models import Answer, Chunk, Citation
 from ..numeric import compute_delta, compute_ratio, compute_yoy, parse_number
 from ..numeric.parser import extract_numbers
@@ -381,10 +382,24 @@ class FinSageEngine:
         self._build_index()
 
     def save_index(self, path: str | Path | None = None) -> Path:
+        """原子写索引：先写同目录临时文件并 fsync，再 os.replace 替换，避免写到一半崩溃留下损坏索引。"""
         path = Path(path or settings.index_path)
         path.parent.mkdir(parents=True, exist_ok=True)
         data = {"version": 1, "chunks": [c.to_dict() for c in self.chunks]}
-        path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        payload = json.dumps(data, ensure_ascii=False, indent=2)
+        tmp = path.with_name(f".{path.name}.{os.getpid()}.{id(self)}.tmp")
+        try:
+            with open(tmp, "w", encoding="utf-8") as fh:
+                fh.write(payload)
+                fh.flush()
+                os.fsync(fh.fileno())
+            os.replace(tmp, path)
+        except Exception:
+            try:
+                tmp.unlink(missing_ok=True)
+            except OSError:
+                pass
+            raise
         return path
 
     @classmethod
@@ -393,6 +408,8 @@ class FinSageEngine:
         if not path.exists():
             return cls()
         data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict) or not isinstance(data.get("chunks", []), list):
+            raise ValueError("索引文件格式无效：缺少 chunks 列表")
         chunks = [Chunk(**c) for c in data.get("chunks", [])]
         return cls(chunks)
 
@@ -981,10 +998,16 @@ class FinSageEngine:
         if self.llm is not None:
             yield {"type": "status", "stage": "generate"}
             buf: list[str] = []
-            for delta in self.llm.ask_stream(question, context, calc_text):
-                buf.append(delta)
-                yield {"type": "token", "text": delta}
-            llm_text = "".join(buf).strip()
+            interrupted = False
+            try:
+                for delta in self.llm.ask_stream(question, context, calc_text):
+                    buf.append(delta)
+                    yield {"type": "token", "text": delta}
+            except LLMStreamInterrupted:
+                # 流式输出中途失败：已发出的 token 作废，下面用 replace 事件整体替换为确定性答案
+                interrupted = True
+                logger.warning("LLM 流式输出中断，丢弃已输出片段并降级为抽取式")
+            llm_text = "" if interrupted else "".join(buf).strip()
             if llm_text:
                 if self._looks_like_abstain(llm_text, relaxed=not calc_text):
                     yield {"type": "citations", "citations": [], "calculations": list(calc_exprs)}

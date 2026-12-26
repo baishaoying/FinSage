@@ -22,12 +22,20 @@ class SqliteSessionStore:
         self.path = Path(path)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
-        self._conn = sqlite3.connect(str(self.path), check_same_thread=False)
+        self._conn = sqlite3.connect(str(self.path), check_same_thread=False, timeout=5.0)
         with self._lock:
+            # WAL 提升读写并发；busy_timeout 让多进程/多线程写冲突时等待而不是立刻报 database is locked
+            try:
+                self._conn.execute("PRAGMA journal_mode=WAL")
+            except sqlite3.DatabaseError:
+                pass  # 只读介质等场景下保持默认日志模式
+            self._conn.execute("PRAGMA synchronous=NORMAL")
+            self._conn.execute("PRAGMA busy_timeout=5000")
             self._conn.execute(
                 "CREATE TABLE IF NOT EXISTS sessions ("
                 "session_id TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at REAL NOT NULL)"
             )
+            self._conn.execute("CREATE INDEX IF NOT EXISTS idx_sessions_updated ON sessions(updated_at)")
             self._conn.commit()
 
     def load(self, session_id: str) -> Conversation | None:
@@ -55,6 +63,16 @@ class SqliteSessionStore:
             cur = self._conn.execute("DELETE FROM sessions WHERE session_id = ?", (session_id,))
             self._conn.commit()
             return cur.rowcount > 0
+
+    def purge_older_than(self, max_age_s: float) -> int:
+        """删除超过保留时长的会话（max_age_s <= 0 时不清理），返回删除条数。"""
+        if max_age_s <= 0:
+            return 0
+        cutoff = time.time() - max_age_s
+        with self._lock:
+            cur = self._conn.execute("DELETE FROM sessions WHERE updated_at < ?", (cutoff,))
+            self._conn.commit()
+            return int(cur.rowcount or 0)
 
     def count(self) -> int:
         with self._lock:

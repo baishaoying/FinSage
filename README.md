@@ -14,9 +14,10 @@
 - **五年公开语料**：75 家 A 股上市公司 2021–2025 年年度报告摘要 **371 份公开 PDF**（247MB / 17,719 切片，语料不入仓库）；同一公司按问句年份消歧（缺年退到其后最近年度），跨年趋势/CAGR 汇总多份文档。
 - **四层拒答**：覆盖率阈值、指标名守卫（未披露指标不用相近词冒充）、未知公司守卫、年份越界守卫（不拿相邻年份或未来计划列顶替）。
 - **口语化问法**：公司俗称（茅台 / 招行 / 宁德…）与 6 位股票代码（600519）、营收增速、只问「净利润」或「赚了多少钱」（默认归母口径并注明）、「谁高 / 相差多少」、「是多少亿元」、「去年 / 前年」等常见说法都走确定性路径；「上半年 / 前三季度」无累计口径时拒答，净利润率等比率问法不会落到净利润金额行。
+- **稳定性与故障降级**：LLM 对 429/5xx/超时退避重试 + 连续失败熔断，流式中断丢弃半截答案并用 `replace` 降级为抽取式；SSE 带 `: ping` 心跳与断开统计；`/query` 限制问题长度、并发上限（429）与超时（504）；`/ingest` 流式落盘 + 大小/后缀白名单 + 原子替换索引（失败恢复旧文件）；索引损坏缓存错误并返回 503，`/health` / `/health/live` / `/health/ready` 分离探针；SQLite 会话 WAL + busy_timeout + TTL 清理；500 不回显异常细节；故障注入测试 32 项。
 - **Agentic RAG**：5 个确定性工具（lookup / compute / compare / search / abstain）+ Function Calling 多轮规划 + 同轮并行 + 工具结果缓存 + 历史压缩 + LangGraph 状态机 + 数字 grounding 校验。
 - **评测自洽**：4,336 题自动集 + 独立第二抽取路径交叉校验（87.13% 一致）+ 独立留出集 99 题 + 扰动对抗集 53 题 + Agent 重复方差。
-- **前端与运维**：原生 HTML/JS 三视图（对话 / 评测 / 运维，零构建）；JSON 日志、`/metrics`、可选 API Key 鉴权、SQLite 会话持久化、Docker、GitHub Actions CI（3.10–3.13 矩阵，158 项测试）。
+- **前端与运维**：原生 HTML/JS 三视图（对话 / 评测 / 运维，零构建）；JSON 日志、`/metrics`、可选 API Key 鉴权、SQLite 会话持久化、Docker、GitHub Actions CI（3.10–3.13 矩阵，190 项测试，覆盖率门禁 70%，ruff 硬错误检查 + 24 并发冒烟）。
 - **轻量自包含**：核心仅依赖 pdfplumber，不填任何 API Key 也能跑通抽取式全流程；LLM 为可选增强。
 
 ## 演示
@@ -30,7 +31,8 @@
 ```bash
 pip install -e ".[api,llm,eval,dev]"    # 本地 BGE 向量/精排另装 .[local]；全量 .[all]
 cp .env.example .env                    # 可选：填 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL（OpenAI 兼容）
-pytest -q                               # 158 passed
+pytest -q                               # 190 passed
+python scripts/smoke_concurrency.py     # 24 并发（普通 / 流式 / 会话）冒烟
 python eval/evaluate.py --brief         # 示例集自检（虚构数据，零依赖）
 ```
 
@@ -96,8 +98,8 @@ python eval/evaluate.py --dataset eval/dataset_adversarial.json --no-llm --index
 ## API 与运维
 
 - `POST /query`：`{"question": "...", "stream": false, "session_id": "可选", "reset": false, "agent": false, "source": "可选"}`；返回 `Answer` + `resolved_question` + `session_id` + `trace`（source / route / retrieve_ms / recalled / top_scores / coverage / abstain_reason）。`stream=true` 走 SSE：`status → token* → (replace) → citations → done → [DONE]`，Agent 模式额外推 `tool` 事件。
-- `GET /sessions/{id}`、`DELETE /sessions/{id}`、`POST /ingest`、`GET /health`（版本、文档/切片/公司数、会话存储后端、LLM 与鉴权状态）、`GET /metrics`（计数 + 延迟直方图 p50/p95/p99）、`GET /api/evals`（评测看板数据）。
-- 运维：`FINSAGE_LOG_JSON=1` 输出 JSON 行日志，响应头带 `X-Request-ID` / `X-Response-Time-Ms`；`FINSAGE_API_KEY` 开启鉴权（`/health` 与前端页面除外）；`FINSAGE_SESSION_DB` 开启 SQLite 会话持久化（重启续聊，库不可用时降级内存）；`INDEX_PATH` 指定索引。
+- `GET /sessions/{id}`、`DELETE /sessions/{id}`、`POST /ingest`（默认上限 50MB、仅 `.pdf/.md/.markdown/.txt`，超限 413、类型不符 400、解析失败 400 且保留旧语料与旧索引）、`GET /health`（`ok` 反映真实可用性：索引损坏为 `index_load_failed`、空索引为 `empty_index`）、`GET /health/live`（存活探针）、`GET /health/ready`（就绪探针，未就绪 503）、`GET /metrics`（计数 + 延迟直方图 p50/p95/p99 + LLM 调用/重试/失败/熔断计数）、`GET /api/evals`（评测看板数据）。
+- 运维：`FINSAGE_LOG_JSON=1` 输出 JSON 行日志，响应头带 `X-Request-ID` / `X-Response-Time-Ms`；`FINSAGE_API_KEY` 开启鉴权（`/health` 与前端页面除外）；`FINSAGE_SESSION_DB` 开启 SQLite 会话持久化（WAL + busy_timeout + 过期清理，库不可用时降级内存）；`INDEX_PATH` 指定索引；500 只返回 `request_id`，堆栈进日志；SSE 响应带 `Cache-Control: no-cache` / `X-Accel-Buffering: no` 与 `: ping` 心跳（`SSE_HEARTBEAT_S`）。
 
 ## 评测结果
 
@@ -135,6 +137,15 @@ python eval/evaluate.py --dataset eval/dataset_adversarial.json --no-llm --index
 | --- | --- | --- |
 | `LLM_API_KEY` / `LLM_BASE_URL` / `LLM_MODEL` | 空 | OpenAI 兼容端点；留空走抽取式 |
 | `LLM_TEMPERATURE` / `LLM_TIMEOUT` | `0.0` / `60` | 生成参数 |
+| `LLM_MAX_RETRIES` / `LLM_RETRY_BACKOFF` | `2` / `0.5` | 可重试错误（429/5xx/超时/连接）退避重试次数与退避基数（秒） |
+| `LLM_CIRCUIT_THRESHOLD` / `LLM_CIRCUIT_COOLDOWN` | `5` / `30` | 连续失败熔断阈值与冷却秒数（0 阈值 = 关闭熔断） |
+| `LLM_STREAM_FIRST_TOKEN_TIMEOUT` / `LLM_STREAM_TOTAL_TIMEOUT` | `30` / `120` | 流式首 token / 总时长上限（秒，0 = 不限制） |
+| `QUERY_MAX_CHARS` / `QUERY_MAX_CONCURRENCY` / `QUERY_TIMEOUT_S` | `2000` / `8` / `30` | 问题最大字数 / 并发查询上限（超出 429）/ 单次查询超时（0 = 不限制，超时 504） |
+| `SLOW_QUERY_MS` | `2000` | 慢查询日志与计数阈值（毫秒） |
+| `SSE_HEARTBEAT_S` | `15` | SSE 心跳间隔（秒，0 = 关闭） |
+| `INGEST_MAX_BYTES` / `INGEST_ALLOWED_EXT` | `52428800` / `.pdf,.md,.markdown,.txt` | 上传大小上限 / 允许的后缀 |
+| `FINSAGE_SESSION_TTL_DAYS` | `30` | SQLite 会话保留天数（0 = 不清理） |
+| `AGENT_CACHE_TTL` | `300` | Agent 工具缓存 TTL 秒数（0 = 永不过期） |
 | `EMBEDDING_BACKEND` | `auto` | `hash` / `bge`（需 `[local]`）/ `api` |
 | `RERANKER` | `rule` | `rule` / `bge` / `none` |
 | `ABSTAIN_MIN_COVERAGE` / `_NUMERIC` | `0.35` / `0.55` | 覆盖率拒答阈值 |
@@ -157,9 +168,9 @@ finsage/
   web/（index.html + static/app.js + styles.css，原生前端）
 scripts/   fetch_batch.py fetch_cninfo.py validate_extraction.py build_dataset_big.py build_index.py
            independent_extract.py build_independent_set.py build_adversarial.py verify_dataset.py
-           repro_guard_ablation.py
+           repro_guard_ablation.py smoke_concurrency.py
 eval/      evaluate.py ablation.py dataset_*.json report_*.json verification_report.json
-tests/     10 个测试文件 158 项
+tests/     11 个测试文件 190 项
 docs/screenshots/  Dockerfile  .github/workflows/ci.yml  .env.example  README.md  LICENSE
 ```
 
@@ -169,6 +180,7 @@ docs/screenshots/  Dockerfile  .github/workflows/ci.yml  .env.example  README.md
 - 交叉校验不一致的 558 题未人工裁定；4,336 题未跑全量 LLM/Agent；可加人工标注回流与成本-准确率曲线。
 - 检索为 BM25 + 轻量向量；可接入更强中文 embedding / reranker 并做端到端消融；前端可加 Agent 工具时间线。
 - 拒答守卫依赖关键词表与句首模式，语义等价问法（如「研发开支」）可能漏判。
+- 稳定性保护为单进程内实现：并发上限 / 超时基于线程与信号量，超时只放弃等待、不会强杀正在执行的检索线程；多实例部署时内存会话、指标与熔断状态不共享（需外部存储 / 网关限流）。
 
 ## 免责声明
 

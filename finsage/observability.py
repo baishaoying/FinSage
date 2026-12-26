@@ -94,9 +94,9 @@ def setup_logging(level: str | None = None, json_logs: bool | None = None) -> No
     _configured = True
 
 
-def log_event(logger: logging.Logger, level: int, msg: str, **fields: Any) -> None:
-    """输出带结构化字段的日志（字段进入 JSON 顶层，便于检索/聚合）。"""
-    logger.log(level, msg, extra={"fields": fields})
+def log_event(logger: logging.Logger, level: int, msg: str, exc_info: Any = False, **fields: Any) -> None:
+    """输出带结构化字段的日志（字段进入 JSON 顶层，便于检索/聚合）；exc_info=True/异常对象 时附带堆栈。"""
+    logger.log(level, msg, extra={"fields": fields}, exc_info=exc_info)
 
 
 def _percentile(ordered: list[float], q: float) -> float:

@@ -49,6 +49,14 @@ class Settings:
     llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "qwen-plus"))
     llm_temperature: float = field(default_factory=lambda: _float("LLM_TEMPERATURE", 0.0))
     llm_timeout: float = field(default_factory=lambda: _float("LLM_TIMEOUT", 60.0))
+    # LLM 稳定性：可重试错误（429/5xx/超时/连接）最多重试次数与退避基数（秒）；连续失败达到阈值后熔断冷却
+    llm_max_retries: int = field(default_factory=lambda: _int("LLM_MAX_RETRIES", 2))
+    llm_retry_backoff: float = field(default_factory=lambda: _float("LLM_RETRY_BACKOFF", 0.5))
+    llm_circuit_threshold: int = field(default_factory=lambda: _int("LLM_CIRCUIT_THRESHOLD", 5))
+    llm_circuit_cooldown: float = field(default_factory=lambda: _float("LLM_CIRCUIT_COOLDOWN", 30.0))
+    # 流式：首 token 与整体时长上限（秒，0 = 不限制）；超时按中断处理并降级为抽取式
+    llm_stream_first_token_timeout: float = field(default_factory=lambda: _float("LLM_STREAM_FIRST_TOKEN_TIMEOUT", 30.0))
+    llm_stream_total_timeout: float = field(default_factory=lambda: _float("LLM_STREAM_TOTAL_TIMEOUT", 120.0))
     embedding_model: str = field(default_factory=lambda: os.getenv("EMBEDDING_MODEL", "text-embedding-v3"))
 
     # 向量通道：auto（有 Key 走 api，否则 hash）/ hash / bge（本地中文语义模型）/ api
@@ -74,8 +82,9 @@ class Settings:
     )
     # 多轮上下文压缩：历史工具结果总字符数超过预算时，把更早轮次的工具结果压成一行摘要（0 = 关闭）
     agent_history_budget: int = field(default_factory=lambda: _int("AGENT_HISTORY_BUDGET", 1500))
-    # 工具结果缓存条数：确定性工具在同一索引上结果可复用（LRU，0 = 关闭）
+    # 工具结果缓存条数：确定性工具在同一索引上结果可复用（LRU，0 = 关闭）；TTL 秒数（0 = 永不过期）
     agent_cache_size: int = field(default_factory=lambda: _int("AGENT_CACHE_SIZE", 128))
+    agent_cache_ttl: float = field(default_factory=lambda: _float("AGENT_CACHE_TTL", 300.0))
     # 扫描件 OCR 兜底：none（只检测并记录疑似扫描页）/ tesseract（需 pip install pytesseract + 系统 tesseract）
     ocr_backend: str = field(default_factory=lambda: os.getenv("OCR_BACKEND", "none").strip().lower())
     ocr_lang: str = field(default_factory=lambda: os.getenv("OCR_LANG", "chi_sim+eng"))
@@ -86,6 +95,19 @@ class Settings:
     # 运维：可选 API Key 鉴权（空 = 不鉴权）；可选 SQLite 会话持久化（空 = 纯内存 LRU）
     api_key: str = field(default_factory=lambda: os.getenv("FINSAGE_API_KEY", "").strip())
     session_db: str = field(default_factory=lambda: os.getenv("FINSAGE_SESSION_DB", "").strip())
+    # 会话持久化保留天数（0 = 不清理）
+    session_ttl_days: float = field(default_factory=lambda: _float("FINSAGE_SESSION_TTL_DAYS", 30.0))
+
+    # 请求保护：问题最大字数、并发查询上限（超出返回 429）、单次查询超时秒数（0 = 不限制）、慢查询日志阈值
+    query_max_chars: int = field(default_factory=lambda: _int("QUERY_MAX_CHARS", 2000))
+    query_max_concurrency: int = field(default_factory=lambda: _int("QUERY_MAX_CONCURRENCY", 8))
+    query_timeout_s: float = field(default_factory=lambda: _float("QUERY_TIMEOUT_S", 30.0))
+    slow_query_ms: float = field(default_factory=lambda: _float("SLOW_QUERY_MS", 2000.0))
+    # SSE 心跳间隔（秒，0 = 关闭）：LLM 首 token 前可能长时间静默，定期发注释帧保活
+    sse_heartbeat_s: float = field(default_factory=lambda: _float("SSE_HEARTBEAT_S", 15.0))
+    # 上传限制：单文件最大字节数与允许的后缀
+    ingest_max_bytes: int = field(default_factory=lambda: _int("INGEST_MAX_BYTES", 50 * 1024 * 1024))
+    ingest_allowed_ext: str = field(default_factory=lambda: os.getenv("INGEST_ALLOWED_EXT", ".pdf,.md,.markdown,.txt"))
 
     corpus_dir: Path = field(default_factory=lambda: Path(os.getenv("CORPUS_DIR", "./corpus")))
     index_path: Path = field(default_factory=lambda: Path(os.getenv("INDEX_PATH", "./index/store.json")))

@@ -37,6 +37,7 @@ import copy
 import json
 import logging
 import threading
+import time
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any, TypedDict
@@ -206,13 +207,40 @@ class FinSageAgent:
         self.parallel = settings.agent_parallel_tools if parallel is None else bool(parallel)
         # 多轮上下文压缩预算（历史工具结果总字符数超过它时压缩更早轮次；0 = 关闭）
         self.history_budget = max(0, int(settings.agent_history_budget if history_budget is None else history_budget))
-        # 工具结果缓存条数（LRU；0 = 关闭）
+        # 工具结果缓存条数（LRU；0 = 关闭）与 TTL 秒数（0 = 永不过期）
         self.cache_size = max(0, int(settings.agent_cache_size if cache_size is None else cache_size))
-        self._cache: OrderedDict[str, dict[str, Any]] = OrderedDict()
+        self.cache_ttl = max(0.0, float(settings.agent_cache_ttl or 0))
+        self._cache: "OrderedDict[str, tuple[float, dict[str, Any]]]" = OrderedDict()
         self._cache_lock = threading.Lock()
-        self._run_seen: set[str] = set()
         self._compiled = None
-        self.last_run_stats: dict[str, Any] = self._new_stats()
+        # 运行统计 / 本轮已调用集合按线程隔离：同一 Agent 实例被并发请求复用时互不串数据
+        self._tls = threading.local()
+        self.last_run_stats = self._new_stats()
+
+    @property
+    def last_run_stats(self) -> dict[str, Any]:
+        """当前线程最近一次运行的统计（线程隔离；跨线程读取互不影响）。"""
+        stats = getattr(self._tls, "stats", None)
+        if stats is None:
+            stats = self._new_stats()
+            self._tls.stats = stats
+        return stats
+
+    @last_run_stats.setter
+    def last_run_stats(self, value: dict[str, Any]) -> None:
+        self._tls.stats = value
+
+    @property
+    def _run_seen(self) -> set[str]:
+        seen = getattr(self._tls, "seen", None)
+        if seen is None:
+            seen = set()
+            self._tls.seen = seen
+        return seen
+
+    @_run_seen.setter
+    def _run_seen(self, value: set[str]) -> None:
+        self._tls.seen = value
 
     @staticmethod
     def _new_stats() -> dict[str, Any]:
@@ -507,8 +535,12 @@ class FinSageAgent:
         if self.cache_size <= 0:
             return None
         with self._cache_lock:
-            res = self._cache.get(key)
-            if res is None:
+            entry = self._cache.get(key)
+            if entry is None:
+                return None
+            ts, res = entry
+            if self.cache_ttl > 0 and time.time() - ts > self.cache_ttl:
+                self._cache.pop(key, None)
                 return None
             self._cache.move_to_end(key)
             return copy.deepcopy(res)
@@ -517,7 +549,7 @@ class FinSageAgent:
         if self.cache_size <= 0 or res.get("kind") not in ("value", "compare", "context", "abstain"):
             return
         with self._cache_lock:
-            self._cache[key] = copy.deepcopy(res)
+            self._cache[key] = (time.time(), copy.deepcopy(res))
             self._cache.move_to_end(key)
             while len(self._cache) > self.cache_size:
                 self._cache.popitem(last=False)

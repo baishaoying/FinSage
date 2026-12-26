@@ -37,8 +37,11 @@ jobs:
       - name: Byte-compile check
         run: python -m compileall -q finsage scripts eval
 
-      - name: Run test suite
-        run: pytest -q
+      - name: Lint (syntax / undefined names)
+        run: ruff check finsage scripts eval tests
+
+      - name: Run test suite (coverage gate)
+        run: pytest -q --cov=finsage --cov-report=term --cov-fail-under=70
 
       - name: Smoke test · build index and answer one question (extractive, no LLM key)
         run: |
@@ -80,7 +83,11 @@ jobs:
             sleep 1
           done
           curl -sf http://127.0.0.1:8000/health | python -c "import json,sys; d=json.load(sys.stdin); assert d['ok'] and d['chunks']>0, d; print('health ok', d['version'], d['documents'], 'docs')"
+          curl -sf http://127.0.0.1:8000/health/ready | python -c "import json,sys; d=json.load(sys.stdin); assert d['ok'] and d['status']=='ok', d; print('ready ok')"
           curl -sf http://127.0.0.1:8000/ | grep -q "FinSage"
           curl -sf -X POST http://127.0.0.1:8000/query -H 'Content-Type: application/json' -d '{"question":"2025年营业收入是多少？"}' | python -c "import json,sys; d=json.load(sys.stdin); assert abs(d['answer_value']-1.25e9)<1; print('query ok', d['mode'], d['answer_value'])"
           curl -sf http://127.0.0.1:8000/metrics | python -c "import json,sys; d=json.load(sys.stdin); assert d['counters']['queries_total']>=1; print('metrics ok')"
           curl -sf http://127.0.0.1:8000/api/evals | python -c "import json,sys; d=json.load(sys.stdin); print('evals ok', len(d['datasets']), 'datasets')"
+
+      - name: Concurrency smoke (24 concurrent queries: plain / stream / session)
+        run: python scripts/smoke_concurrency.py | tail -1
