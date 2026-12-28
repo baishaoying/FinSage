@@ -89,5 +89,5 @@ jobs:
           curl -sf http://127.0.0.1:8000/metrics | python -c "import json,sys; d=json.load(sys.stdin); assert d['counters']['queries_total']>=1; print('metrics ok')"
           curl -sf http://127.0.0.1:8000/api/evals | python -c "import json,sys; d=json.load(sys.stdin); print('evals ok', len(d['datasets']), 'datasets')"
 
-      - name: Concurrency smoke (24 concurrent queries: plain / stream / session)
+      - name: "Concurrency smoke (24 concurrent queries: plain / stream / session)"
         run: python scripts/smoke_concurrency.py | tail -1
