@@ -1,0 +1,4 @@
+# Windows 批处理保持 CRLF（cmd 对 LF-only 批处理解析会报错），Shell 脚本保持 LF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.sh text eol=lf
