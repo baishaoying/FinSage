@@ -42,7 +42,7 @@
 - **Agentic RAG**：5 个确定性工具（lookup / compute / compare / search / abstain）+ Function Calling 多轮规划 + 同轮并行 + 工具结果缓存 + 历史压缩 + LangGraph 状态机 + 数字 grounding 校验。
 - **稳定性与故障降级**：LLM 对 429/5xx/超时退避重试 + 连续失败熔断，流式中断丢弃半截答案并用 `replace` 降级为抽取式；SSE 带 `: ping` 心跳与断开统计；`/query` 限制问题长度、并发上限（429）与超时（504）；`/ingest` 流式落盘 + 大小/后缀白名单 + 原子替换索引（失败恢复旧文件）；索引损坏缓存错误并返回 503，`/health` / `/health/live` / `/health/ready` 分离探针；SQLite 会话 WAL + busy_timeout + TTL 清理；500 不回显异常细节；故障注入测试 32 项。
 - **评测自洽**：4,349 题自动集 + 独立第二抽取路径交叉校验（87.03% 一致）+ 独立留出集 99 题 + 扰动对抗集 53 题 + Agent 重复方差；564 题不一致逐条用 LLM（`qwen3.8-flash`）对照原文裁定（462 题 gold 正确 / 102 题证据不足 / 0 题 gold 错误），裁定暴露的跨页增减列、调整前/调整后列序、普通股股东权益口径三类错题均已修复（平安银行 5 道「归母净资产」因摘要只披露普通股股东权益而不再出题，避免口径顶替）。
-- **前端与运维**：原生 HTML/JS 三视图（对话 / 评测 / 运维，零构建）；JSON 日志、`/metrics`、可选 API Key 鉴权、SQLite 会话持久化、Docker、GitHub Actions CI（Python 3.10–3.13 矩阵，211 项测试，覆盖率门禁 70%，ruff 硬错误检查 + 24 并发冒烟）。
+- **前端与运维**：原生 HTML/JS 三视图（对话 / 评测 / 运维，零构建）；一键启动器 `start.py`（Windows 双击 `start.bat`，自动建环境 / 修复 `.env` / 检查索引 / 顺延端口 / 打开浏览器）；JSON 日志、`/metrics`、可选 API Key 鉴权、SQLite 会话持久化、Docker、GitHub Actions CI（Python 3.10–3.13 矩阵，222 项测试，覆盖率门禁 70%，ruff 硬错误检查 + 24 并发冒烟）。
 - **轻量自包含**：核心仅依赖 pdfplumber，不填任何 API Key 也能跑通抽取式全流程；LLM 为可选增强；hash 向量加词项投影缓存，五年索引冷启动 16.5s → 5.6s。
 
 ## 评测结果
@@ -85,10 +85,31 @@
 
 ## 快速开始
 
+### 一键启动（推荐）
+
+解压后双击 `start.bat`（Windows），或运行 `./start.sh`（macOS / Linux），也可以命令行执行：
+
+```bash
+python start.py
+```
+
+启动器会依次自动完成：缺少依赖时创建 `.venv` 并安装 → 生成 / 修复 `.env`（`INDEX_PATH`、`EMBEDDING_BACKEND=hash`）→ 检查索引（缺失且有 `corpus/` 时自动重建）→ 启动服务（端口被占用自动顺延）→ 打开浏览器。首次运行需联网安装依赖，之后约 10 秒即可就绪。
+
+| 参数 | 说明 |
+| --- | --- |
+| `--port 9000` | 指定端口（默认 8000，被占用自动顺延） |
+| `--host 0.0.0.0` | 监听地址（默认 127.0.0.1） |
+| `--no-browser` | 不自动打开浏览器 |
+| `--reindex` | 启动前重建索引 |
+| `--check` | 只做环境自检，不启动服务 |
+| `--no-install` | 缺依赖时不自动安装，直接报错 |
+
+### 手动安装与启动
+
 ```bash
 pip install -e ".[api,llm,eval,dev]"    # 本地 BGE 向量/精排另装 .[local]；全量 .[all]
 cp .env.example .env                    # 可选：填 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL（OpenAI 兼容）
-pytest -q                               # 211 passed
+pytest -q                               # 222 passed
 python scripts/smoke_concurrency.py     # 24 并发（普通 / 流式 / 会话）冒烟
 python eval/evaluate.py --brief         # 示例集自检（虚构数据，零依赖）
 ```
@@ -110,6 +131,13 @@ Docker（语料/索引通过卷挂载，不打进镜像）：
 docker build -t finsage:1.0.0 .
 docker run -p 8000:8000 -v "$PWD/index:/app/index" -v "$PWD/corpus:/app/corpus" \
   -e INDEX_PATH=/app/index/store_5y.json -e LLM_API_KEY=sk-xxx finsage:1.0.0
+```
+
+打包发布（排除 `.env` / `.venv` / `.git` / 缓存，输出到上级目录）：
+
+```bash
+python scripts/package_release.py                 # 完整包（含 corpus / index / eval 报告）
+python scripts/package_release.py --exclude-data  # 仅源码与文档（体积小，便于邮件发送）
 ```
 
 ## 使用方式
@@ -193,6 +221,7 @@ python scripts/adjudicate_disagreements.py --dataset eval/dataset_multiyear.json
 ## 项目结构
 
 ```
+start.py  start.bat  start.sh                一键启动器（准备环境 / 修复 .env / 检查索引 / 启动并打开浏览器）
 finsage/
   graph/engine.py（查表/计算/对比/拒答/生成）  agent.py（LangGraph Agent）  state.py
   config.py models.py llm.py session.py session_store.py observability.py api.py
@@ -201,9 +230,9 @@ finsage/
   web/（index.html + static/app.js + styles.css，原生前端）
 scripts/   fetch_batch.py fetch_cninfo.py validate_extraction.py build_dataset_big.py build_index.py
            independent_extract.py build_independent_set.py build_adversarial.py verify_dataset.py
-           adjudicate_disagreements.py repro_guard_ablation.py smoke_concurrency.py
+           adjudicate_disagreements.py repro_guard_ablation.py smoke_concurrency.py package_release.py
 eval/      evaluate.py ablation.py dataset_*.json report_*.json verification_report.json adjudication_report.json
-tests/     12 个测试文件 211 项
+tests/     13 个测试文件 222 项
 docs/screenshots/  Dockerfile  .github/workflows/ci.yml  .env.example  README.md  LICENSE
 ```
 

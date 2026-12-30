@@ -1,6 +1,7 @@
 # 密钥与本地配置（严禁提交）
 .env
 .env.local
+.env.bak
 *.key
 credentials.json
 
