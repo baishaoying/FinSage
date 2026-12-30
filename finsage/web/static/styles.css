@@ -207,6 +207,45 @@ details.wrong summary { cursor: pointer; color: var(--muted); }
 .wrong-item .g { color: var(--ok); }
 .wrong-item .p { color: var(--err); word-break: break-word; }
 
+/* ---------- LLM 设置弹窗 ---------- */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 50; padding: 16px;
+  background: rgba(15, 23, 42, .45); display: flex; align-items: center; justify-content: center;
+}
+.modal {
+  width: min(540px, 100%); max-height: 92vh; overflow: auto;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .25);
+}
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; border-bottom: 1px solid var(--line);
+}
+.modal-head h3 { margin: 0; font-size: 16px; }
+.icon-btn {
+  border: 0; background: transparent; font-size: 22px; line-height: 1; cursor: pointer;
+  color: var(--muted); padding: 2px 8px; border-radius: 6px;
+}
+.icon-btn:hover { background: #f1f5f9; color: var(--ink); }
+.modal-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+.switch-row { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.switch-row input { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--brand); }
+.switch-row .hint { display: block; margin-top: 4px; font-weight: 400; }
+.field { display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+.field > span:first-child { font-weight: 600; color: var(--ink); }
+.field input[type="text"], .field input[type="password"] {
+  width: 100%; padding: 8px 10px; font-size: 13px; font-family: inherit;
+  border: 1px solid var(--line); border-radius: 8px; color: var(--ink); background: #fff;
+}
+.field input:focus { outline: 2px solid var(--brand-soft); border-color: var(--brand); }
+.field .hint { margin-top: 0; }
+.hint.warn { color: var(--warn); }
+.modal-msg { font-size: 12.5px; min-height: 18px; }
+.modal-msg.ok { color: var(--ok); }
+.modal-msg.err { color: var(--err); }
+.modal-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.modal-actions .spacer { flex: 1; }
+
 @media (max-width: 900px) {
   .topbar { flex-wrap: wrap; gap: 8px 12px; padding: 8px 12px; }
   .tabs { order: 3; width: 100%; margin-left: 0; overflow-x: auto; }

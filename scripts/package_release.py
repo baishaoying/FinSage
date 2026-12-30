@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 EXCLUDE_DIRS = {".git", "__pycache__", ".pytest_cache", "build", "dist", "logs", "node_modules", "finsage.egg-info"}
-EXCLUDE_NAMES = {".env", ".env.local", ".env.bak", "credentials.json"}
+EXCLUDE_NAMES = {".env", ".env.local", ".env.bak", "credentials.json", "llm_settings.json"}
 EXCLUDE_SUFFIX = (".pyc", ".pyo", ".log", ".zip")
 
 

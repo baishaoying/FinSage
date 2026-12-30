@@ -1,9 +1,11 @@
 """配置管理：从 .env 读取，带合理默认值，无 Key 也能运行核心功能。"""
 from __future__ import annotations
 
+import json
 import os
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
 
 def _load_dotenv() -> None:
@@ -39,6 +41,8 @@ def _int(name: str, default: int) -> int:
 
 
 DEFAULT_LLM_BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+DEFAULT_LLM_MODEL = "qwen-plus"
+DEFAULT_LLM_SETTINGS_PATH = "./data/llm_settings.json"
 
 
 @dataclass
@@ -46,7 +50,9 @@ class Settings:
     # LLM（OpenAI 兼容端点）：优先读 LLM_API_KEY / LLM_BASE_URL，兼容旧的 OPENAI_API_KEY / OPENAI_API_BASE
     llm_api_key: str = field(default_factory=lambda: (os.getenv("LLM_API_KEY") or os.getenv("OPENAI_API_KEY") or "").strip())
     llm_base_url: str = field(default_factory=lambda: (os.getenv("LLM_BASE_URL") or os.getenv("OPENAI_API_BASE") or DEFAULT_LLM_BASE_URL).strip())
-    llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", "qwen-plus"))
+    llm_model: str = field(default_factory=lambda: os.getenv("LLM_MODEL", DEFAULT_LLM_MODEL))
+    # 网页端开关：None=跟随 Key 是否存在；True/False=显式启用/停用（持久化在 data/llm_settings.json）
+    llm_enabled_override: bool | None = None
     llm_temperature: float = field(default_factory=lambda: _float("LLM_TEMPERATURE", 0.0))
     llm_timeout: float = field(default_factory=lambda: _float("LLM_TIMEOUT", 60.0))
     # LLM 稳定性：可重试错误（429/5xx/超时/连接）最多重试次数与退避基数（秒）；连续失败达到阈值后熔断冷却
@@ -114,7 +120,7 @@ class Settings:
 
     @property
     def llm_enabled(self) -> bool:
-        return bool(self.llm_api_key)
+        return bool(self.llm_api_key) and self.llm_enabled_override is not False
 
     # 兼容旧字段名
     @property
@@ -162,4 +168,106 @@ class RetrievalConfig:
     rrf_k: int | None = None
 
 
+def llm_settings_path() -> Path:
+    """网页端保存的 LLM 设置文件路径（可用 FINSAGE_LLM_SETTINGS 覆盖，默认 data/llm_settings.json）。"""
+    return Path(os.getenv("FINSAGE_LLM_SETTINGS", DEFAULT_LLM_SETTINGS_PATH))
+
+
+def mask_api_key(key: str) -> str:
+    """脱敏显示 API Key：只保留前 4 位与后 4 位，绝不把明文回传给前端。"""
+    key = (key or "").strip()
+    if not key:
+        return ""
+    if len(key) <= 8:
+        return "****"
+    return f"{key[:4]}****{key[-4:]}"
+
+
+def load_persisted_llm_settings() -> dict[str, Any]:
+    """读取网页端保存的 LLM 设置（文件不存在或损坏时返回空字典）。"""
+    path = llm_settings_path()
+    if not path.is_file():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - 配置损坏时回退到环境变量
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def save_persisted_llm_settings() -> Path:
+    """把当前 settings 里的 LLM 配置写入 data/llm_settings.json（仅这四项，不含其他配置）。"""
+    path = llm_settings_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "enabled": settings.llm_enabled,
+        "api_key": settings.llm_api_key,
+        "base_url": settings.llm_base_url,
+        "model": settings.llm_model,
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    try:
+        os.chmod(path, 0o600)
+    except OSError:  # Windows 等平台可能不支持，忽略
+        pass
+    return path
+
+
+def public_llm_settings() -> dict[str, Any]:
+    """给前端/接口的 LLM 配置视图：不含明文 Key，只给掩码。"""
+    return {
+        "enabled": settings.llm_enabled,
+        "configured": bool(settings.llm_api_key),
+        "api_key_masked": mask_api_key(settings.llm_api_key),
+        "base_url": settings.llm_base_url,
+        "model": settings.llm_model,
+        "defaults": {"base_url": DEFAULT_LLM_BASE_URL, "model": DEFAULT_LLM_MODEL},
+    }
+
+
+def update_llm_settings(
+    *,
+    enabled: bool,
+    api_key: str | None = None,
+    base_url: str | None = None,
+    model: str | None = None,
+    clear_api_key: bool = False,
+) -> dict[str, Any]:
+    """网页端修改 LLM 配置：校验 → 更新全局 settings → 持久化；返回公开视图。
+
+    api_key 为 None/空串表示保留已保存的 Key；clear_api_key=True 清空 Key。
+    """
+    new_key = "" if clear_api_key else ((api_key or "").strip() or settings.llm_api_key)
+    new_base = (base_url.strip() if base_url is not None else settings.llm_base_url).strip().rstrip("/")
+    if not new_base:
+        new_base = DEFAULT_LLM_BASE_URL
+    if not (new_base.startswith("http://") or new_base.startswith("https://")):
+        raise ValueError("Base URL 需以 http:// 或 https:// 开头")
+    new_model = ((model or "").strip() or settings.llm_model).strip() or DEFAULT_LLM_MODEL
+    if enabled and not new_key:
+        raise ValueError("启用 LLM 需要先填写 API Key")
+    settings.llm_api_key = new_key
+    settings.llm_base_url = new_base
+    settings.llm_model = new_model
+    settings.llm_enabled_override = bool(enabled)
+    save_persisted_llm_settings()
+    return public_llm_settings()
+
+
+def _apply_persisted_llm_settings(target: Settings) -> None:
+    """启动时用网页端保存的设置覆盖环境变量（文件存在才生效）。"""
+    data = load_persisted_llm_settings()
+    if not data:
+        return
+    if isinstance(data.get("api_key"), str):
+        target.llm_api_key = data["api_key"].strip()
+    if isinstance(data.get("base_url"), str) and data["base_url"].strip():
+        target.llm_base_url = data["base_url"].strip()
+    if isinstance(data.get("model"), str) and data["model"].strip():
+        target.llm_model = data["model"].strip()
+    if isinstance(data.get("enabled"), bool):
+        target.llm_enabled_override = data["enabled"]
+
+
 settings = Settings()
+_apply_persisted_llm_settings(settings)

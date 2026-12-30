@@ -75,8 +75,9 @@
       });
       const agentBox = $("#opt-agent");
       if (!h.agent_available) {
+        agentBox.checked = false;
         agentBox.disabled = true;
-        $("#agent-hint").textContent = "未配置 LLM_API_KEY，Agent 模式不可用；当前为确定性抽取式流式问答。";
+        $("#agent-hint").textContent = "未启用 LLM，Agent 模式不可用；当前为确定性抽取式流式问答。可在右上角「LLM 设置」中启用。";
       } else {
         agentBox.disabled = false;
         $("#agent-hint").textContent = "未开启：抽取式 / LLM 流式直答；开启：Agent 工具调用（多轮 + 并行）。";
@@ -84,6 +85,93 @@
     } catch (e) {
       pill.textContent = "服务不可用";
       pill.className = "pill err";
+    }
+  }
+
+  // ---------- LLM 设置弹窗 ----------
+  function llmMsg(text, cls) {
+    const box = $("#llm-msg");
+    box.textContent = text || "";
+    box.className = "modal-msg" + (cls ? " " + cls : "");
+  }
+
+  function renderLlmForm(cfg) {
+    $("#llm-enabled").checked = !!cfg.enabled;
+    $("#llm-base-url").value = cfg.base_url || "";
+    $("#llm-model").value = cfg.model || "";
+    const keyInput = $("#llm-api-key");
+    keyInput.value = "";
+    keyInput.placeholder = cfg.configured
+      ? "已保存 " + (cfg.api_key_masked || "****") + "，留空表示不修改"
+      : "sk-...";
+    $("#llm-key-hint").textContent = cfg.configured
+      ? "已配置：" + (cfg.api_key_masked || "****") + "（出于安全不回显明文）"
+      : "未配置。填写并保存后才会真正调用 LLM。";
+    const pkg = $("#llm-pkg-hint");
+    const miss = [];
+    if (cfg.llm_package === false) miss.push("openai");
+    if (cfg.agent_package === false) miss.push("langgraph");
+    pkg.className = "hint" + (miss.length ? " warn" : "");
+    pkg.textContent = miss.length
+      ? "当前环境缺少依赖：" + miss.join(" / ") + "，启用后无法调用 LLM，请执行 pip install -e \".[llm]\" 后重启服务。"
+      : "";
+  }
+
+  async function openLlmSettings() {
+    $("#llm-modal").classList.remove("hidden");
+    llmMsg("");
+    renderLlmForm({ enabled: false, configured: false, base_url: "", model: "", llm_package: true, agent_package: true });
+    try {
+      const cfg = await api("/api/settings/llm");
+      renderLlmForm(cfg);
+      $("#llm-api-key").focus();
+    } catch (e) {
+      llmMsg("读取设置失败：" + (e.message || e), "err");
+    }
+  }
+
+  function closeLlmSettings() {
+    $("#llm-modal").classList.add("hidden");
+  }
+
+  async function saveLlmSettings(ev) {
+    if (ev) ev.preventDefault();
+    const key = $("#llm-api-key").value.trim();
+    const payload = {
+      enabled: $("#llm-enabled").checked,
+      api_key: key || null,
+      base_url: $("#llm-base-url").value.trim(),
+      model: $("#llm-model").value.trim(),
+    };
+    const btn = $("#btn-llm-save");
+    btn.disabled = true;
+    llmMsg("正在保存并应用…");
+    try {
+      const cfg = await api("/api/settings/llm", { method: "POST", body: JSON.stringify(payload) });
+      renderLlmForm(cfg);
+      await loadHealth();
+      if (cfg.enabled && !cfg.active) {
+        llmMsg("已保存，但 LLM 未生效（缺少依赖或索引不可用），请查看上方提示。", "err");
+      } else {
+        llmMsg(cfg.enabled ? "已保存并启用 LLM。" : "已保存，LLM 已关闭，当前为抽取式问答。", "ok");
+        setTimeout(closeLlmSettings, 600);
+      }
+    } catch (e) {
+      llmMsg("保存失败：" + (e.message || e), "err");
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function clearLlmKey() {
+    if (!window.confirm("确定清除已保存的 LLM API Key 吗？清除后 LLM 将被关闭。")) return;
+    try {
+      const cfg = await api("/api/settings/llm", { method: "POST", body: JSON.stringify({ enabled: false, clear_api_key: true }) });
+      renderLlmForm(cfg);
+      await loadHealth();
+      llmMsg("已清除 API Key 并关闭 LLM。", "ok");
+    } catch (e) {
+      llmMsg("清除失败：" + (e.message || e), "err");
     }
   }
 
@@ -561,10 +649,22 @@
     $("#btn-refresh-evals").addEventListener("click", loadEvals);
     $("#btn-refresh-ops").addEventListener("click", loadOps);
 
+    // LLM 设置弹窗
+    $("#btn-llm-settings").addEventListener("click", openLlmSettings);
+    $("#btn-llm-close").addEventListener("click", closeLlmSettings);
+    $("#btn-llm-cancel").addEventListener("click", closeLlmSettings);
+    $("#btn-llm-clear").addEventListener("click", clearLlmKey);
+    $("#llm-form").addEventListener("submit", saveLlmSettings);
+    $("#llm-modal").addEventListener("click", (e) => { if (e.target === $("#llm-modal")) closeLlmSettings(); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !$("#llm-modal").classList.contains("hidden")) closeLlmSettings();
+    });
+
     // 分享 / 演示直达：/?view=evals|ops 打开对应视图；/?q=问题 自动发送（便于截图与演示链接）
     const params = new URLSearchParams(location.search);
     const view = params.get("view");
     if (view && ["chat", "evals", "ops"].indexOf(view) >= 0) switchView(view);
+    if (params.get("settings") === "llm") openLlmSettings();
     const q = params.get("q");
     if (q) setTimeout(() => { $("#question").value = q; sendQuestion(q); }, 250);
   }

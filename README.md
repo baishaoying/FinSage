@@ -42,7 +42,7 @@
 - **Agentic RAG**：5 个确定性工具（lookup / compute / compare / search / abstain）+ Function Calling 多轮规划 + 同轮并行 + 工具结果缓存 + 历史压缩 + LangGraph 状态机 + 数字 grounding 校验。
 - **稳定性与故障降级**：LLM 对 429/5xx/超时退避重试 + 连续失败熔断，流式中断丢弃半截答案并用 `replace` 降级为抽取式；SSE 带 `: ping` 心跳与断开统计；`/query` 限制问题长度、并发上限（429）与超时（504）；`/ingest` 流式落盘 + 大小/后缀白名单 + 原子替换索引（失败恢复旧文件）；索引损坏缓存错误并返回 503，`/health` / `/health/live` / `/health/ready` 分离探针；SQLite 会话 WAL + busy_timeout + TTL 清理；500 不回显异常细节；故障注入测试 32 项。
 - **评测自洽**：4,349 题自动集 + 独立第二抽取路径交叉校验（87.03% 一致）+ 独立留出集 99 题 + 扰动对抗集 53 题 + Agent 重复方差；564 题不一致逐条用 LLM（`qwen3.8-flash`）对照原文裁定（462 题 gold 正确 / 102 题证据不足 / 0 题 gold 错误），裁定暴露的跨页增减列、调整前/调整后列序、普通股股东权益口径三类错题均已修复（平安银行 5 道「归母净资产」因摘要只披露普通股股东权益而不再出题，避免口径顶替）。
-- **前端与运维**：原生 HTML/JS 三视图（对话 / 评测 / 运维，零构建）；一键启动器 `start.py`（Windows 双击 `start.bat`，自动建环境 / 修复 `.env` / 检查索引 / 顺延端口 / 打开浏览器）；JSON 日志、`/metrics`、可选 API Key 鉴权、SQLite 会话持久化、Docker、GitHub Actions CI（Python 3.10–3.13 矩阵，222 项测试，覆盖率门禁 70%，ruff 硬错误检查 + 24 并发冒烟）。
+- **前端与运维**：原生 HTML/JS 三视图（对话 / 评测 / 运维，零构建）；网页端「LLM 设置」弹窗（开关 LLM、填写 API Key / Base URL / 模型，保存即生效并持久化 `data/llm_settings.json`，Key 只回显掩码）；一键启动器 `start.py`（Windows 双击 `start.bat`，自动建环境 / 修复 `.env` / 检查索引 / 顺延端口 / 打开浏览器）；JSON 日志、`/metrics`、可选 API Key 鉴权、SQLite 会话持久化、Docker、GitHub Actions CI（Python 3.10–3.13 矩阵，235 项测试，覆盖率门禁 70%，ruff 硬错误检查 + 24 并发冒烟）。
 - **轻量自包含**：核心仅依赖 pdfplumber，不填任何 API Key 也能跑通抽取式全流程；LLM 为可选增强；hash 向量加词项投影缓存，五年索引冷启动 16.5s → 5.6s。
 
 ## 评测结果
@@ -109,7 +109,7 @@ python start.py
 ```bash
 pip install -e ".[api,llm,eval,dev]"    # 本地 BGE 向量/精排另装 .[local]；全量 .[all]
 cp .env.example .env                    # 可选：填 LLM_API_KEY / LLM_BASE_URL / LLM_MODEL（OpenAI 兼容）
-pytest -q                               # 222 passed
+pytest -q                               # 235 passed
 python scripts/smoke_concurrency.py     # 24 并发（普通 / 流式 / 会话）冒烟
 python eval/evaluate.py --brief         # 示例集自检（虚构数据，零依赖）
 ```
@@ -144,6 +144,7 @@ python scripts/package_release.py --exclude-data  # 仅源码与文档（体积�
 
 ### LLM 与 Agent（可选）
 
+- **网页端设置（推荐）**：对话页右上角「LLM 设置」可勾选是否启用 LLM，填写 API Key、Base URL（OpenAI 兼容端点）与模型名，点「保存并应用」立即生效（无需重启）：关闭时只走确定性抽取式问答，开启后由 LLM 组织语言并经过 grounding 校验；设置持久化到 `data/llm_settings.json`（已 gitignore），重启后保留。接口 `GET/POST /api/settings/llm` 不回传明文 Key（只显示 `sk-w****I5Nj` 形式掩码）；启用 `FINSAGE_API_KEY` 时该接口同样需要鉴权；未安装 `openai` / `langgraph`（`.[llm]`）时弹窗会提示缺少依赖。
 - 配置 `LLM_API_KEY / LLM_BASE_URL / LLM_MODEL` 后自动启用 LLM 生成（DeepSeek / DashScope / OpenAI 等兼容端点）；未配置自动降级为抽取式。
 - LLM 答案必须通过 **grounding 校验**（每个数字都要能在资料/计算结果/问题中找到），不通过自动替换为确定性答案；流式场景推送 `replace` 事件。
 - Agent 模式：`python eval/evaluate.py --agent --llm --sample 24 --repeat 3 --index index/store_5y.json --brief`（`--repeat` 输出准确率 mean ± std、耗时与 tokens）。
@@ -215,6 +216,7 @@ python scripts/adjudicate_disagreements.py --dataset eval/dataset_multiyear.json
 | `OCR_BACKEND` / `OCR_LANG` / `OCR_MIN_CHARS` | `none` / `chi_sim+eng` / `20` | 扫描页 OCR 兜底（需 `pytesseract`） |
 | `INDEX_PATH` | `./index/store.json` | API 加载的索引缓存 |
 | `FINSAGE_API_KEY` | 空 | 开启 `X-API-Key` / `Bearer` 鉴权 |
+| `FINSAGE_LLM_SETTINGS` | `./data/llm_settings.json` | 网页端保存的 LLM 设置（开关 / Key / Base URL / 模型），启动时覆盖环境变量 |
 | `FINSAGE_SESSION_DB` | 空 | SQLite 会话持久化路径 |
 | `FINSAGE_LOG_JSON` / `FINSAGE_LOG_LEVEL` | `1` / `INFO` | JSON 行日志开关与级别 |
 
@@ -232,7 +234,7 @@ scripts/   fetch_batch.py fetch_cninfo.py validate_extraction.py build_dataset_b
            independent_extract.py build_independent_set.py build_adversarial.py verify_dataset.py
            adjudicate_disagreements.py repro_guard_ablation.py smoke_concurrency.py package_release.py
 eval/      evaluate.py ablation.py dataset_*.json report_*.json verification_report.json adjudication_report.json
-tests/     13 个测试文件 222 项
+tests/     14 个测试文件 235 项
 docs/screenshots/  Dockerfile  .github/workflows/ci.yml  .env.example  README.md  LICENSE
 ```
 

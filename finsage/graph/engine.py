@@ -384,14 +384,27 @@ class FinSageEngine:
         self.retrieval = retrieval or RetrievalConfig()
         self.bm25 = BM25Index()
         self.vector = VectorIndex(backend=self.retrieval.embedding_backend)
-        # LLM 生成：默认跟随环境变量（LLM_API_KEY / LLM_BASE_URL）；use_llm=False 强制关闭
+        # LLM 生成：默认跟随 settings（环境变量 / .env / 网页端设置）；use_llm=False 强制关闭
         if use_llm is False:
             self.llm: LLMClient | None = None
-        else:
+        elif llm is not None:
             client = LLMClient(llm)
+            self.llm = client if client.enabled else None
+        elif not settings.llm_enabled:
+            self.llm = None
+        else:
+            client = LLMClient()
             self.llm = client if client.enabled else None
         if self.chunks:
             self._build_index()
+
+    def refresh_llm(self) -> None:
+        """按当前 settings 重建 LLM 客户端（网页端修改 LLM 设置后调用；关闭时置空）。"""
+        if not settings.llm_enabled:
+            self.llm = None
+            return
+        client = LLMClient()
+        self.llm = client if client.enabled else None
 
     def _build_index(self) -> None:
         self.bm25.build(self.chunks)

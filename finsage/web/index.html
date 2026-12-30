@@ -22,6 +22,7 @@
     </nav>
     <div class="status-group">
       <span class="pill" id="health-pill" title="服务状态">连接中…</span>
+      <button class="btn ghost sm" id="btn-llm-settings" type="button" title="设置是否启用 LLM，以及 API Key / Base URL / 模型">LLM 设置</button>
       <input id="api-key" class="key-input hidden" type="password" placeholder="API Key（FINSAGE_API_KEY）" />
     </div>
   </header>
@@ -95,6 +96,46 @@
       <div id="ops-body"><div class="empty">加载中…</div></div>
     </section>
   </main>
+
+  <!-- ============ LLM 设置弹窗 ============ -->
+  <div class="modal-backdrop hidden" id="llm-modal" role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="llm-modal-title">
+      <div class="modal-head">
+        <h3 id="llm-modal-title">LLM 设置</h3>
+        <button class="icon-btn" id="btn-llm-close" type="button" aria-label="关闭">×</button>
+      </div>
+      <form class="modal-body" id="llm-form" autocomplete="off">
+        <label class="switch-row">
+          <input type="checkbox" id="llm-enabled" />
+          <span>
+            <strong>启用 LLM 生成</strong>
+            <span class="hint">关闭后只走确定性抽取式问答：无需 Key，数字与算式仍可溯源；开启后由 LLM 组织语言，并通过 grounding 校验，不通过自动降级。</span>
+          </span>
+        </label>
+        <label class="field">
+          <span>API Key</span>
+          <input type="password" id="llm-api-key" autocomplete="new-password" placeholder="sk-..." />
+          <span class="hint" id="llm-key-hint">未配置</span>
+        </label>
+        <label class="field">
+          <span>Base URL（OpenAI 兼容端点）</span>
+          <input type="text" id="llm-base-url" placeholder="https://api.deepseek.com/v1" spellcheck="false" />
+        </label>
+        <label class="field">
+          <span>模型</span>
+          <input type="text" id="llm-model" placeholder="qwen-plus" spellcheck="false" />
+        </label>
+        <div class="hint" id="llm-pkg-hint"></div>
+        <div class="modal-msg" id="llm-msg"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn ghost sm" id="btn-llm-clear">清除已保存的 Key</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn ghost" id="btn-llm-cancel">取消</button>
+          <button type="submit" class="btn primary" id="btn-llm-save">保存并应用</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <script src="/static/app.js"></script>
 </body>

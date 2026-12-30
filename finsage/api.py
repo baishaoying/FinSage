@@ -26,6 +26,7 @@
 from __future__ import annotations
 
 import asyncio
+import importlib.util
 import json
 import os
 import queue
@@ -38,7 +39,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__
-from .config import settings
+from .config import public_llm_settings, settings, update_llm_settings
 from .graph import FinSageEngine
 from .models import Answer, Citation
 from .observability import (
@@ -68,10 +69,26 @@ try:  # FastAPI 为可选依赖：未安装时仍可导入本模块，只是无�
         reset: bool = False
         agent: bool = False
         source: str | None = None
+
+    class LLMSettingsReq(BaseModel):
+        enabled: bool = True
+        api_key: str | None = None      # None / 空串 = 保留已保存的 Key
+        base_url: str | None = None
+        model: str | None = None
+        clear_api_key: bool = False     # True = 清除已保存的 Key
 except ImportError:  # pragma: no cover - 未安装 fastapi/pydantic
     QueryReq = None  # type: ignore[assignment]
+    LLMSettingsReq = None  # type: ignore[assignment]
 
 logger = __import__("logging").getLogger("finsage.api")
+
+
+def _module_available(name: str) -> bool:
+    """依赖是否已安装（包损坏等异常按未安装处理）。"""
+    try:
+        return importlib.util.find_spec(name) is not None
+    except Exception:  # noqa: BLE001 - 仅用于前端提示
+        return False
 
 
 class EngineUnavailable(RuntimeError):
@@ -615,6 +632,52 @@ def create_app():
     @app.get("/api/evals", dependencies=[Depends(require_key)])
     def api_evals():
         return _collect_evals()
+
+    # ---------- 网页端 LLM 设置（运行时开关 + API Key / Base URL / 模型） ----------
+    def _llm_public_payload() -> dict[str, Any]:
+        data = public_llm_settings()
+        engine = None
+        try:
+            engine = get_engine()
+        except EngineUnavailable:
+            pass
+        data.update({
+            "active": bool(engine is not None and engine.llm is not None and engine.llm.enabled),
+            "engine_loaded": engine is not None,
+            "llm_package": _module_available("openai"),
+            "agent_package": _module_available("langgraph"),
+        })
+        return data
+
+    @app.get("/api/settings/llm", dependencies=[Depends(require_key)])
+    def get_llm_settings():
+        return _llm_public_payload()
+
+    @app.post("/api/settings/llm", dependencies=[Depends(require_key)])
+    def set_llm_settings(req: LLMSettingsReq):
+        try:
+            update_llm_settings(
+                enabled=req.enabled,
+                api_key=req.api_key,
+                base_url=req.base_url,
+                model=req.model,
+                clear_api_key=req.clear_api_key,
+            )
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        try:
+            engine = get_engine()
+            engine.refresh_llm()
+        except EngineUnavailable:
+            pass
+        with _agent_lock:
+            _agent_cache.clear()
+        log_event(
+            logger, 20, "LLM 设置已更新",
+            enabled=settings.llm_enabled, model=settings.llm_model, base_url=settings.llm_base_url,
+            api_key_configured=bool(settings.llm_api_key),
+        )
+        return _llm_public_payload()
 
     # ---------- 问答 ----------
     def _record_metrics(ans: Answer, latency_ms: float, tr: dict[str, Any], runner_stats: dict[str, Any] | None):
